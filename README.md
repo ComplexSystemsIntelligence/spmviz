@@ -35,12 +35,6 @@ adds several new ones, and connects everything to the Python ecosystem.
 pip install spmviz
 ```
 
-Until the first PyPI release is out, install directly from GitHub:
-
-```bash
-pip install "git+https://github.com/ComplexSystemsIntelligence/spmviz.git"
-```
-
 Python ≥ 3.10; depends on numpy, scipy, networkx, pandas and matplotlib.
 `pip install "spmviz[all]"` adds plotly, pyvis, igraph, openpyxl, pm4py and the
 external miners.
