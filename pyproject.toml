@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "spmviz"
-version = "1.0"
+version = "1.0.1"
 description = "Mining and visualization of frequent sequential patterns: network-based NBVFS maps, prefix trees, sunbursts, Sankey and transition diagrams, matrix views, lattices, sequence plots, MDL summaries and higher-order networks, with export to networkx, GEXF, GraphML, Cytoscape and SPMF."
 readme = "README.md"
 license = "MIT"

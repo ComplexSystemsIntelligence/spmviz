@@ -1,0 +1,45 @@
+{
+  "title": "spmviz: mining and visualizing frequent sequences in Python",
+  "upload_type": "software",
+  "description": "<p><b>spmviz</b> mines frequent sequences from event logs and shows them. It implements the network-based visualization of frequent sequences of Bántay and Abonyi (PLOS ONE, 2024) — the weighted extension network and the confidence- and transaction-based maps — and places it among nearly forty other views from data mining, visual analytics, process mining and sequence analysis: prefix and pattern trees, sunbursts, Sankey and transition diagrams, matrix views, lattices, sequence plots, MDL summaries and higher-order networks. It contains five sequential pattern miners in pure Python (PrefixSpan, SPAM, CM-SPAM, SPADE, GSP) with gap, span and time constraints, adapters to SPMF and other libraries, and export of every result to pandas, NetworkX, Gephi and Cytoscape.</p><p>The archive contains the source code, the tests, the 36 gallery examples, the Sphinx documentation and the LaTeX source of the companion book <em>Mining and Visualizing Frequent Sequences in Python: The spmviz toolbox</em>.</p>",
+  "notes": "Code: MIT License. Book (book/ directory): CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/spmviz. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.",
+  "creators": [
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    },
+    {
+      "name": "Bántay, László",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    }
+  ],
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "sequential pattern mining",
+    "frequent sequences",
+    "visualization",
+    "network-based visualization",
+    "event logs",
+    "process mining",
+    "PrefixSpan",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/spmviz",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://github.com/ComplexSystemsIntelligence/spmviz",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.1371/journal.pone.0301262",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}

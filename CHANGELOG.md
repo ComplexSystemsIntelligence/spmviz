@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-11-29)
+
+* First release archived on Zenodo, with a DOI.
+* Documentation and web book: program links (Colab, Binder, downloads, GitHub sources) open in a new tab.
+
 ## 1.0 (2026-11-29) — first release
 
 * The network-based visualization of frequent sequences of Bántay and Abonyi (PLOS ONE 19(5): e0301262, 2024) as an estimator, `NBVFS`: the weighted extension network (WN, radial and hierarchical layouts, confidence pruning), the confidence-based map (CM, max-product closure) and the transaction-based map (TM, Jaccard similarity), embedded by SMACOF or classical scaling with their stress. The two logs of the paper are bundled.

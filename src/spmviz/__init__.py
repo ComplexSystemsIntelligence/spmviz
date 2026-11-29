@@ -41,7 +41,7 @@ from .patterns import PatternSet
 from .predict import predict_next
 from .summary import mdl_summary
 
-__version__ = "1.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "NBVFS",
