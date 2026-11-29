@@ -47,7 +47,7 @@ docs = [
   "myst-parser", "sphinx-copybutton", "sphinx-design", "plotly>=5.15", "openpyxl>=3.1", "scikit-learn>=1.3",
 ]
 test = ["pytest>=7", "pytest-cov", "openpyxl>=3.1"]
-book = ["beautifulsoup4>=4.12", "lxml", "pillow"]
+book = ["beautifulsoup4>=4.12", "lxml", "pillow", "plotly>=5.15"]
 all = ["spmviz[interactive,interop,backends,ml]"]
 dev = ["spmviz[docs,test,interactive,interop,backends]", "ruff", "build", "twine"]
 
