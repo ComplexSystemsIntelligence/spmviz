@@ -28,7 +28,7 @@ extensions = [
 ]
 
 templates_path = ["_templates"]
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "_gallery_src", "Thumbs.db", ".DS_Store"]
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 
 # --- autodoc / autosummary / numpydoc -------------------------------------
@@ -49,8 +49,29 @@ intersphinx_mapping = {
 }
 
 # --- sphinx-gallery ---------------------------------------------------------
+# The example scripts carry "# [snippet:name]" / "# [/snippet:name]" markers from
+# which the book extracts its code listings. The gallery is built from a copy
+# without these lines, so they show up neither as text nor in the code blocks.
+import re  # noqa: E402
+import shutil  # noqa: E402
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_SRC = os.path.join(_HERE, "..", "examples")
+_GAL = os.path.join(_HERE, "_gallery_src")
+_MARK = re.compile(r"^\s*# \[/?snippet:[^\]]*\]\s*\n", re.M)
+shutil.rmtree(_GAL, ignore_errors=True)
+shutil.copytree(_SRC, _GAL)
+for _root, _dirs, _files in os.walk(_GAL):
+    for _f in _files:
+        if _f.endswith(".py"):
+            _p = os.path.join(_root, _f)
+            with open(_p, encoding="utf-8") as _fh:
+                _text = _fh.read()
+            with open(_p, "w", encoding="utf-8") as _fh:
+                _fh.write(_MARK.sub("", _text))
+
 sphinx_gallery_conf = {
-    "examples_dirs": "../examples",
+    "examples_dirs": "_gallery_src",
     "gallery_dirs": "auto_examples",
     "filename_pattern": r"/plot_",
     "within_subsection_order": "FileNameSortKey",
@@ -81,13 +102,13 @@ from sphinx_gallery.sorting import ExplicitOrder  # noqa: E402
 
 sphinx_gallery_conf["subsection_order"] = ExplicitOrder(
     [
-        "../examples/01_basics",
-        "../examples/02_nbvfs",
-        "../examples/03_trees",
-        "../examples/04_flows",
-        "../examples/05_maps",
-        "../examples/06_sequences",
-        "../examples/07_applications",
+        "_gallery_src/01_basics",
+        "_gallery_src/02_nbvfs",
+        "_gallery_src/03_trees",
+        "_gallery_src/04_flows",
+        "_gallery_src/05_maps",
+        "_gallery_src/06_sequences",
+        "_gallery_src/07_applications",
     ]
 )
 

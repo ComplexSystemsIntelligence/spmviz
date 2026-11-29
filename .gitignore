@@ -45,3 +45,4 @@ book/cover/logo.svg
 *.blg
 book/_build_epub/
 book/_build_web/
+docs/_gallery_src/
