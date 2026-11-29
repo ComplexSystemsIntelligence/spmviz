@@ -28,6 +28,9 @@ jobs:
             texlive-science texlive-pictures texlive-extra-utils biber latexmk poppler-utils dvisvgm
       - run: pip install -e ".[book]"
       - run: book/build.sh
+      - name: Show the LaTeX errors
+        if: failure()
+        run: grep -n -A8 '^!' book/_build/main.log | head -80 || tail -80 book/_build/main.log
       - run: python book/epub/make_epub.py
       - run: python book/web/make_web.py
       - uses: actions/upload-artifact@v4
