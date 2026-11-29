@@ -52,39 +52,39 @@ matters.
 <h3 class="sectionHead" id="theory3"><span class="titlemark">6.2   </span> <a id="x8-710006.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="sankey-diagrams"><span class="titlemark">6.2.1   </span> <a id="x8-720006.2.1"></a>Sankey diagrams</h4>
 <!-- l. 14 --><p class="noindent">A Sankey or alluvial diagram has one column per step
-<!-- l. 14 --><math display="inline">t = 1,…,T</math>. Column
-<!-- l. 14 --><math display="inline">t</math> stacks the events
-found at position <!-- l. 14 --><math display="inline">t</math>
+<!-- l. 14 --><math display="inline"><mi>t</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>T</mi></math>. Column
+<!-- l. 14 --><math display="inline"><mi>t</mi></math> stacks the events
+found at position <!-- l. 14 --><math display="inline"><mi>t</mi></math>
 of the sequences, with heights proportional to their counts; a ribbon from event
-<!-- l. 14 --><math display="inline">a</math> in column
-<!-- l. 14 --><math display="inline">t</math> to event
-<!-- l. 14 --><math display="inline">b</math> in column
-<!-- l. 14 --><math display="inline">t + 1</math> carries the
-sequences that have <!-- l. 14 --><math display="inline">a</math>
-at position <!-- l. 14 --><math display="inline">t</math>
-and <!-- l. 14 --><math display="inline">b</math> at
-position <!-- l. 14 --><math display="inline">t + 1</math>,
+<!-- l. 14 --><math display="inline"><mi>a</mi></math> in column
+<!-- l. 14 --><math display="inline"><mi>t</mi></math> to event
+<!-- l. 14 --><math display="inline"><mi>b</mi></math> in column
+<!-- l. 14 --><math display="inline"><mi>t</mi><mo>+</mo><mn>1</mn></math> carries the
+sequences that have <!-- l. 14 --><math display="inline"><mi>a</mi></math>
+at position <!-- l. 14 --><math display="inline"><mi>t</mi></math>
+and <!-- l. 14 --><math display="inline"><mi>b</mi></math> at
+position <!-- l. 14 --><math display="inline"><mi>t</mi><mo>+</mo><mn>1</mn></math>,
 and a terminal box collects the sequences that end at step
-<!-- l. 14 --><math display="inline">t</math>
+<!-- l. 14 --><math display="inline"><mi>t</mi></math>
 [<a id="x8-72001"></a><a href="#X0-riehmann_2005_sankey">45</a>]. Frequence used the diagram for frequent event sequences
 of patients [<a id="x8-72002"></a><a href="#X0-perer_2014_frequence">46</a>], and DecisionFlow made it scale to thousands of
 event types by merging [<a id="x8-72003"></a><a href="#X0-gotz_2014_decisionflow">47</a>]. To stay readable, each column keeps its
-<!-- l. 14 --><math display="inline">k</math> most
+<!-- l. 14 --><math display="inline"><mi>k</mi></math> most
 frequent events and merges the others into <span class="ec-lmss-10x-x-109">other</span>. With an <span class="ec-lmri-10x-x-109">anchor </span>pattern
-<!-- l. 14 --><math display="inline">α</math>,
+<!-- l. 14 --><math display="inline"><mi>α</mi></math>,
 the positions are counted from the end of the first occurrence of
-<!-- l. 14 --><math display="inline">α</math>, so the diagram shows
-what happens after <!-- l. 14 --><math display="inline">α</math>.
+<!-- l. 14 --><math display="inline"><mi>α</mi></math>, so the diagram shows
+what happens after <!-- l. 14 --><math display="inline"><mi>α</mi></math>.
    
 </p>
 <h4 class="subsectionHead" id="directlyfollows-graphs-and-transition-matrices"><span class="titlemark">6.2.2   </span> <a id="x8-730006.2.2"></a>Directly-follows graphs and transition matrices</h4>
 <!-- l. 18 --><p class="noindent">The <span class="ec-lmri-10x-x-109">directly-follows graph </span>(DFG) has the events as nodes and an edge
-<!-- l. 18 --><math display="inline">a →b</math> weighted by the
-number of times <!-- l. 18 --><math display="inline">b</math>
-directly follows <!-- l. 18 --><math display="inline">a</math>
+<!-- l. 18 --><math display="inline"><mi>a</mi><mo>→</mo><mi>b</mi></math> weighted by the
+number of times <!-- l. 18 --><math display="inline"><mi>b</mi></math>
+directly follows <!-- l. 18 --><math display="inline"><mi>a</mi></math>
 anywhere in the sequences; artificial start and end nodes mark the first
 and last events. Normalizing every row gives the transition probabilities
-<!-- l. 18 --><math display="inline">P(b∣a)</math> of a
+<!-- l. 18 --><math display="inline"><mi>P</mi><mo>(</mo><mi>b</mi><mo>∣</mo><mi>a</mi><mo>)</mo></math> of a
 first-order Markov chain, and the same numbers drawn as a heat map form the
                                                                      
 
@@ -95,22 +95,21 @@ choice when many events are connected [<a id="x8-73001"></a><a id="page.170"></a
 transition matrix by position: one matrix for the transitions from step 1 to step
 2, one from step 2 to step 3, and so on, arranged in a chain. A <span class="ec-lmri-10x-x-109">chord
 diagram </span>arranges the events on a circle and draws a ribbon from the arc of
-<!-- l. 18 --><math display="inline">a</math> to the
-arc of <!-- l. 18 --><math display="inline">b</math>
+<!-- l. 18 --><math display="inline"><mi>a</mi></math> to the
+arc of <!-- l. 18 --><math display="inline"><mi>b</mi></math>
 for every transition [<a id="x8-73003"></a><a href="#X0-krzywinski_2009_circos">44</a>]; it shows loops and reciprocal flows well.
    
 </p>
 <h4 class="subsectionHead" id="the-growth-sankey"><span class="titlemark">6.2.3   </span> <a id="x8-740006.2.3"></a>The growth Sankey</h4>
 <!-- l. 22 --><p class="noindent">The extension tree of section <a href="02-sequences-patterns-and-their-mining.html#antimonotonicity-and-the-extension-tree">2.2.2</a> can be drawn as a flow as well. In the <span class="ec-lmri-10x-x-109">growth Sankey</span>, column
-<!-- l. 22 --><math display="inline">k</math> holds frequent
-sequences of length <!-- l. 22 --><math display="inline">k</math>,
-a ribbon from <!-- l. 22 --><math display="inline">π(φ)</math>
-to <!-- l. 22 --><math display="inline">φ</math> carries
-<!-- l. 22 --><math display="inline">σ(φ)</math>, and the rest of the
-support of a parent, <!-- l. 22 --><math display="inline"><mrow>σ(π(φ)) −∑
-  <!-- nolimits -->σ(φ)</mrow></math>
+<!-- l. 22 --><math display="inline"><mi>k</mi></math> holds frequent
+sequences of length <!-- l. 22 --><math display="inline"><mi>k</mi></math>,
+a ribbon from <!-- l. 22 --><math display="inline"><mi>π</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math>
+to <!-- l. 22 --><math display="inline"><mi>φ</mi></math> carries
+<!-- l. 22 --><math display="inline"><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math>, and the rest of the
+support of a parent, <!-- l. 22 --><math display="inline"><mrow><mi>σ</mi><mo>(</mo><mi>π</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>)</mo><mo>−</mo><mo>∑</mo><!-- nolimits --><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></math>
 over its drawn children, flows to a <span class="ec-lmss-10x-x-109">stop </span>box. Each column keeps the
-<!-- l. 22 --><math display="inline">k</math> most
+<!-- l. 22 --><math display="inline"><mi>k</mi></math> most
 supported children of every drawn parent. The diagram reads like a funnel of
 frequent sequences: it shows at a glance which continuations keep most of the
 support and how quickly the support of a start event thins out with length. The
@@ -130,20 +129,18 @@ only. Rosvall and co-authors showed that this assumption distorts the flows and
 communities of many real networks, and that second-order models correct them [<a id="x8-75001"></a><a id="page.171"></a><a href="#X0-rosvall_2014_memory">49</a>].
 Xu, Wickramarathne and Chawla went further and let each node keep as much history
 as the data justify [<a id="x8-75002"></a><a href="#X0-xu_2016_hon">50</a>]. Their BuildHON algorithm compares, for every context
-<!-- l. 26 --><math display="inline"><mrow>h = ⟨<msub><mrow>e</mrow><mrow>i−k+1</mrow></msub>⋯<msub><mrow>e</mrow><mrow>i</mrow></msub>⟩</mrow></math> of order
-<!-- l. 26 --><math display="inline">k</math>, the distribution of the
-next event <!-- l. 26 --><math display="inline">P(⋅∣h)</math> with the
-distribution <!-- l. 26 --><math display="inline">P(⋅∣h′)</math> of the shorter
-context <!-- l. 26 --><math display="inline">h′</math> that drops the
-oldest event, and keeps <!-- l. 26 --><math display="inline">h</math>
+<!-- l. 26 --><math display="inline"><mrow><mi>h</mi><mo>=</mo><mo>⟨</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>i</mi><mo>−</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>⟩</mo></mrow></math> of order
+<!-- l. 26 --><math display="inline"><mi>k</mi></math>, the distribution of the
+next event <!-- l. 26 --><math display="inline"><mi>P</mi><mo>(</mo><mo>⋅</mo><mo>∣</mo><mi>h</mi><mo>)</mo></math> with the
+distribution <!-- l. 26 --><math display="inline"><mi>P</mi><mo>(</mo><mo>⋅</mo><mo>∣</mo><mi>h</mi><mo>′</mo><mo>)</mo></math> of the shorter
+context <!-- l. 26 --><math display="inline"><mi>h</mi><mo>′</mo></math> that drops the
+oldest event, and keeps <!-- l. 26 --><math display="inline"><mi>h</mi></math>
 as a separate node when the Kullback–Leibler divergence exceeds a threshold
 that falls with the support of the context, </p><table class="equation"><tr><td>
 <!-- l. 27 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-75003r1"></mstyle><!-- endlabel --><msub><mrow>D</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">KL</mtext></mstyle></mrow></msub>(P(⋅∣h)<mspace class="thinspace" width="0.17em"></mspace>∥<mspace class="thinspace" width="0.17em"></mspace>P(⋅∣h′)) =<msub><mrow> ∑</mrow><mrow>
-e</mrow></msub>P(e∣h)<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub> <mfrac><mrow>P(e∣h)</mrow>
-<mrow>P(e∣h′)</mrow></mfrac><mspace class="thickpace" width="0.28em"></mspace> &gt; <mspace class="thickpace" width="0.28em"></mspace> <mfrac><mrow>k</mrow>
-<mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>(1 + σ(h))</mrow></mfrac>.
-</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<mstyle class="label" id="x8-75003r1"></mstyle><!-- endlabel --><msub><mrow><mi>D</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">KL</mtext></mstyle></mrow></msub><mo>(</mo><mi>P</mi><mo>(</mo><mo>⋅</mo><mo>∣</mo><mi>h</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mo>∥</mo><mspace class="thinspace" width="0.17em"></mspace><mi>P</mi><mo>(</mo><mo>⋅</mo><mo>∣</mo><mi>h</mi><mo>′</mo><mo>)</mo><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi></mrow></msub><mi>P</mi><mo>(</mo><mi>e</mi><mo>∣</mo><mi>h</mi><mo>)</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub> <mfrac><mrow><mi>P</mi><mo>(</mo><mi>e</mi><mo>∣</mo><mi>h</mi><mo>)</mo></mrow>
+<mrow><mi>P</mi><mo>(</mo><mi>e</mi><mo>∣</mo><mi>h</mi><mo>′</mo><mo>)</mo></mrow></mfrac><mspace class="thickpace" width="0.28em"></mspace><mo>&gt;</mo><mspace class="thickpace" width="0.28em"></mspace> <mfrac><mrow><mi>k</mi></mrow>
+<mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mo>(</mo><mn>1</mn><mo>+</mo><mi>σ</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>)</mo></mrow></mfrac><mo>.</mo></mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
 <!-- l. 30 --><p class="noindent">A context is examined only if its support reaches a minimum, which makes the
 contexts contiguous frequent sequences; the kept contexts are those frequent
 sequences whose continuation cannot be told from their last event alone. They

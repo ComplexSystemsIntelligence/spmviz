@@ -55,8 +55,8 @@ summary by the minimum description length principle replaces it [<a id="x10-9900
 <h3 class="sectionHead" id="theory5"><span class="titlemark">8.2   </span> <a id="x10-1000008.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="index-plots-chronograms-and-frequency-plots"><span class="titlemark">8.2.1   </span> <a id="x10-1010008.2.1"></a>Index plots, chronograms and frequency plots</h4>
 <!-- l. 14 --><p class="noindent">A <span class="ec-lmri-10x-x-109">sequence index plot  </span>draws sequence
-<!-- l. 14 --><math display="inline">i</math> as
-row <!-- l. 14 --><math display="inline">i</math>
+<!-- l. 14 --><math display="inline"><mi>i</mi></math> as
+row <!-- l. 14 --><math display="inline"><mi>i</mi></math>
 of colored cells, one cell per element [<a id="x10-101001"></a><a id="page.256"></a><a href="#X0-brzinsky_2014_graphical">19</a>]. What it shows depends on the order of
 the rows: sorting by length shows the distribution of lengths, sorting by the first
 events shows the beginnings, and sorting by a pattern puts the supporting
@@ -65,11 +65,10 @@ of each highlighted pattern is marked in every sequence that contains it, so
 the plot answers where a frequent sequence occurs and what surrounds
 it.
 </p><!-- l. 16 --><p class="indent">   The <span class="ec-lmri-10x-x-109">state distribution plot </span>or chronogram stacks, at every position
-<!-- l. 16 --><math display="inline">t</math>,
+<!-- l. 16 --><math display="inline"><mi>t</mi></math>,
 the shares of the events among the sequences that are still running at
-<!-- l. 16 --><math display="inline">t</math> [<a id="x10-101002"></a><a href="#X0-gabadinho_2011_traminer">18</a>]; a line adds the
-cross-sectional entropy <!-- l. 16 --><math display="inline"><mrow> −<msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>e</mrow></msub><msub><mrow>p</mrow><mrow>t</mrow></msub>(e)<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub><msub><mrow>p</mrow><mrow>t</mrow></msub>(e)</mrow></math>,
+<!-- l. 16 --><math display="inline"><mi>t</mi></math> [<a id="x10-101002"></a><a href="#X0-gabadinho_2011_traminer">18</a>]; a line adds the
+cross-sectional entropy <!-- l. 16 --><math display="inline"><mrow><mo>−</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>p</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>p</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo></mrow></math>,
 which is low where the cases are synchronized and high where they diverge. The
 <span class="ec-lmri-10x-x-109">sequence frequency plot </span>draws the most frequent complete sequences
 as stacked rows with heights proportional to their frequency [<a href="#X0-gabadinho_2011_traminer">18</a>]. It is
@@ -94,19 +93,17 @@ for mining (section <a href="02-sequences-patterns-and-their-mining.html#sequen
 </p>
 <h4 class="subsectionHead" id="sequence-logos"><span class="titlemark">8.2.3   </span> <a id="x10-1030008.2.3"></a>Sequence logos</h4>
 <!-- l. 24 --><p class="noindent">Aligning the sequences at the first occurrence of an anchor
-<!-- l. 24 --><math display="inline">α</math> gives, at every relative
-position <!-- l. 24 --><math display="inline">j</math> (negative
-before <!-- l. 24 --><math display="inline">α</math>, positive
-after), a distribution <!-- l. 24 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>j</mrow></msub>(e)</mrow></math>
+<!-- l. 24 --><math display="inline"><mi>α</mi></math> gives, at every relative
+position <!-- l. 24 --><math display="inline"><mi>j</mi></math> (negative
+before <!-- l. 24 --><math display="inline"><mi>α</mi></math>, positive
+after), a distribution <!-- l. 24 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo></mrow></math>
 of the events found there. The sequence logo stacks the events of each column with
-heights <!-- l. 24 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>j</mrow></msub>(e)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>R</mrow><mrow>j</mrow></msub></mrow></math>,
+heights <!-- l. 24 --><math display="inline"><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>R</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>,
 where </p><table class="equation"><tr><td>
 <!-- l. 25 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x10-103001r1"></mstyle><!-- endlabel --><msub><mrow>R</mrow><mrow>j</mrow></msub> =<msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>K −<msub><mrow>H</mrow><mrow>j</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow>H</mrow><mrow>j</mrow></msub> = −<msub><mrow>∑
-   </mrow><mrow>e</mrow></msub><msub><mrow>p</mrow><mrow>j</mrow></msub>(e)<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub><msub><mrow>p</mrow><mrow>j</mrow></msub>(e),
-</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<mstyle class="label" id="x10-103001r1"></mstyle><!-- endlabel --><msub><mrow><mi>R</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>K</mi><mo>−</mo><msub><mrow><mi>H</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>H</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><mo>−</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi></mrow></msub><msub><mrow><mi>p</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>p</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>e</mi><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
 <!-- l. 28 --><p class="noindent">is the information content of the column in bits and
-<!-- l. 29 --><math display="inline">K</math> the
+<!-- l. 29 --><math display="inline"><mi>K</mi></math> the
 size of the alphabet [<a id="x10-103002"></a><a id="page.257"></a><a href="#X0-schneider_1990_logos">41</a>]. Conserved positions — steps that almost always come
 at that distance from the anchor — are tall, variable positions are low. The logo
 is the aligned counterpart of the continuation-entropy tree of section <a href="05-trees-of-prefixes-and-patterns.html#the-continuationentropy-tree">5.2.3</a>: the
@@ -130,19 +127,19 @@ sequence.
 stream of timestamped events. Mannila, Toivonen and Verkamo defined <span class="ec-lmri-10x-x-109">episodes</span>
 for this setting [<a id="x10-105001"></a><a id="page.258"></a><a href="#X0-mannila_1997_episodes">38</a>]. A <span class="ec-lmri-10x-x-109">serial </span>episode is an ordered sequence of events,
 a <span class="ec-lmri-10x-x-109">parallel </span>episode a set of events in any order. Given a window width
-<!-- l. 37 --><math display="inline">w</math>, WINEPI slides
-a window <!-- l. 37 --><math display="inline">[s,s + w)</math>
+<!-- l. 37 --><math display="inline"><mi>w</mi></math>, WINEPI slides
+a window <!-- l. 37 --><math display="inline"><mo>[</mo><mi>s</mi><mo>,</mo><mi>s</mi><mo>+</mo><mi>w</mi><mo>)</mo></math>
 over the stream and defines the frequency of an episode as the share of the
 windows that contain it; MINEPI counts its <span class="ec-lmri-10x-x-109">minimal occurrences</span>, time intervals
-<!-- l. 37 --><math display="inline"><mrow>[<msub><mrow>t</mrow><mrow>s</mrow></msub>,<msub><mrow>t</mrow><mrow>e</mrow></msub>]</mrow></math> of width
-below <!-- l. 37 --><math display="inline">w</math>
+<!-- l. 37 --><math display="inline"><mrow><mo>[</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>]</mo></mrow></math> of width
+below <!-- l. 37 --><math display="inline"><mi>w</mi></math>
 that contain the episode and no shorter interval inside them does. A window
-<!-- l. 37 --><math display="inline">[s,s + w)</math> contains the
-occurrence <!-- l. 37 --><math display="inline"><mrow>[<msub><mrow>t</mrow><mrow>s</mrow></msub>,<msub><mrow>t</mrow><mrow>e</mrow></msub>]</mrow></math>
-exactly when <!-- l. 37 --><math display="inline"><mrow><msub><mrow>t</mrow><mrow>e</mrow></msub> −w &lt; s ≤<msub><mrow>t</mrow><mrow>s</mrow></msub></mrow></math>,
+<!-- l. 37 --><math display="inline"><mo>[</mo><mi>s</mi><mo>,</mo><mi>s</mi><mo>+</mo><mi>w</mi><mo>)</mo></math> contains the
+occurrence <!-- l. 37 --><math display="inline"><mrow><mo>[</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>,</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>]</mo></mrow></math>
+exactly when <!-- l. 37 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>−</mo><mi>w</mi><mo>&lt;</mo><mi>s</mi><mo>≤</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></msub></mrow></math>,
 so the WINEPI frequency of a serial episode is the total length of the union
 of these intervals over its minimal occurrences, divided by the length
-<!-- l. 37 --><math display="inline">T + w</math> of
+<!-- l. 37 --><math display="inline"><mi>T</mi><mo>+</mo><mi>w</mi></math> of
 the range of window starts; <span class="ec-lmtt-10x-x-109">spmviz </span>computes it this way, without materializing
 the windows. Serial episodes are grown one event at a time from the minimal
 occurrences of their prefixes, parallel episodes level by level, as in GSP. The
@@ -163,29 +160,25 @@ event data [<a id="x10-106004"></a><a href="#X0-chen_2018_synopsis">71</a>]. <sp
 <!-- l. 41 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></math> contains
 the single events and a set of contiguous patterns. Every sequence is covered
 greedily from left to right by the code table, longest patterns first; the <span class="ec-lmri-10x-x-109">usage</span>
-<!-- l. 41 --><math display="inline">u(X)</math> of a
-code <!-- l. 41 --><math display="inline">X</math> is
+<!-- l. 41 --><math display="inline"><mi>u</mi><mo>(</mo><mi>X</mi><mo>)</mo></math> of a
+code <!-- l. 41 --><math display="inline"><mi>X</mi></math> is
 the number of times it is used in the covers, and its code length is the Shannon code
-length <!-- l. 41 --><math display="inline"><mrow> −<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>(u(X)∕<msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>Y </mrow></msub>u(Y ))</mrow></math>.
+length <!-- l. 41 --><math display="inline"><mrow><mo>−</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mo>(</mo><mi>u</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>∕</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>Y</mi></mrow></msub><mi>u</mi><mo>(</mo><mi>Y</mi><mo>)</mo><mo>)</mo></mrow></math>.
 The total description length is </p><table class="equation"><tr><td>
 <!-- l. 42 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x10-106005r2"></mstyle><!-- endlabel -->L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>) = L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>)+L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>∣<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>),<mspace class="qquad" width="2em"></mspace>L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>∣<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>) =<msub><mrow> ∑
-   </mrow><mrow>X</mrow></msub>u(X)(−<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub> <mfrac><mrow>u(X)</mrow>
-<mrow><msub><mrow>∑
-  </mrow><mrow>Y </mrow></msub>u(Y )</mrow></mfrac>),
-</mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
-<!-- l. 46 --><p class="noindent">where <!-- l. 47 --><math display="inline"><mrow>L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>)</mrow></math>
+<mstyle class="label" id="x10-106005r2"></mstyle><!-- endlabel --><mi>L</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>)</mo><mo>=</mo><mi>L</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle><mo>)</mo><mo>+</mo><mi>L</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>∣</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>L</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>∣</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>X</mi></mrow></msub><mi>u</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>(</mo><mo>−</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub> <mfrac><mrow><mi>u</mi><mo>(</mo><mi>X</mi><mo>)</mo></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>Y</mi></mrow></msub><mi>u</mi><mo>(</mo><mi>Y</mi><mo>)</mo></mrow></mfrac><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
+<!-- l. 46 --><p class="noindent">where <!-- l. 47 --><math display="inline"><mrow><mi>L</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle><mo>)</mo></mrow></math>
 encodes every pattern of the table by the codes of its events in
 the singleton table and by its own code. Candidate patterns, the
 contiguous frequent sequences, are tried in order of decreasing
-<!-- l. 47 --><math display="inline"><mrow>σ(X)<mspace class="thinspace" width="0.17em"></mspace>(|X|−1)</mrow></math>, the
+<!-- l. 47 --><math display="inline"><mrow><mi>σ</mi><mo>(</mo><mi>X</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><mo>|</mo><mi>X</mi><mo>|</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>, the
 number of codes a pattern could save in the covers, and kept when they shorten
-<!-- l. 47 --><math display="inline">L</math>; a
+<!-- l. 47 --><math display="inline"><mi>L</mi></math>; a
 final pass removes patterns whose removal shortens it further. The result is a
 handful of patterns that together explain the data, with the compression ratio
-<!-- l. 47 --><math display="inline"><mrow>L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>)∕L(<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></mrow><mrow>0</mrow></msub>,<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>)</mrow></math> against the
-singleton-only table <!-- l. 47 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></mrow><mrow>0</mrow></msub></math>
+<!-- l. 47 --><math display="inline"><mrow><mi>L</mi><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>)</mo><mo>∕</mo><mi>L</mi><mo>(</mo><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></mrow><mrow><mn>0</mn></mrow></msub><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>)</mo></mrow></math> against the
+singleton-only table <!-- l. 47 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></mrow><mrow><mn>0</mn></mrow></msub></math>
 as a measure of how much structure they capture. The <span class="ec-lmri-10x-x-109">cover plot </span>shows the
                                                                      
 
@@ -228,8 +221,8 @@ selected patterns, their usages, the covers and the description lengths, drawn b
 <h3 class="sectionHead" id="examples5"><span class="titlemark">8.4   </span> <a id="x10-1080008.4"></a>Examples</h3>
 <!-- l. 79 --><p class="noindent"><span class="paragraphHead" id="index-plots"> <a id="x10-109000"></a><span class="ec-lmbx-10x-x-109">Index plots.</span></span>
    Figure <a href="#index-plot-of-eighty-alarm-floods-sorted-by-two-highlighted-patterns-whose-earliest-occurrences-are-marked">8.1</a> shows eighty synthetic alarm floods sorted by two patterns, the pump
-cascade <!-- l. 79 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖫𝖮𝖶𝖥𝖫𝖮𝖶</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖳𝖱𝖨𝖯</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖯𝖴𝖬𝖯𝖲𝖳𝖠𝖱𝖳</mtext></mstyle>⟩</mrow></math>and the
-cooling pair <!-- l. 79 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢-𝖧𝖨𝖳𝖤𝖬𝖯</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢-𝖵𝖠𝖫𝖵𝖤</mtext></mstyle>⟩</mrow></math>;
+cascade <!-- l. 79 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖫𝖮𝖶𝖥𝖫𝖮𝖶</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖳𝖱𝖨𝖯</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖯𝖴𝖬𝖯𝖲𝖳𝖠𝖱𝖳</mtext></mstyle><mo>⟩</mo></mrow></math>and the
+cooling pair <!-- l. 79 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢-𝖧𝖨𝖳𝖤𝖬𝖯</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢-𝖵𝖠𝖫𝖵𝖤</mtext></mstyle><mo>⟩</mo></mrow></math>;
 their earliest occurrences are marked, and the floods that contain them come
 first. Sorted by length (fig. <a href="#the-same-floods-sorted-by-length">8.2</a>), the same plot shows how long the floods
 are.
@@ -333,7 +326,7 @@ and its middle phrase twice.
 <!-- l. 119 --><p class="noindent"><span class="paragraphHead" id="episodes-of-an-alarm-stream"> <a id="x10-114000"></a><span class="ec-lmbx-10x-x-109">Episodes of an alarm stream.</span></span>
    The busiest day of the alkylation plant, 1,150 events, is treated as one stream with
 times in minutes. With a ten-minute window, the most frequent serial episode of two
-events is <!-- l. 119 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1132</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1136</mtext></mstyle>⟩</mrow></math>,
+events is <!-- l. 119 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1132</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1136</mtext></mstyle><mo>⟩</mo></mrow></math>,
 contained in 8% of the windows, with 12 minimal occurrences; fig. <a href="#minimal-occurrences-of-the-eight-most-frequent-serial-episodes-of-the-busiest-day-of-the-alarm-log-window-ten-minutes-the-numbers-are-winepi-frequencies">8.11</a> draws the
 minimal occurrences of the eight most frequent serial episodes.
 </p>
@@ -353,7 +346,7 @@ frequencies.</span> </span></figcaption><!-- tex4ht:label?: x10-114007r11  -->
    From the contiguous frequent sequences of the daily routines, the MDL summary
 keeps eight patterns that shorten the description to 76% of the singleton code
 (fig. <a href="#the-mdl-cover-of-forty-days-every-run-of-activities-is-colored-by-the-summary-pattern-that-covers-it">8.12</a>); among them are the three persona-specific mornings and the evenings
-<!-- l. 125 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝗈𝗋𝗄</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝗆𝗆𝗎𝗍𝖾</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗀𝗒𝗆</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖽𝗂𝗇𝗇𝖾𝗋</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗍𝗏</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗌𝗅𝖾𝖾𝗉</mtext></mstyle>⟩</mrow></math>.
+<!-- l. 125 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝗈𝗋𝗄</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝗆𝗆𝗎𝗍𝖾</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗀𝗒𝗆</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖽𝗂𝗇𝗇𝖾𝗋</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗍𝗏</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗌𝗅𝖾𝖾𝗉</mtext></mstyle><mo>⟩</mo></mrow></math>.
 Allowing 2, 5, 10 or 20 patterns gives compression ratios of 0.93, 0.90, 0.77 and
 0.73: the first patterns explain most of the structure.
 </p>

@@ -54,21 +54,20 @@ case.
 <h3 class="sectionHead" id="theory2"><span class="titlemark">5.2   </span> <a id="x7-570005.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="prefix-trees-and-pattern-trees"><span class="titlemark">5.2.1   </span> <a id="x7-580005.2.1"></a>Prefix trees and pattern trees</h4>
 <!-- l. 14 --><p class="noindent">The <span class="ec-lmri-10x-x-109">prefix tree </span>(trie) of a database <!-- l. 14 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
-has a root <!-- l. 14 --><math display="inline">∅</math>and
-a node <!-- l. 14 --><math display="inline">v</math> for
-every prefix <!-- l. 14 --><math display="inline"><mrow>⟨<msub><mrow>s</mrow><mrow>1</mrow></msub>⋯<msub><mrow>s</mrow><mrow>d</mrow></msub>⟩</mrow></math>
+has a root <!-- l. 14 --><math display="inline"><mo>∅</mo></math>and
+a node <!-- l. 14 --><math display="inline"><mi>v</mi></math> for
+every prefix <!-- l. 14 --><math display="inline"><mrow><mo>⟨</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>d</mi></mrow></msub><mo>⟩</mo></mrow></math>
 that occurs at the start of at least one sequence;
-<!-- l. 14 --><math display="inline">v</math> is a child of
-the node of <!-- l. 14 --><math display="inline"><mrow>⟨<msub><mrow>s</mrow><mrow>1</mrow></msub>⋯<msub><mrow>s</mrow><mrow>d−1</mrow></msub>⟩</mrow></math>.
-Its weight <!-- l. 14 --><math display="inline">n(v)</math>
+<!-- l. 14 --><math display="inline"><mi>v</mi></math> is a child of
+the node of <!-- l. 14 --><math display="inline"><mrow><mo>⟨</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⟩</mo></mrow></math>.
+Its weight <!-- l. 14 --><math display="inline"><mi>n</mi><mo>(</mo><mi>v</mi><mo>)</mo></math>
 is the number of sequences that start with the prefix, and
-<!-- l. 14 --><math display="inline"><mrow><msub><mrow>n</mrow><mrow>$</mrow></msub>(v)</mrow></math>
+<!-- l. 14 --><math display="inline"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mo>$</mo></mrow></msub><mo>(</mo><mi>v</mi><mo>)</mo></mrow></math>
 the number of those that end there. The weights satisfy
-<!-- l. 14 --><math display="inline"><mrow>n(v) = <msub><mrow>n</mrow><mrow>$</mrow></msub>(v) +<msub><mrow> ∑
-  <!-- nolimits --></mrow><mrow>u∈<mstyle class="text"><mtext>children</mtext></mstyle>(v)</mrow></msub>n(u)</mrow></math>, the
+<!-- l. 14 --><math display="inline"><mrow><mi>n</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>n</mi></mrow><mrow><mo>$</mo></mrow></msub><mo>(</mo><mi>v</mi><mo>)</mo><mo>+</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>u</mi><mo>∈</mo><mstyle class="text"><mtext>children</mtext></mstyle><mo>(</mo><mi>v</mi><mo>)</mo></mrow></msub><mi>n</mi><mo>(</mo><mi>u</mi><mo>)</mo></mrow></math>, the
 conservation law that makes the tree drawable as a space-filling diagram. A depth
 limit and a minimum weight keep the tree readable; <span class="ec-lmtt-10x-x-109">spmviz </span>also offers to keep only
-the <!-- l. 14 --><math display="inline">k</math>
+the <!-- l. 14 --><math display="inline"><mi>k</mi></math>
 heaviest children of every node.
 </p><!-- l. 16 --><p class="indent">   The <span class="ec-lmri-10x-x-109">pattern tree </span>of a prefix-closed pattern set is the extension tree with the
 supports as weights. It differs from the prefix tree in two ways: a pattern may
@@ -78,11 +77,11 @@ of the same node. Both trees are drawn by the same functions; which
 of the two is drawn depends on whether a database or a pattern set is
 passed.
 </p><!-- l. 18 --><p class="indent">   An <span class="ec-lmri-10x-x-109">anchored </span>tree starts every sequence at the first occurrence of an anchor pattern
-<!-- l. 18 --><math display="inline">α</math>. The
+<!-- l. 18 --><math display="inline"><mi>α</mi></math>. The
 <span class="ec-lmri-10x-x-109">forward </span>tree is the prefix tree of the suffixes after the occurrence, the <span class="ec-lmri-10x-x-109">backward </span>tree
 the prefix tree of the reversed prefixes before it; together they form the double tree of
-<!-- l. 18 --><math display="inline">α</math> [<a id="x7-58001"></a><a id="page.126"></a><a href="#X0-culy_2010_doubletree">58</a>]. Sequences
-that do not contain <!-- l. 18 --><math display="inline">α</math>
+<!-- l. 18 --><math display="inline"><mi>α</mi></math> [<a id="x7-58001"></a><a id="page.126"></a><a href="#X0-culy_2010_doubletree">58</a>]. Sequences
+that do not contain <!-- l. 18 --><math display="inline"><mi>α</mi></math>
 are left out.
 </p>
 <figure class="figure">
@@ -91,7 +90,7 @@ are left out.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.  </span></span><span class="content"><span class="ec-lmr-10">A  prefix  tree,  its  continuation  entropies  and  its  icicle.  (b)
 Node   weights   are   the   numbers   of   sequences   starting   with   the   prefix;</span>
-<!-- l. 60 --><math display="inline">H(v)</math>
+<!-- l. 60 --><math display="inline"><mi>H</mi><mo>(</mo><mi>v</mi><mo>)</mo></math>
 <span class="ec-lmr-10">is the entropy of the next step, the end of the sequence included. (c) The icicle
 stacks the nodes of each depth with heights proportional to their weights; the gap
 under a node is the share of sequences that end there. A sunburst is the same
@@ -119,21 +118,19 @@ backward tree on the left [<a id="x7-59005"></a><a href="#X0-culy_2010_doubletre
 </p>
 <h4 class="subsectionHead" id="the-continuationentropy-tree"><span class="titlemark">5.2.3   </span> <a id="x7-600005.2.3"></a>The continuation-entropy tree</h4>
 <!-- l. 72 --><p class="noindent">Where is the next step of a process predictable, and where do the cases scatter? Let
-<!-- l. 72 --><math display="inline"><mrow>P(e∣v) = n(<msub><mrow>u</mrow><mrow>e</mrow></msub>)∕n(v)</mrow></math> be the share of the
-sequences through node <!-- l. 72 --><math display="inline">v</math>
-that continue with event <!-- l. 72 --><math display="inline">e</math>
-(the child <!-- l. 72 --><math display="inline"><msub><mrow>u</mrow><mrow>e</mrow></msub></math>),
-and <!-- l. 72 --><math display="inline"><mrow>P($∣v) = <msub><mrow>n</mrow><mrow>$</mrow></msub>(v)∕n(v)</mrow></math>
+<!-- l. 72 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><mi>e</mi><mo>∣</mo><mi>v</mi><mo>)</mo><mo>=</mo><mi>n</mi><mo>(</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>e</mi></mrow></msub><mo>)</mo><mo>∕</mo><mi>n</mi><mo>(</mo><mi>v</mi><mo>)</mo></mrow></math> be the share of the
+sequences through node <!-- l. 72 --><math display="inline"><mi>v</mi></math>
+that continue with event <!-- l. 72 --><math display="inline"><mi>e</mi></math>
+(the child <!-- l. 72 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>e</mi></mrow></msub></math>),
+and <!-- l. 72 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><mo>$</mo><mo>∣</mo><mi>v</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>n</mi></mrow><mrow><mo>$</mo></mrow></msub><mo>(</mo><mi>v</mi><mo>)</mo><mo>∕</mo><mi>n</mi><mo>(</mo><mi>v</mi><mo>)</mo></mrow></math>
 the share that end. The <span class="ec-lmri-10x-x-109">continuation entropy </span>of the node is </p><table class="equation"><tr><td>
 <!-- l. 73 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-60001r1"></mstyle><!-- endlabel -->H(v) = −<msub><mrow>∑
-   </mrow><mrow>e∈<mstyle mathvariant="script"><mtext mathvariant="script">I</mtext></mstyle>∪{$}</mrow></msub>P(e∣v)<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>P(e∣v)<mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>bits</mtext></mstyle>,
-</mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<mstyle class="label" id="x7-60001r1"></mstyle><!-- endlabel --><mi>H</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><mo>−</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>e</mi><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">I</mtext></mstyle><mo>∪</mo><mo>{</mo><mo>$</mo><mo>}</mo></mrow></msub><mi>P</mi><mo>(</mo><mi>e</mi><mo>∣</mo><mi>v</mi><mo>)</mo><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>P</mi><mo>(</mo><mi>e</mi><mo>∣</mo><mi>v</mi><mo>)</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>bits</mtext></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
 <!-- l. 76 --><p class="noindent">zero when the next step is certain and
-<!-- l. 77 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>K</mrow></math> when
-<!-- l. 77 --><math display="inline">K</math>
+<!-- l. 77 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>K</mi></mrow></math> when
+<!-- l. 77 --><math display="inline"><mi>K</mi></math>
 continuations are equally likely. Coloring the prefix tree by
-<!-- l. 77 --><math display="inline">H(v)</math>, from
+<!-- l. 77 --><math display="inline"><mi>H</mi><mo>(</mo><mi>v</mi><mo>)</mo></math>, from
 green (predictable) to vermilion (branching), makes the decision points of a
 process visible at a glance (fig. <a href="#a-prefix-tree-its-continuation-entropies-and-its-icicle">5.1</a>b). For monitoring and process improvement
 these are the places where a warning, a recommendation or a redesign pays off;
@@ -147,26 +144,23 @@ makes the next step more predictable.
 <h4 class="subsectionHead" id="the-contrast-tree"><span class="titlemark">5.2.4   </span> <a id="x7-610005.2.4"></a>The contrast tree</h4>
 <!-- l. 81 --><p class="noindent">When the cases fall into groups — mobile and desktop visitors, converted and
 lost customers, shifts of a plant — the tree can show where the groups differ. Let
-<!-- l. 81 --><math display="inline">a(v)</math> and
-<!-- l. 81 --><math display="inline">b(v)</math>
+<!-- l. 81 --><math display="inline"><mi>a</mi><mo>(</mo><mi>v</mi><mo>)</mo></math> and
+<!-- l. 81 --><math display="inline"><mi>b</mi><mo>(</mo><mi>v</mi><mo>)</mo></math>
 be the numbers of sequences of the positive group (size
-<!-- l. 81 --><math display="inline"><msub><mrow>N</mrow><mrow>1</mrow></msub></math>) and of the rest
-(size <!-- l. 81 --><math display="inline"><msub><mrow>N</mrow><mrow>0</mrow></msub></math>) that
-pass through <!-- l. 81 --><math display="inline">v</math>.
+<!-- l. 81 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub></math>) and of the rest
+(size <!-- l. 81 --><math display="inline"><msub><mrow><mi>N</mi></mrow><mrow><mn>0</mn></mrow></msub></math>) that
+pass through <!-- l. 81 --><math display="inline"><mi>v</mi></math>.
 The contrast tree colors each node by the smoothed log-ratio of the relative
 frequencies, </p><table class="equation"><tr><td>
 <!-- l. 82 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-61001r2"></mstyle><!-- endlabel -->r(v) =<msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub><mfrac><mrow>(a(v) + <mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle>)∕(<msub><mrow>N</mrow><mrow>1</mrow></msub> + 1)</mrow>
-<mrow>(b(v) + <mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle>)∕(<msub><mrow>N</mrow><mrow>0</mrow></msub> + 1)</mrow></mfrac>,
-</mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
+<mstyle class="label" id="x7-61001r2"></mstyle><!-- endlabel --><mi>r</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mfrac><mrow><mo>(</mo><mi>a</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>)</mo><mo>∕</mo><mo>(</mo><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow>
+<mrow><mo>(</mo><mi>b</mi><mo>(</mo><mi>v</mi><mo>)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>)</mo><mo>∕</mo><mo>(</mo><msub><mrow><mi>N</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
 <!-- l. 85 --><p class="noindent">on a diverging scale: blue nodes are typical of the positive group, vermilion
 nodes of the rest, white nodes of neither. The pseudocounts keep
-<!-- l. 86 --><math display="inline">r</math> finite
+<!-- l. 86 --><math display="inline"><mi>r</mi></math> finite
 where one group never passes. For frequent sequences, <span class="ec-lmtt-10x-x-109">measures.contrast</span>
 adds the growth rate of Dong and Li’s emerging patterns [<a id="x7-61002"></a><a id="page.131"></a><a href="#X0-dong_1999_emerging">76</a>] and the
-<!-- l. 86 --><math display="inline">p</math>-value
+<!-- l. 86 --><math display="inline"><mi>p</mi></math>-value
 of Fisher’s exact test for every pattern, so that the visual impression can be
 checked statistically.
 </p>
@@ -210,9 +204,9 @@ open games after 1.e4 e5, the Sicilian Defence after 1.e4 c5, the closed
 games after 1.d4 d5 and the Indian systems after 1.d4 Nf6. The icicle of
 fig. <a href="#the-opening-tree-as-an-icicle-columns-are-plies-heights-are-numbers-of-games-empty-space-marks-games-that-leave-the-tree">5.3</a> shows the same tree with labels that can be read, and fig. <a href="#sunbursts-of-the-opening-tree-at-depths-and-">5.4</a> the
 effect of the depth limit. The contiguous frequent sequences of the games
-(<!-- l. 116 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 1</mrow></math>, 5% support) recover
-the main lines: <!-- l. 116 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖾4</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖾5</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖭𝖿3</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖭𝖼6</mtext></mstyle>⟩</mrow></math>is played
-in 468 games, the Sicilian <!-- l. 116 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖾4</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼5</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖭𝖿3</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖽6</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖽4</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗑𝖽4</mtext></mstyle>⟩</mrow></math>
+(<!-- l. 116 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>, 5% support) recover
+the main lines: <!-- l. 116 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖾4</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖾5</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖭𝖿3</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖭𝖼6</mtext></mstyle><mo>⟩</mo></mrow></math>is played
+in 468 games, the Sicilian <!-- l. 116 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖾4</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼5</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖭𝖿3</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖽6</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖽4</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗑𝖽4</mtext></mstyle><mo>⟩</mo></mrow></math>
 in 156.
 </p>
 <!-- l. 118 --><pre class="lstinputlisting" id="listing-16"><span class="label"><a id="x7-64001r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.datasets.load_chess_openings(2000, random_state=0)</span> 
@@ -241,7 +235,7 @@ page and continue to search, category and product pages, reviews, the
 cart, checkout and payment, or leave. In the continuation-entropy tree of
 fig. <a href="#the-continuationentropy-tree-of-a-thousand-webshop-journeys-green-nodes-have-a-predictable-next-page-vermilion-nodes-are-decision-points">5.5</a> the product pages are vermilion: after a product page visitors
 scatter almost evenly between the cart, leaving and reading reviews (after
-<!-- l. 126 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗁𝗈𝗆𝖾</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗍𝖾𝗀𝗈𝗋𝗒</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗉𝗋𝗈𝖽𝗎𝖼𝗍</mtext></mstyle>⟩</mrow></math> the
+<!-- l. 126 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗁𝗈𝗆𝖾</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗍𝖾𝗀𝗈𝗋𝗒</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗉𝗋𝗈𝖽𝗎𝖼𝗍</mtext></mstyle><mo>⟩</mo></mrow></math> the
 three shares are 0.29, 0.25 and 0.21). The mean entropy of the frequent
 sequences hardly falls with their length (1.08 bits for single pages, 0.94
 bits for four pages): in this shop the history says little about the next
@@ -261,9 +255,9 @@ nodes have a predictable next page, vermilion nodes are decision points.</span> 
    What happens before and after a visitor puts something into the
 cart? The double tree of fig. <a href="#the-double-tree-of-the-cart-page-the-steps-before-left-read-backwards-and-after-right-the-first-visit-to-the-cart">5.6</a> answers in one picture. The same
 view works for melodies: fig. <a href="#the-double-tree-of-the-motif-edc-in-the-phrases-of-thirteen-songs">5.7</a> shows the context of the motif
-<!-- l. 132 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖤</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖣</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢</mtext></mstyle>⟩</mrow></math> in the
+<!-- l. 132 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖤</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖣</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢</mtext></mstyle><mo>⟩</mo></mrow></math> in the
 phrases of thirteen public-domain songs, and fig. <a href="#a-longer-pivot-the-context-of-product-cart-">5.8</a> the context of the longer
-pivot <!-- l. 132 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗉𝗋𝗈𝖽𝗎𝖼𝗍</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗋𝗍</mtext></mstyle>⟩</mrow></math>.
+pivot <!-- l. 132 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗉𝗋𝗈𝖽𝗎𝖼𝗍</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗋𝗍</mtext></mstyle><mo>⟩</mo></mrow></math>.
 </p>
 <!-- l. 134 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x7-66001r18"></a></span><span style="color:#000000"><span class="ec-lmtt-9">shop</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.datasets.make_customer_journeys(1000, random_state=0)</span> 
 </span><span class="label"><a id="x7-66002r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_double_tree</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">shop</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cart</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_depth=3, min_count=15)</span></span>
@@ -283,16 +277,16 @@ backwards) and after (right) the first visit to the cart.</span> </span></figcap
 <!-- l. 140 --><p class="noindent" id="a-longer-pivot-the-context-of-product-cart-"><img alt="Figure 5.8" class="exfig" src="figures/03_trees/plot_03_word_tree_3.png"/> <a id="x7-66007r8"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.8.         </span></span><span class="content"><span class="ec-lmr-10">A         longer         pivot:         the         context         of</span>
-<!-- l. 140 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗉𝗋𝗈𝖽𝗎𝖼𝗍</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗋𝗍</mtext></mstyle>⟩</mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x7-66007r8  -->
+<!-- l. 140 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗉𝗋𝗈𝖽𝗎𝖼𝗍</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗋𝗍</mtext></mstyle><mo>⟩</mo></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x7-66007r8  -->
 </figure>
 <!-- l. 142 --><p class="noindent"><span class="paragraphHead" id="contrast"> <a id="x7-67000"></a><span class="ec-lmbx-10x-x-109">Contrast.</span></span>
    Desktop visitors of the synthetic shop reach the cart, checkout and payment
 more often than mobile visitors. The contrast sunburst of fig. <a href="#the-contrast-sunburst-of-desktop-blue-and-mobile-vermilion-visitors">5.9</a> shows
 where the paths diverge, and the contrast table confirms the impression:
-<!-- l. 142 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗋𝗍</mtext></mstyle>⟩</mrow></math> is supported
+<!-- l. 142 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝖺𝗋𝗍</mtext></mstyle><mo>⟩</mo></mrow></math> is supported
 by 39% of the desktop sessions, with a log-ratio of 0.65 against the mobile ones and a
-Fisher <!-- l. 142 --><math display="inline">p</math>-value
-of <!-- l. 142 --><math display="inline"><mrow>4 ⋅1<msup><mrow>0</mrow><mrow>−9</mrow></msup></mrow></math>.
+Fisher <!-- l. 142 --><math display="inline"><mi>p</mi></math>-value
+of <!-- l. 142 --><math display="inline"><mrow><mn>4</mn><mo>⋅</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo>−</mo><mn>9</mn></mrow></msup></mrow></math>.
 Figure <a href="#the-contrast-sunburst-of-converted-blue-and-lost-vermilion-visitors-first-three-steps">5.10</a> contrasts converted and lost visitors.
 </p>
 <!-- l. 144 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x7-67001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_sunburst</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_depth=4, color_by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">contrast</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">groups=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">device</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">positive=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">desktop</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 

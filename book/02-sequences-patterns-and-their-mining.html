@@ -56,48 +56,47 @@ prefixes.
 <!-- l. 14 --><p class="noindent">Let <!-- l. 14 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">I</mtext></mstyle></math>
 be a finite set of items (events, pages, alarms). An <span class="ec-lmri-10x-x-109">itemset </span>is a non-empty subset
 of <!-- l. 14 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">I</mtext></mstyle></math>, a
-<span class="ec-lmri-10x-x-109">sequence </span><!-- l. 14 --><math display="inline"><mrow>s = ⟨<msub><mrow>s</mrow><mrow>1</mrow></msub><msub><mrow>s</mrow><mrow>2</mrow></msub>⋯<msub><mrow>s</mrow><mrow>n</mrow></msub>⟩</mrow></math>
+<span class="ec-lmri-10x-x-109">sequence </span><!-- l. 14 --><math display="inline"><mrow><mi>s</mi><mo>=</mo><mo>⟨</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>⟩</mo></mrow></math>
 an ordered list of itemsets, its <span class="ec-lmri-10x-x-109">elements</span>; the <span class="ec-lmri-10x-x-109">length </span>of
-<!-- l. 14 --><math display="inline">s</math> is the total
-number of items <!-- l. 14 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>j</mrow></msub>|<msub><mrow>s</mrow><mrow>j</mrow></msub>|</mrow></math>.
+<!-- l. 14 --><math display="inline"><mi>s</mi></math> is the total
+number of items <!-- l. 14 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><mo>|</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>|</mo></mrow></math>.
 When every element is a single item we write
-<!-- l. 14 --><math display="inline"><mrow>⟨a<mspace class="thinspace" width="0.17em"></mspace>b<mspace class="thinspace" width="0.17em"></mspace>c⟩</mrow></math>; parentheses group
-simultaneous items, as in <!-- l. 14 --><math display="inline"><mrow>⟨a<mspace class="thinspace" width="0.17em"></mspace>(bc)<mspace class="thinspace" width="0.17em"></mspace>d⟩</mrow></math>.
-A <span class="ec-lmri-10x-x-109">sequence database </span><!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle> = (<msup><mrow>s</mrow><mrow>(1)</mrow></msup>,…,<msup><mrow>s</mrow><mrow>(N)</mrow></msup>)</mrow></math>
+<!-- l. 14 --><math display="inline"><mrow><mo>⟨</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><mi>b</mi><mspace class="thinspace" width="0.17em"></mspace><mi>c</mi><mo>⟩</mo></mrow></math>; parentheses group
+simultaneous items, as in <!-- l. 14 --><math display="inline"><mrow><mo>⟨</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><mi>bc</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>d</mi><mo>⟩</mo></mrow></math>.
+A <span class="ec-lmri-10x-x-109">sequence database </span><!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle><mo>=</mo><mo>(</mo><msup><mrow><mi>s</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msup><mo>,</mo><mo>…</mo><mo>,</mo><msup><mrow><mi>s</mi></mrow><mrow><mo>(</mo><mi>N</mi><mo>)</mo></mrow></msup><mo>)</mo></mrow></math>
 is a list of sequences, each with an identifier and possibly a timestamp
-<!-- l. 14 --><math display="inline"><msub><mrow>t</mrow><mrow>j</mrow></msub></math>
+<!-- l. 14 --><math display="inline"><msub><mrow><mi>t</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
 for each element and attributes (device, group, outcome) for the whole
 sequence.
-</p><!-- l. 16 --><p class="indent">   A sequence <!-- l. 16 --><math display="inline"><mrow>φ = ⟨<msub><mrow>φ</mrow><mrow>1</mrow></msub>⋯<msub><mrow>φ</mrow><mrow>m</mrow></msub>⟩</mrow></math>
-is <span class="ec-lmri-10x-x-109">contained </span>in <!-- l. 16 --><math display="inline">s</math>,
-written <!-- l. 16 --><math display="inline">φ ⊑s</math>, if there
-are indices <!-- l. 16 --><math display="inline"><mrow><msub><mrow>j</mrow><mrow>1</mrow></msub> &lt; <msub><mrow>j</mrow><mrow>2</mrow></msub> &lt; ⋯ &lt; <msub><mrow>j</mrow><mrow>m</mrow></msub></mrow></math>
-with <!-- l. 16 --><math display="inline"><mrow><msub><mrow>φ</mrow><mrow>k</mrow></msub> ⊆<msub><mrow>s</mrow><mrow><msub><mrow>j</mrow><mrow>k</mrow></msub></mrow></msub></mrow></math> for every
-<!-- l. 16 --><math display="inline">k</math>; the indices form
-an <span class="ec-lmri-10x-x-109">occurrence </span>of <!-- l. 16 --><math display="inline">φ</math>.
+</p><!-- l. 16 --><p class="indent">   A sequence <!-- l. 16 --><math display="inline"><mrow><mi>φ</mi><mo>=</mo><mo>⟨</mo><msub><mrow><mi>φ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo>⟩</mo></mrow></math>
+is <span class="ec-lmri-10x-x-109">contained </span>in <!-- l. 16 --><math display="inline"><mi>s</mi></math>,
+written <!-- l. 16 --><math display="inline"><mi>φ</mi><mo>⊑</mo><mi>s</mi></math>, if there
+are indices <!-- l. 16 --><math display="inline"><mrow><msub><mrow><mi>j</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>&lt;</mo><msub><mrow><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>&lt;</mo><mo>⋯</mo><mo>&lt;</mo><msub><mrow><mi>j</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math>
+with <!-- l. 16 --><math display="inline"><mrow><msub><mrow><mi>φ</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>⊆</mo><msub><mrow><mi>s</mi></mrow><mrow><msub><mrow><mi>j</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub></mrow></math> for every
+<!-- l. 16 --><math display="inline"><mi>k</mi></math>; the indices form
+an <span class="ec-lmri-10x-x-109">occurrence </span>of <!-- l. 16 --><math display="inline"><mi>φ</mi></math>.
 Constraints restrict the admissible occurrences [<a id="x4-17001"></a><a id="page.22"></a><a href="#X0-srikant_1996_gsp">7</a>, <a id="x4-17002"></a><a href="#X0-wang_2022_seq2pat">26</a>]:
 </p>
 <ul class="itemize1">
 <li class="itemize">a <span class="ec-lmri-10x-x-109">gap </span>constraint bounds the distance of consecutive matched elements,
-     <!-- l. 19 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> ≤<msub><mrow>j</mrow><mrow>k+1</mrow></msub> −<msub><mrow>j</mrow><mrow>k</mrow></msub> ≤<msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math>;
-     following the convention of SPMF [<a id="x4-17003"></a><a href="#X0-fournier_2016_spmf">28</a>], <!-- l. 19 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 1</mrow></math>
-     requires adjacent elements and <!-- l. 19 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 2</mrow></math>
+     <!-- l. 19 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>≤</mo><msub><mrow><mi>j</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mi>j</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>≤</mo><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math>;
+     following the convention of SPMF [<a id="x4-17003"></a><a href="#X0-fournier_2016_spmf">28</a>], <!-- l. 19 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>
+     requires adjacent elements and <!-- l. 19 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>
      allows one element in between;
      </li>
-<li class="itemize">a <span class="ec-lmri-10x-x-109">span </span>constraint bounds the whole occurrence, <!-- l. 20 --><math display="inline"><mrow><msub><mrow>j</mrow><mrow>m</mrow></msub> −<msub><mrow>j</mrow><mrow>1</mrow></msub> ≤w</mrow></math>;
+<li class="itemize">a <span class="ec-lmri-10x-x-109">span </span>constraint bounds the whole occurrence, <!-- l. 20 --><math display="inline"><mrow><msub><mrow><mi>j</mi></mrow><mrow><mi>m</mi></mrow></msub><mo>−</mo><msub><mrow><mi>j</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>≤</mo><mi>w</mi></mrow></math>;
      </li>
-<li class="itemize">with timestamps, both bounds can be applied to <!-- l. 21 --><math display="inline"><mrow><msub><mrow>t</mrow><mrow><msub><mrow>j</mrow><mrow>k+1</mrow></msub></mrow></msub> −<msub><mrow>t</mrow><mrow><msub><mrow>j</mrow><mrow>k</mrow></msub></mrow></msub></mrow></math>
-     and <!-- l. 21 --><math display="inline"><mrow><msub><mrow>t</mrow><mrow><msub><mrow>j</mrow><mrow>m</mrow></msub></mrow></msub> −<msub><mrow>t</mrow><mrow><msub><mrow>j</mrow><mrow>1</mrow></msub></mrow></msub></mrow></math>
+<li class="itemize">with timestamps, both bounds can be applied to <!-- l. 21 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><msub><mrow><mi>j</mi></mrow><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></msub><mo>−</mo><msub><mrow><mi>t</mi></mrow><mrow><msub><mrow><mi>j</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></msub></mrow></math>
+     and <!-- l. 21 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><msub><mrow><mi>j</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></msub><mo>−</mo><msub><mrow><mi>t</mi></mrow><mrow><msub><mrow><mi>j</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></msub></mrow></math>
      instead of the indices.</li></ul>
-<!-- l. 24 --><p class="noindent">The <span class="ec-lmri-10x-x-109">support </span><!-- l. 24 --><math display="inline">σ(φ)</math> is the
+<!-- l. 24 --><p class="noindent">The <span class="ec-lmri-10x-x-109">support </span><!-- l. 24 --><math display="inline"><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math> is the
 number of sequences of <!-- l. 24 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math>
-that contain <!-- l. 24 --><math display="inline">φ</math>
+that contain <!-- l. 24 --><math display="inline"><mi>φ</mi></math>
 under the constraints, and the <span class="ec-lmri-10x-x-109">relative support </span>is
-<!-- l. 24 --><math display="inline">σ(φ)∕N</math>. Given a
-threshold <!-- l. 24 --><math display="inline"><msub><mrow>σ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math>,
+<!-- l. 24 --><math display="inline"><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>∕</mo><mi>N</mi></math>. Given a
+threshold <!-- l. 24 --><math display="inline"><msub><mrow><mi>σ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math>,
 the set of <span class="ec-lmri-10x-x-109">frequent sequences </span>or <span class="ec-lmri-10x-x-109">sequential patterns </span>is
-<!-- l. 24 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle> = {φ : σ(φ) ≥<msub><mrow>σ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>}</mrow></math>.
+<!-- l. 24 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle><mo>=</mo><mo>{</mo><mi>φ</mi><mo>:</mo><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>≥</mo><msub><mrow><mi>σ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>}</mo></mrow></math>.
 Figure <a href="#the-database-of-the-prefixspan-paper-and-part-of-its-extension-tree">2.1</a> shows the four-sequence database of the PrefixSpan paper [<a id="x4-17004"></a><a id="page.23"></a><a href="#X0-pei_2001_prefixspan">30</a>], the
 running toy example of this chapter.
 </p>
@@ -107,69 +106,67 @@ running toy example of this chapter.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1.          </span></span><span class="content"><span class="ec-lmr-10">The          database          of          the          PrefixSpan
 paper        [</span><a href="#X0-pei_2001_prefixspan"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">]        and        part        of        its        extension        tree        at</span>
-<!-- l. 104 --><math display="inline"><mrow><msub><mrow>σ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 2</mrow></math><span class="ec-lmr-10">.
+<!-- l. 104 --><math display="inline"><mrow><msub><mrow><mi>σ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math><span class="ec-lmr-10">.
 (a)       Simultaneous       items       are       stacked;       each       color       is
 one        item;        the        outlined        tiles        are        occurrences        of</span>
-<!-- l. 104 --><math display="inline"><mrow>⟨a<mspace class="thinspace" width="0.17em"></mspace>c<mspace class="thinspace" width="0.17em"></mspace>b⟩</mrow></math><span class="ec-lmr-10">.
+<!-- l. 104 --><math display="inline"><mrow><mo>⟨</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><mi>c</mi><mspace class="thinspace" width="0.17em"></mspace><mi>b</mi><mo>⟩</mo></mrow></math><span class="ec-lmr-10">.
 (b) Every frequent sequence is the child of its prefix; the edge carries the confidence
 of the extension.</span>
 </span></figcaption><!-- tex4ht:label?: x4-17005r1  -->
 </figure>
 <h4 class="subsectionHead" id="antimonotonicity-and-the-extension-tree"><span class="titlemark">2.2.2   </span> <a id="x4-180002.2.2"></a>Anti-monotonicity and the extension tree</h4>
 <!-- l. 110 --><p class="noindent">Without constraints, every subsequence of a sequence contained in
-<!-- l. 110 --><math display="inline">s</math> is contained
-in <!-- l. 110 --><math display="inline">s</math> as well,
-so <!-- l. 110 --><math display="inline"><mrow><msup><mrow>φ</mrow><mrow>′</mrow></msup> ⊑φ</mrow></math> implies
-<!-- l. 110 --><math display="inline"><mrow>σ(<msup><mrow>φ</mrow><mrow>′</mrow></msup>) ≥σ(φ)</mrow></math>: support is
+<!-- l. 110 --><math display="inline"><mi>s</mi></math> is contained
+in <!-- l. 110 --><math display="inline"><mi>s</mi></math> as well,
+so <!-- l. 110 --><math display="inline"><mrow><msup><mrow><mi>φ</mi></mrow><mrow><mo>′</mo></mrow></msup><mo>⊑</mo><mi>φ</mi></mrow></math> implies
+<!-- l. 110 --><math display="inline"><mrow><mi>σ</mi><mo>(</mo><msup><mrow><mi>φ</mi></mrow><mrow><mo>′</mo></mrow></msup><mo>)</mo><mo>≥</mo><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></mrow></math>: support is
 <span class="ec-lmri-10x-x-109">anti-monotone</span>, and <!-- l. 110 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle></math>
 is closed under taking subsequences. This is the property that makes mining
 feasible. Gap constraints weaken it: deleting a middle element of an occurrence
-with <!-- l. 110 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 1</mrow></math>
+with <!-- l. 110 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>
 leaves a gap of two, so a subsequence of a frequent sequence need not be frequent.
 Prefixes survive, however, because truncating an occurrence after its
-<!-- l. 110 --><math display="inline">k</math>-th
+<!-- l. 110 --><math display="inline"><mi>k</mi></math>-th
 element keeps every gap and shortens the span. Under all constraints of section <a href="#sequences-and-containment">2.2.1</a>
 the set <!-- l. 110 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle></math>
 is therefore <span class="ec-lmri-10x-x-109">prefix-closed</span>.
-</p><!-- l. 112 --><p class="indent">   The <span class="ec-lmri-10x-x-109">parent </span><!-- l. 112 --><math display="inline">π(φ)</math>
+</p><!-- l. 112 --><p class="indent">   The <span class="ec-lmri-10x-x-109">parent </span><!-- l. 112 --><math display="inline"><mi>π</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math>
 of a pattern is the pattern without its last item; conversely
-<!-- l. 112 --><math display="inline">φ</math> is a one-item
-<span class="ec-lmri-10x-x-109">extension </span>of <!-- l. 112 --><math display="inline">π(φ)</math>,
+<!-- l. 112 --><math display="inline"><mi>φ</mi></math> is a one-item
+<span class="ec-lmri-10x-x-109">extension </span>of <!-- l. 112 --><math display="inline"><mi>π</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math>,
 either a <span class="ec-lmri-10x-x-109">sequence extension </span>that appends a new element,
-<!-- l. 112 --><math display="inline"><mrow>⟨a<mspace class="thinspace" width="0.17em"></mspace>c⟩→⟨a<mspace class="thinspace" width="0.17em"></mspace>c<mspace class="thinspace" width="0.17em"></mspace>b⟩</mrow></math>,
+<!-- l. 112 --><math display="inline"><mrow><mo>⟨</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><mi>c</mi><mo>⟩</mo><mo>→</mo><mo>⟨</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><mi>c</mi><mspace class="thinspace" width="0.17em"></mspace><mi>b</mi><mo>⟩</mo></mrow></math>,
 or an <span class="ec-lmri-10x-x-109">itemset extension </span>that adds an item to the last element,
-<!-- l. 112 --><math display="inline"><mrow>⟨a<mspace class="thinspace" width="0.17em"></mspace>b⟩→⟨a<mspace class="thinspace" width="0.17em"></mspace>(bc)⟩</mrow></math>
+<!-- l. 112 --><math display="inline"><mrow><mo>⟨</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><mi>b</mi><mo>⟩</mo><mo>→</mo><mo>⟨</mo><mi>a</mi><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><mi>bc</mi><mo>)</mo><mo>⟩</mo></mrow></math>
 [<a id="x4-18001"></a><a id="page.26"></a><a href="#X0-pei_2004_prefixspan">8</a>, <a id="x4-18002"></a><a href="#X0-ayres_2002_spam">10</a>]. The parent relation turns a prefix-closed
 <!-- l. 112 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle></math> into
 a forest whose roots are the frequent single items: the <span class="ec-lmri-10x-x-109">extension tree</span>. Its edges
 carry the <span class="ec-lmri-10x-x-109">confidence </span>of the extension, the share of the sequences containing the
 parent that also contain the child, </p><table class="equation"><tr><td>
 <!-- l. 113 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-18003r1"></mstyle><!-- endlabel -->c(φ) =   <mfrac><mrow>σ(φ)</mrow>
-<mrow>σ(π(φ))</mrow></mfrac> ∈(0,1],<mspace class="qquad" width="2em"></mspace>c∗(φ) =   <mfrac><mrow>σ(φ)</mrow>
-<mrow>σ(⟨<msub><mrow>y</mrow><mrow>1</mrow></msub>⟩)</mrow></mfrac> =<munder class="msub"><mrow> ∏
-   </mrow><mrow>ψ</mrow></munder>c(ψ),
-</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
-<!-- l. 117 --><p class="noindent">where <!-- l. 118 --><math display="inline"><msub><mrow>y</mrow><mrow>1</mrow></msub></math> is the
-first item of <!-- l. 118 --><math display="inline">φ</math>
+<mstyle class="label" id="x4-18003r1"></mstyle><!-- endlabel --><mi>c</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></mrow>
+<mrow><mi>σ</mi><mo>(</mo><mi>π</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>)</mo></mrow></mfrac><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>c</mi><mo>∗</mo><mo>(</mo><mi>φ</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></mrow>
+<mrow><mi>σ</mi><mo>(</mo><mo>⟨</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⟩</mo><mo>)</mo></mrow></mfrac><mo>=</mo><munder class="msub"><mrow><mo>∏</mo></mrow><mrow><mi>ψ</mi></mrow></munder><mi>c</mi><mo>(</mo><mi>ψ</mi><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 117 --><p class="noindent">where <!-- l. 118 --><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub></math> is the
+first item of <!-- l. 118 --><math display="inline"><mi>φ</mi></math>
 and the product runs over the patterns on the path from
-<!-- l. 118 --><math display="inline"><mrow>⟨<msub><mrow>y</mrow><mrow>1</mrow></msub>⟩</mrow></math> to
-<!-- l. 118 --><math display="inline">φ</math>. The <span class="ec-lmri-10x-x-109">cumulative
-confidence </span><!-- l. 118 --><math display="inline">c∗(φ)</math>
+<!-- l. 118 --><math display="inline"><mrow><mo>⟨</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⟩</mo></mrow></math> to
+<!-- l. 118 --><math display="inline"><mi>φ</mi></math>. The <span class="ec-lmri-10x-x-109">cumulative
+confidence </span><!-- l. 118 --><math display="inline"><mi>c</mi><mo>∗</mo><mo>(</mo><mi>φ</mi><mo>)</mo></math>
 is the share of the sequences starting the tree that reach
-<!-- l. 118 --><math display="inline">φ</math>. Bántay
+<!-- l. 118 --><math display="inline"><mi>φ</mi></math>. Bántay
 and Abonyi draw exactly this tree, with these weights, in their weighted network view
 (chapter <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences">4</a>) [<a id="x4-18004"></a><a id="page.27"></a><a href="#X0-bantay_2024_nbvfs">1</a>]. The confidence of the last extension is related to classical rule measures: if
-<!-- l. 118 --><math display="inline">y</math> is the added item,
-the <span class="ec-lmri-10x-x-109">lift </span><!-- l. 118 --><math display="inline"><mrow>c(φ)<mspace class="thinspace" width="0.17em"></mspace>N∕σ(⟨y⟩)</mrow></math> compares it
-with the frequency of <!-- l. 118 --><math display="inline">y</math>
+<!-- l. 118 --><math display="inline"><mi>y</mi></math> is the added item,
+the <span class="ec-lmri-10x-x-109">lift </span><!-- l. 118 --><math display="inline"><mrow><mi>c</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>N</mi><mo>∕</mo><mi>σ</mi><mo>(</mo><mo>⟨</mo><mi>y</mi><mo>⟩</mo><mo>)</mo></mrow></math> compares it
+with the frequency of <!-- l. 118 --><math display="inline"><mi>y</mi></math>
 alone, and lifts well above one mark extensions that are more than coincidences.
    
 </p>
 <h4 class="subsectionHead" id="condensed-representations"><span class="titlemark">2.2.3   </span> <a id="x4-190002.2.3"></a>Condensed representations</h4>
-<!-- l. 122 --><p class="noindent">A frequent sequence of length <!-- l. 122 --><math display="inline">ℓ</math>
+<!-- l. 122 --><p class="noindent">A frequent sequence of length <!-- l. 122 --><math display="inline"><mi>ℓ</mi></math>
 without constraints implies that all its
-<!-- l. 122 --><math display="inline"><mrow><msup><mrow>2</mrow><mrow>ℓ</mrow></msup> −1</mrow></math> non-empty subsequences
+<!-- l. 122 --><math display="inline"><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>ℓ</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> non-empty subsequences
 are frequent, so <!-- l. 122 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle></math>
 explodes when long patterns exist. Three condensed sets are standard [<a id="x4-19001"></a><a href="#X0-pasquier_1999_closed">31</a>, <a id="x4-19002"></a><a href="#X0-yan_2003_clospan">32</a>, <a id="x4-19003"></a><a href="#X0-wang_2004_bide">33</a>,
 <a id="x4-19004"></a><a href="#X0-lo_2008_generators">34</a>, <a id="x4-19005"></a><a href="#X0-fournier_2014_vmsp">35</a>]:
@@ -188,8 +185,8 @@ explodes when long patterns exist. Three condensed sets are standard [<a id="x4-
 <li class="itemize">a  pattern  is  a  <span class="ec-lmri-10x-x-109">generator  </span>if  no  sub-pattern  has  the  same  support;
      generators are the minimal patterns of their support class.</li></ul>
 <!-- l. 130 --><p class="noindent">When no sensible threshold is known,
-<span class="ec-lmri-10x-x-109">top-</span><!-- l. 130 --><math display="inline">k</math> mining
-returns the <!-- l. 130 --><math display="inline">k</math>
+<span class="ec-lmri-10x-x-109">top-</span><!-- l. 130 --><math display="inline"><mi>k</mi></math> mining
+returns the <!-- l. 130 --><math display="inline"><mi>k</mi></math>
 most frequent patterns, raising the threshold internally as better patterns are
 found [<a id="x4-19006"></a><a id="page.28"></a><a href="#X0-fournier_2013_tks">36</a>]. Other generalizations of the pattern concept appear later in the book:
 sequential rules, which split a pattern into an antecedent and a consequent
@@ -205,30 +202,30 @@ candidate extensions (algorithm <a href="#x4-20001r1">2.1</a>).
 </p>
 <p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web2x.svg"/><a id="x4-20001r1"></a><a id="x4-20002r1"></a><a id="x4-20003r1"></a><a id="x4-20004r2"></a><a id="x4-20005r3"></a><a id="x4-20006r4"></a><a id="x4-20007r5"></a><a id="x4-20008r6"></a><a id="x4-20009r7"></a><a id="x4-20010r8"></a><a id="x4-20011r9"></a>
 <!-- l. 154 --></p><p class="indent">   PrefixSpan [<a id="x4-20012"></a><a id="page.29"></a><a href="#X0-pei_2004_prefixspan">8</a>, <a id="x4-20013"></a><a href="#X0-pei_2001_prefixspan">30</a>] grows patterns in projected databases: the sequences that
-contain <!-- l. 154 --><math display="inline">φ</math>,
+contain <!-- l. 154 --><math display="inline"><mi>φ</mi></math>,
 cut after the place where an occurrence of
-<!-- l. 154 --><math display="inline">φ</math> ends, contain every
-frequent extension of <!-- l. 154 --><math display="inline">φ</math>
+<!-- l. 154 --><math display="inline"><mi>φ</mi></math> ends, contain every
+frequent extension of <!-- l. 154 --><math display="inline"><mi>φ</mi></math>
 in their suffixes. The package uses pseudo-projection (pointers instead of copies)
 and, when a gap or span constraint is set, a map from each possible end point of
 an occurrence to its latest start, which is all a constrained extension needs.
 SPAM [<a id="x4-20014"></a><a href="#X0-ayres_2002_spam">10</a>] represents a pattern by one bit per element of every sequence, set
 where an occurrence of the pattern can end. A sequence extension by
-<!-- l. 154 --><math display="inline">y</math> is the
-bitmap of <!-- l. 154 --><math display="inline">φ</math>
+<!-- l. 154 --><math display="inline"><mi>y</mi></math> is the
+bitmap of <!-- l. 154 --><math display="inline"><mi>φ</mi></math>
 shifted to the right (all positions after the first set bit, or only the next
-<!-- l. 154 --><math display="inline"><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>
+<!-- l. 154 --><math display="inline"><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></math>
                                                                      
 
                                                                      
 positions under a gap constraint) and intersected with the bitmap of
-<!-- l. 154 --><math display="inline">y</math>; an
+<!-- l. 154 --><math display="inline"><mi>y</mi></math>; an
 itemset extension is a plain intersection. In Python the bitmaps of all sequences
 are packed into one arbitrary-precision integer, so the shift and the intersection
 run as single machine-level operations. CM-SPAM [<a id="x4-20015"></a><a href="#X0-fournier_2014_cmspam">11</a>], the algorithm used in the
 NBVFS paper, adds a co-occurrence map that discards extensions whose two-item
-pattern <!-- l. 154 --><math display="inline"><mrow>⟨y′<mspace class="thinspace" width="0.17em"></mspace>y⟩</mrow></math>
-(or <!-- l. 154 --><math display="inline">⟨(y′y)⟩</math>)
+pattern <!-- l. 154 --><math display="inline"><mrow><mo>⟨</mo><mi>y</mi><mo>′</mo><mspace class="thinspace" width="0.17em"></mspace><mi>y</mi><mo>⟩</mo></mrow></math>
+(or <!-- l. 154 --><math display="inline"><mo>⟨</mo><mo>(</mo><mi>y</mi><mo>′</mo><mi>y</mi><mo>)</mo><mo>⟩</mo></math>)
 is infrequent. SPADE [<a id="x4-20016"></a><a href="#X0-zaki_2001_spade">9</a>] stores for every pattern the list of (sequence, end
 position) pairs and joins two lists to obtain the occurrences of an extension.
 GSP [<a id="x4-20017"></a><a href="#X0-srikant_1996_gsp">7</a>] is the level-wise, Apriori-style algorithm: it is the slowest of the
@@ -274,7 +271,7 @@ code.
 <table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/></colgroup><tr id="TBL-3-1-"><td class="td01" id="TBL-3-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Symbol                                                                                                                                                                                                                 </span></td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p> </td><td class="td10" id="TBL-3-1-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">Code</span> </p></td>
 </tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">I</mtext></mstyle></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">item
   alphabet</span> </p> </td><td class="td10" id="TBL-3-2-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">db.alphabet</span> </p></td>
-</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline">N</math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">sequence
+</tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline"><mi>N</mi></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">sequence
   database
   and
   its
@@ -282,21 +279,21 @@ code.
   of
   sequences</span> </p> </td><td class="td10" id="TBL-3-3-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">SequenceDatabase</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">len(db)</span> </p></td>
-</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mrow>s = ⟨<msub><mrow>s</mrow><mrow>1</mrow></msub>⋯<msub><mrow>s</mrow><mrow>n</mrow></msub>⟩</mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">sequence
+</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mrow><mi>s</mi><mo>=</mo><mo>⟨</mo><msub><mrow><mi>s</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>s</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>⟩</mo></mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">sequence
   of
   itemsets</span> </p> </td><td class="td10" id="TBL-3-4-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">db[i]
  </span><span class="ec-lmr-10">(tuple
   of
   tuples)</span> </p></td>
-</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline">φ ⊑s</math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><!-- l. 180 --><math display="inline">φ</math>
+</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mi>φ</mi><mo>⊑</mo><mi>s</mi></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><!-- l. 180 --><math display="inline"><mi>φ</mi></math>
 <span class="ec-lmr-10">is
   contained
   in</span>
-<!-- l. 180 --><math display="inline">s</math>
+<!-- l. 180 --><math display="inline"><mi>s</mi></math>
 <span class="ec-lmr-10">(under
   the
   constraints)</span> </p> </td><td class="td10" id="TBL-3-5-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">db.contains(p)</span> </p></td>
-</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>,<msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>,w</mrow></math> </td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">gap
+</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>,</mo><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>,</mo><mi>w</mi></mrow></math> </td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">gap
   and
   span
   bounds
@@ -307,7 +304,7 @@ code.
   </span><span class="ec-lmtt-10">max_gap</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">max_span</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">gap_unit</span> </p></td>
-</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline">σ(φ)</math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline">σ(φ)∕N</math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">support
+</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline"><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>∕</mo><mi>N</mi></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">support
   and
   relative
   support</span> </p> </td><td class="td10" id="TBL-3-7-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">ps.support</span><span class="ec-lmr-10">,
@@ -316,13 +313,13 @@ code.
   of
   frequent
   sequences</span> </p> </td><td class="td10" id="TBL-3-8-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">PatternSet</span> </p></td>
-</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline">π(φ)</math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">parent:</span>
-<!-- l. 180 --><math display="inline">φ</math>
+</tr><tr id="TBL-3-9-"><td class="td01" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mi>π</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">parent:</span>
+<!-- l. 180 --><math display="inline"><mi>φ</mi></math>
 <span class="ec-lmr-10">without
   its
   last
   item</span> </p> </td><td class="td10" id="TBL-3-9-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">parent_pattern(p)</span> </p></td>
-</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline">c(φ)</math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline">c∗(φ)</math> </td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">confidence
+</tr><tr id="TBL-3-10-"><td class="td01" id="TBL-3-10-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mi>c</mi><mo>(</mo><mi>φ</mi><mo>)</mo></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline"><mi>c</mi><mo>∗</mo><mo>(</mo><mi>φ</mi><mo>)</mo></math> </td><td class="td11" id="TBL-3-10-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">confidence
   and
   cumulative
   confidence,
@@ -331,7 +328,7 @@ code.
 </tr><tr id="TBL-3-11-"><td class="td01" id="TBL-3-11-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle></math> </td><td class="td11" id="TBL-3-11-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">pattern–sequence
   incidence
   matrix</span> </p> </td><td class="td10" id="TBL-3-11-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">ps.incidence()</span> </p></td>
-</tr><tr id="TBL-3-12-"><td class="td01" id="TBL-3-12-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>∗</mrow></msup></math> </td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">confidence
+</tr><tr id="TBL-3-12-"><td class="td01" id="TBL-3-12-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow></msup></math> </td><td class="td11" id="TBL-3-12-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">confidence
   matrix
   and
   its
@@ -339,7 +336,7 @@ code.
   closure
   (chapter </span><a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">)</span> </p> </td><td class="td10" id="TBL-3-12-3" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">confidence_matrix</span><span class="ec-lmr-10">,
   </span><span class="ec-lmtt-10">transitive_confidence</span> </p></td>
-</tr><tr id="TBL-3-13-"><td class="td01" id="TBL-3-13-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> </td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">similarity
+</tr><tr id="TBL-3-13-"><td class="td01" id="TBL-3-13-1" style="text-align:left; white-space:nowrap;"><!-- l. 180 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 180 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> </td><td class="td11" id="TBL-3-13-2" style="text-align:left;"> <!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">similarity
   and
   dissimilarity
   of
@@ -358,12 +355,12 @@ code.
 <li class="itemize">Support is anti-monotone without constraints; with gap constraints the
    frequent sequences are still prefix-closed, so they form the <span class="ec-lmri-10x-x-109">extension tree</span>.
    </li>
-<li class="itemize">Confidence <!-- l. 187 --><math display="inline">c(φ) = σ(φ)∕σ(π(φ))</math>
+<li class="itemize">Confidence <!-- l. 187 --><math display="inline"><mi>c</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>∕</mo><mi>σ</mi><mo>(</mo><mi>π</mi><mo>(</mo><mi>φ</mi><mo>)</mo><mo>)</mo></math>
    weights the edges of the tree; the cumulative confidence is the product
    along the path.
    </li>
 <li class="itemize">Closed patterns are a lossless summary, maximal patterns a compact one;
-   top-<!-- l. 188 --><math display="inline">k</math>
+   top-<!-- l. 188 --><math display="inline"><mi>k</mi></math>
    mining avoids choosing a threshold.
    </li>
 <li class="itemize">PrefixSpan,  SPAM,  CM-SPAM,  SPADE  and  GSP  return  the  same
@@ -377,11 +374,11 @@ back end, and <span class="ec-lmtt-10x-x-109">"auto" </span>picks CM-SPAM unless
                                                                      
 
                                                                      
-top-<!-- l. 195 --><math display="inline">k</math>
+top-<!-- l. 195 --><math display="inline"><mi>k</mi></math>
 mining calls for PrefixSpan. <span class="ec-lmtt-10x-x-109">max_gap</span>, <span class="ec-lmtt-10x-x-109">min_gap</span>, <span class="ec-lmtt-10x-x-109">max_span</span>, <span class="ec-lmtt-10x-x-109">gap_unit</span>,
 <span class="ec-lmtt-10x-x-109">min_length </span>and <span class="ec-lmtt-10x-x-109">max_length </span>set the constraints, and <span class="ec-lmtt-10x-x-109">closed=True</span>
 or <span class="ec-lmtt-10x-x-109">maximal=True </span>condense the result. <span class="ec-lmtt-10x-x-109">sv.topk(db, k) </span>returns the
-<!-- l. 195 --><math display="inline">k</math>
+<!-- l. 195 --><math display="inline"><mi>k</mi></math>
 most frequent patterns. The results compare like Python objects: two
 pattern sets are identical when their <span class="ec-lmtt-10x-x-109">patterns </span>and <span class="ec-lmtt-10x-x-109">support </span>attributes are
 equal.
@@ -399,7 +396,7 @@ equal.
    </pre>
 <h3 class="sectionHead" id="examples"><span class="titlemark">2.6   </span> <a id="x4-230002.6"></a>Examples</h3>
 <!-- l. 202 --><p class="noindent"><span class="paragraphHead" id="a-textbook-database"> <a id="x4-24000"></a><span class="ec-lmbx-10x-x-109">A textbook database.</span></span>
-   At <!-- l. 202 --><math display="inline"><mrow><msub><mrow>σ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 2</mrow></math>
+   At <!-- l. 202 --><math display="inline"><mrow><msub><mrow><mi>σ</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>
 the four sequences of fig. <a href="#the-database-of-the-prefixspan-paper-and-part-of-its-extension-tree">2.1</a> contain 53 frequent sequences, 17 of them closed
 and 10 maximal. The glyph table of fig. <a href="#a-glyph-table-of-the-longest-frequent-sequences-of-the-prefixspan-database">2.2</a> draws every pattern as a row of
 colored tiles, simultaneous items stacked, with bars for its support and
@@ -428,7 +425,7 @@ from waking up to going to sleep. Three hundred days have 19 activities
 and between 9 and 16 steps. The sunburst of fig. <a href="#how-three-hundred-days-begin-the-sunburst-of-the-first-four-activities-rings-are-steps-angles-numbers-of-days">2.4</a> summarizes how
 the days begin before anything is mined; fig. <a href="#the-frequent-sequences-of-the-daily-routines-as-a-pattern-tree-edges-as-wide-as-the-support-three-most-frequent-continuations-per-node">2.5</a> draws the 96 frequent
 sequences found at 30% support when one activity may be skipped
-(<!-- l. 208 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 2</mrow></math>), as
+(<!-- l. 208 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>), as
 a tree that keeps the three most frequent continuations of every node.
 </p>
 <!-- l. 210 --><pre class="lstinputlisting" id="listing-4"><span class="label"><a id="x4-25001r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.datasets.make_daily_routines(300, random_state=0)</span> 
@@ -453,9 +450,9 @@ a tree that keeps the three most frequent continuations of every node.
 as wide as the support, three most frequent continuations per node.</span> </span></figcaption><!-- tex4ht:label?: x4-25013r5  -->
 </figure>
 <!-- l. 217 --><p class="noindent">The gap matters more than the threshold here: with
-<!-- l. 217 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 1</mrow></math> only 25 sequences
-are frequent, with <!-- l. 217 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 2</mrow></math>
-96, with <!-- l. 217 --><math display="inline"><mrow><msub><mrow>g</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = 3</mrow></math>
+<!-- l. 217 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>1</mn></mrow></math> only 25 sequences
+are frequent, with <!-- l. 217 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>
+96, with <!-- l. 217 --><math display="inline"><mrow><msub><mrow><mi>g</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mn>3</mn></mrow></math>
 346, and without a gap constraint 1425, most of them joining activities hours
 apart. The glyph table of the ten most supported patterns of length at least three
 is fig. <a href="#the-ten-most-supported-dailyroutine-patterns-of-length-at-least-three">2.6</a>.
@@ -487,7 +484,7 @@ five built-in miners and the <span class="ec-lmtt-10x-x-109">prefixspan </span>p
 all return the same 890 patterns.</span> </span></figcaption><!-- tex4ht:label?: x4-26012r7  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/01_basics/plot_03_algorithms.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_03_algorithms.html" target="_blank" rel="noopener">Example <code>plot_03_algorithms.py</code> in the gallery</a></p></figure>
 <!-- l. 227 --><p class="noindent"><span class="paragraphHead" id="constraints"> <a id="x4-27000"></a><span class="ec-lmbx-10x-x-109">Constraints.</span></span>
-   A pattern such as <!-- l. 227 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝖺𝗄𝖾 𝗎𝗉</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝖿𝖿𝖾𝖾</mtext></mstyle>⟩</mrow></math>
+   A pattern such as <!-- l. 227 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝖺𝗄𝖾 𝗎𝗉</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝖿𝖿𝖾𝖾</mtext></mstyle><mo>⟩</mo></mrow></math>
 occurs in 276 of the 300 days, in 191 if the two activities must be adjacent, in 151
 if coffee must follow within half an hour, and in 268 if the whole occurrence must
 fit in two hours:
@@ -503,8 +500,8 @@ are.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.8.         </span></span><span class="content"><span class="ec-lmr-10">Sixty         days         as         rows         of         colored
 activities,           sorted           by           the           highlighted           patterns</span>
-<!-- l. 233 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝖺𝗄𝖾 𝗎𝗉</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝖿𝖿𝖾𝖾</mtext></mstyle>⟩</mrow></math>
-<span class="ec-lmr-10">and </span><!-- l. 233 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝗆𝗆𝗎𝗍𝖾</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝗈𝗋𝗄</mtext></mstyle>⟩</mrow></math><span class="ec-lmr-10">,
+<!-- l. 233 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝖺𝗄𝖾 𝗎𝗉</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝖿𝖿𝖾𝖾</mtext></mstyle><mo>⟩</mo></mrow></math>
+<span class="ec-lmr-10">and </span><!-- l. 233 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝗆𝗆𝗎𝗍𝖾</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝗈𝗋𝗄</mtext></mstyle><mo>⟩</mo></mrow></math><span class="ec-lmr-10">,
 whose earliest occurrences are marked.</span> </span></figcaption><!-- tex4ht:label?: x4-27006r8  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/01_basics/plot_04_constraints.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_04_constraints.html" target="_blank" rel="noopener">Example <code>plot_04_constraints.py</code> in the gallery</a></p></figure>
 <!-- l. 1 -->

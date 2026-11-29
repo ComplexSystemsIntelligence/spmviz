@@ -51,10 +51,10 @@ in the same cases is a question about sets, answered by an UpSet plot
 </p>
 <h3 class="sectionHead" id="theory4"><span class="titlemark">7.2   </span> <a id="x9-850007.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="incidence-and-similarity-matrices"><span class="titlemark">7.2.1   </span> <a id="x9-860007.2.1"></a>Incidence and similarity matrices</h4>
-<!-- l. 14 --><p class="noindent">The incidence matrix <!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle> ∈<msup><mrow>{0,1}</mrow><mrow>P×N</mrow></msup></mrow></math>
+<!-- l. 14 --><p class="noindent">The incidence matrix <!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle><mo>∈</mo><msup><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></mrow><mrow><mi>P</mi><mo>×</mo><mi>N</mi></mrow></msup></mrow></math>
 of section <a href="04-network-based-visualization-of-frequent.html#the-transactionbased-map-tm">4.2.3</a> has a row per pattern and a column per sequence. Its rows are ordered
 by the leaf order of a hierarchical clustering of the patterns (average linkage on
-<!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> with the Jaccard
+<!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> with the Jaccard
 similarity <!-- l. 14 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math>,
 with optimal leaf ordering), its columns by the first pattern that each
 sequence supports. Blocks of the seriated matrix are groups of patterns
@@ -68,24 +68,23 @@ common subsequence) or a fused one.
    
 </p>
 <h4 class="subsectionHead" id="sequential-rules-and-the-grouped-matrix"><span class="titlemark">7.2.2   </span> <a id="x9-870007.2.2"></a>Sequential rules and the grouped matrix</h4>
-<!-- l. 18 --><p class="noindent">Splitting a pattern <!-- l. 18 --><math display="inline"><mrow>φ = ⟨<msub><mrow>φ</mrow><mrow>1</mrow></msub>⋯<msub><mrow>φ</mrow><mrow>m</mrow></msub>⟩</mrow></math>
+<!-- l. 18 --><p class="noindent">Splitting a pattern <!-- l. 18 --><math display="inline"><mrow><mi>φ</mi><mo>=</mo><mo>⟨</mo><msub><mrow><mi>φ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo>⟩</mo></mrow></math>
 between two of its elements gives a <span class="ec-lmri-10x-x-109">sequential rule</span>
-<!-- l. 18 --><math display="inline">α ⇒β</math> with
-antecedent <!-- l. 18 --><math display="inline"><mrow>α = ⟨<msub><mrow>φ</mrow><mrow>1</mrow></msub>⋯<msub><mrow>φ</mrow><mrow>q</mrow></msub>⟩</mrow></math>and
-consequent <!-- l. 18 --><math display="inline"><mrow>β = ⟨<msub><mrow>φ</mrow><mrow>q+1</mrow></msub>⋯<msub><mrow>φ</mrow><mrow>m</mrow></msub>⟩</mrow></math>.
+<!-- l. 18 --><math display="inline"><mi>α</mi><mo>⇒</mo><mi>β</mi></math> with
+antecedent <!-- l. 18 --><math display="inline"><mrow><mi>α</mi><mo>=</mo><mo>⟨</mo><msub><mrow><mi>φ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>q</mi></mrow></msub><mo>⟩</mo></mrow></math>and
+consequent <!-- l. 18 --><math display="inline"><mrow><mi>β</mi><mo>=</mo><mo>⟨</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>q</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>⋯</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo>⟩</mo></mrow></math>.
 Its confidence and lift are </p><table class="equation"><tr><td>
 <!-- l. 19 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-87001r1"></mstyle><!-- endlabel -->c(α ⇒β) = <mfrac><mrow>σ(φ)</mrow>
-<mrow>σ(α)</mrow></mfrac>,<mspace class="qquad" width="2em"></mspace>lift<!-- nolimits -->(α ⇒β) = <mfrac><mrow>c(α ⇒β)<mspace class="thinspace" width="0.17em"></mspace>N</mrow>
-<mrow>σ(β)</mrow></mfrac>      :
-</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
-<!-- l. 23 --><p class="noindent">the share of the cases containing <!-- l. 24 --><math display="inline">α</math>
+<mstyle class="label" id="x9-87001r1"></mstyle><!-- endlabel --><mi>c</mi><mo>(</mo><mi>α</mi><mo>⇒</mo><mi>β</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>σ</mi><mo>(</mo><mi>φ</mi><mo>)</mo></mrow>
+<mrow><mi>σ</mi><mo>(</mo><mi>α</mi><mo>)</mo></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>lift</mi><!-- nolimits --><mo>(</mo><mi>α</mi><mo>⇒</mo><mi>β</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>c</mi><mo>(</mo><mi>α</mi><mo>⇒</mo><mi>β</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>N</mi></mrow>
+<mrow><mi>σ</mi><mo>(</mo><mi>β</mi><mo>)</mo></mrow></mfrac><mo>:</mo></mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 23 --><p class="noindent">the share of the cases containing <!-- l. 24 --><math display="inline"><mi>α</mi></math>
                                                                      
 
                                                                      
-in which <!-- l. 24 --><math display="inline">β</math>
+in which <!-- l. 24 --><math display="inline"><mi>β</mi></math>
 follows, and the ratio of this share to the frequency of
-<!-- l. 24 --><math display="inline">β</math>
+<!-- l. 24 --><math display="inline"><mi>β</mi></math>
 alone. Rules of this kind, read from frequent sequences, have been used for
 sequence prediction [<a id="x9-87002"></a><a id="page.216"></a><a href="#X0-fournier_2012_rules">37</a>] and for alarm suppression [<a id="x9-87003"></a><a href="#X0-dorgo_2018_suppression">2</a>]. The grouped matrix of
 Hahsler and Karpienko puts antecedents in the columns and consequents
@@ -108,17 +107,14 @@ contrast.
 <h4 class="subsectionHead" id="pattern-landscapes"><span class="titlemark">7.2.4   </span> <a id="x9-890007.2.4"></a>Pattern landscapes</h4>
 <!-- l. 32 --><p class="noindent">Maps of several hundred patterns are crowded, and the eye looks for regions rather
 than points. The <span class="ec-lmri-10x-x-109">pattern landscape </span>turns a map into a terrain. Given coordinates
-<!-- l. 32 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub></math> of the
+<!-- l. 32 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></math> of the
 patterns, from the transaction map for instance, it draws the support-weighted
 Gaussian kernel density </p><table class="equation"><tr><td>
 <!-- l. 33 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x9-89001r2"></mstyle><!-- endlabel -->f(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle>) = <mfrac><mrow><msub><mrow>∑
-  </mrow><mrow>i</mrow></msub>σ(<msub><mrow>φ</mrow><mrow>i</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>K</mrow><mrow>h</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub>)</mrow>
-<mrow><msub><mrow>∑
-  </mrow><mrow>i</mrow></msub>σ(<msub><mrow>φ</mrow><mrow>i</mrow></msub>)</mrow></mfrac>        ,
-</mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<mstyle class="label" id="x9-89001r2"></mstyle><!-- endlabel --><mi>f</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi></mrow></msub><mi>σ</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>K</mi></mrow><mrow><mi>h</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi></mrow></msub><mi>σ</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
 <!-- l. 36 --><p class="noindent">as contour levels, with the bandwidth
-<!-- l. 37 --><math display="inline">h</math>
+<!-- l. 37 --><math display="inline"><mi>h</mi></math>
 chosen by Scott’s rule or by the analyst. Families of frequent patterns that occur
 in the same cases become mountains, isolated combinations remain in the plains,
 and every peak is named after the most supported long pattern near it. The
@@ -128,16 +124,16 @@ their weight visible at once.
 </p>
 <h4 class="subsectionHead" id="lattices-and-set-views"><span class="titlemark">7.2.5   </span> <a id="x9-900007.2.5"></a>Lattices and set views</h4>
 <!-- l. 41 --><p class="noindent">Containment orders the frequent sequences. Their <span class="ec-lmri-10x-x-109">Hasse diagram </span>has an edge
-<!-- l. 41 --><math display="inline">φ →ψ</math> whenever
-<!-- l. 41 --><math display="inline">ψ</math> has one item
-more than <!-- l. 41 --><math display="inline">φ</math>
+<!-- l. 41 --><math display="inline"><mi>φ</mi><mo>→</mo><mi>ψ</mi></math> whenever
+<!-- l. 41 --><math display="inline"><mi>ψ</mi></math> has one item
+more than <!-- l. 41 --><math display="inline"><mi>φ</mi></math>
 and contains it, wherever the item is inserted; drawn with one row per length
 and the closed patterns ringed, it shows how the pattern set is built
 from short patterns and where the support stops changing. The lattice
 is denser than the extension tree, in which every pattern has a single
 parent, so it is drawn for a few levels and the most supported patterns of
 each.
-</p><!-- l. 43 --><p class="indent">   The supporting sets <!-- l. 43 --><math display="inline"><msub><mrow>T</mrow><mrow>i</mrow></msub></math>
+</p><!-- l. 43 --><p class="indent">   The supporting sets <!-- l. 43 --><math display="inline"><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 of the patterns can also be compared as sets. The <span class="ec-lmri-10x-x-109">UpSet </span>plot [<a id="x9-90001"></a><a id="page.218"></a><a href="#X0-lex_2014_upset">67</a>] lists the
 intersections of the supporting sets of a few patterns as rows of a dot matrix,
 with a bar for the number of sequences in each exact intersection and a bar for
@@ -215,8 +211,8 @@ same patterns.</span> </span></figcaption><!-- tex4ht:label?: x9-93007r3  -->
 <!-- l. 71 --><p class="noindent"><span class="paragraphHead" id="rules"> <a id="x9-94000"></a><span class="ec-lmbx-10x-x-109">Rules.</span></span>
    The rules of confidence at least 0.6 of the alarm floods (fig. <a href="#grouped-matrix-of-the-sequential-rules-of-the-alarm-floods-antecedents-in-columns-consequents-in-rows-balloon-area-support-color-lift">7.4</a>)
 pair every alarm with the operator action that ends its cascade:
-<!-- l. 71 --><math display="inline"><mrow><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖫𝖮𝖶𝖥𝖫𝖮𝖶</mtext></mstyle> ⇒<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖯𝖴𝖬𝖯𝖲𝖳𝖠𝖱𝖳</mtext></mstyle></mrow></math> has confidence
-1 and lift 2.99, <!-- l. 71 --><math display="inline"><mrow><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖪-𝖲𝖴𝖱𝖦𝖤</mtext></mstyle> ⇒<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖫𝖮𝖠𝖣𝖣𝖮𝖶𝖭</mtext></mstyle></mrow></math>
+<!-- l. 71 --><math display="inline"><mrow><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖫𝖮𝖶𝖥𝖫𝖮𝖶</mtext></mstyle><mo>⇒</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖯𝖴𝖬𝖯𝖲𝖳𝖠𝖱𝖳</mtext></mstyle></mrow></math> has confidence
+1 and lift 2.99, <!-- l. 71 --><math display="inline"><mrow><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖪-𝖲𝖴𝖱𝖦𝖤</mtext></mstyle><mo>⇒</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖫𝖮𝖠𝖣𝖣𝖮𝖶𝖭</mtext></mstyle></mrow></math>
 confidence 1 and lift 3.0. Figure <a href="#the-same-rules-colored-by-confidence">7.5</a> colors the same balloons by confidence.
 </p>
 <!-- l. 73 --><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x9-94001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ps.rules(min_confidence=0.6)</span> 
@@ -238,7 +234,7 @@ antecedents in columns, consequents in rows, balloon area = support, color = lif
    Figure <a href="#the-clickstream-patterns-by-relative-support-and-confidence-grey-lines-join-every-pattern-to-its-parent">7.6</a> places the 241 frequent sequences of the click-stream in the plane
 of relative support and confidence; fig. <a href="#the-clickstream-patterns-of-length-at-least-two-by-confidence-and-lift-colored-by-start-event">7.7</a> in the plane of confidence and lift.
 The patterns with the highest lift are repetitions of <span class="ec-lmss-10x-x-109">Your situation </span>and the pair
-<!-- l. 79 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖳𝗁𝖾 𝗅𝖺𝖻𝗈𝗋 𝗆𝖺𝗋𝗄𝖾𝗍</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝗍𝗁𝖾𝗋 𝗂𝗇𝖿𝗈𝗋𝗆𝖺𝗍𝗂𝗈𝗇</mtext></mstyle>⟩</mrow></math>: rare
+<!-- l. 79 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖳𝗁𝖾 𝗅𝖺𝖻𝗈𝗋 𝗆𝖺𝗋𝗄𝖾𝗍</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝗍𝗁𝖾𝗋 𝗂𝗇𝖿𝗈𝗋𝗆𝖺𝗍𝗂𝗈𝗇</mtext></mstyle><mo>⟩</mo></mrow></math>: rare
 services that, once visited, are visited again or followed by a specific next
 one.
 </p>

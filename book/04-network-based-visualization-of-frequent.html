@@ -59,17 +59,17 @@ similarity directly. Multidimensional scaling turns each similarity into a map
 </p>
 <h3 class="sectionHead" id="theory1"><span class="titlemark">4.2   </span> <a id="x6-410004.2"></a>Theory</h3>
 <h4 class="subsectionHead" id="the-weighted-extension-network-wn"><span class="titlemark">4.2.1   </span> <a id="x6-420004.2.1"></a>The weighted extension network (WN)</h4>
-<!-- l. 14 --><p class="noindent">Let <!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle> = {<msub><mrow>φ</mrow><mrow>1</mrow></msub>,…,<msub><mrow>φ</mrow><mrow>P </mrow></msub>}</mrow></math>
+<!-- l. 14 --><p class="noindent">Let <!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">F</mtext></mstyle><mo>=</mo><mo>{</mo><msub><mrow><mi>φ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>P</mi></mrow></msub><mo>}</mo></mrow></math>
 be a prefix-closed set of frequent sequences, for instance one mined with a
 gap constraint. The <span class="ec-lmri-10x-x-109">weighted extension network </span>has a node for every
-<!-- l. 14 --><math display="inline"><msub><mrow>φ</mrow><mrow>i</mrow></msub></math> and an edge
-<!-- l. 14 --><math display="inline"><mrow><msub><mrow>φ</mrow><mrow>i</mrow></msub> →<msub><mrow>φ</mrow><mrow>j</mrow></msub></mrow></math> whenever
-<!-- l. 14 --><math display="inline"><mrow><msub><mrow>φ</mrow><mrow>i</mrow></msub> = π(<msub><mrow>φ</mrow><mrow>j</mrow></msub>)</mrow></math>, weighted by
-the confidence <!-- l. 14 --><math display="inline"><mrow>c(<msub><mrow>φ</mrow><mrow>j</mrow></msub>) = σ(<msub><mrow>φ</mrow><mrow>j</mrow></msub>)∕σ(<msub><mrow>φ</mrow><mrow>i</mrow></msub>)</mrow></math>.
+<!-- l. 14 --><math display="inline"><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub></math> and an edge
+<!-- l. 14 --><math display="inline"><mrow><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>→</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> whenever
+<!-- l. 14 --><math display="inline"><mrow><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>π</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math>, weighted by
+the confidence <!-- l. 14 --><math display="inline"><mrow><mi>c</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mo>=</mo><mi>σ</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mo>∕</mo><mi>σ</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></math>.
 The network is a forest; each tree is rooted at a frequent single event, the <span class="ec-lmri-10x-x-109">start
 event </span>of its sequences. In the drawing of the paper the color of a node
 encodes the length of the sequence, its size the cumulative confidence
-<!-- l. 14 --><math display="inline"><mrow>c∗(<msub><mrow>φ</mrow><mrow>j</mrow></msub>)</mrow></math>, the
+<!-- l. 14 --><math display="inline"><mrow><mi>c</mi><mo>∗</mo><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math>, the
 share of the sequences of the start event that reach it, and the width of an edge
 the confidence [<a id="x6-42001"></a><a id="page.76"></a><a href="#X0-bantay_2024_nbvfs">1</a>]. Two layouts suit a forest: a <span class="ec-lmri-10x-x-109">radial </span>layout that puts one start
 event in the centre and the longer sequences on concentric rings, and a
@@ -85,47 +85,40 @@ not related in the picture at all.
 </p>
 <h4 class="subsectionHead" id="the-confidencebased-map-cm"><span class="titlemark">4.2.2   </span> <a id="x6-430004.2.2"></a>The confidence-based map (CM)</h4>
 <!-- l. 20 --><p class="noindent">The CM view extends the confidences of the extension tree to all pairs of sequences. Let
-<!-- l. 20 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle> ∈<msup><mrow>[0,1]</mrow><mrow>P×P </mrow></msup></mrow></math> be the <span class="ec-lmri-10x-x-109">confidence
-matrix</span>, <!-- l. 20 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ij</mrow></msub> = c(<msub><mrow>φ</mrow><mrow>j</mrow></msub>)</mrow></math>
-if <!-- l. 20 --><math display="inline"><mrow><msub><mrow>φ</mrow><mrow>i</mrow></msub> = π(<msub><mrow>φ</mrow><mrow>j</mrow></msub>)</mrow></math> and
+<!-- l. 20 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>∈</mo><msup><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mrow><mi>P</mi><mo>×</mo><mi>P</mi></mrow></msup></mrow></math> be the <span class="ec-lmri-10x-x-109">confidence
+matrix</span>, <!-- l. 20 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><mi>c</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math>
+if <!-- l. 20 --><math display="inline"><mrow><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>π</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math> and
                                                                      
 
                                                                      
-<!-- l. 20 --><math display="inline"><mrow><msub><mrow>a</mrow><mrow>ij</mrow></msub> = 0</mrow></math> otherwise,
-and let <!-- l. 20 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>(0)</mrow></msup> = max(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>)</mrow></math>
+<!-- l. 20 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math> otherwise,
+and let <!-- l. 20 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></msup><mo>=</mo><mi>max</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mo>,</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>)</mo></mrow></math>
 be its symmetrization. Two sequences of the same tree are connected
 by a unique path, and the paper defines their similarity as the product
 of the confidences along it; sequences of different trees are not
 similar at all. The definition is the <span class="ec-lmri-10x-x-109">max-product transitive closure </span>of
-<!-- l. 20 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow>(0)</mrow></msup></math>,
+<!-- l. 20 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></msup></math>,
 </p><table class="equation"><tr><td>
 <!-- l. 21 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-43001r1"></mstyle><!-- endlabel --><msubsup><mrow>a</mrow><mrow>ij</mrow><mrow>∗</mrow></msubsup> =<msub><mrow> max </mrow><mrow>
-<mstyle class="text"><mtext>paths </mtext></mstyle>i=<msub><mrow>k</mrow><mrow>0</mrow></msub>,<msub><mrow>k</mrow><mrow>1</mrow></msub>,…,<msub><mrow>k</mrow><mrow>r</mrow></msub>=j</mrow></msub><mspace class="nbsp" width="0.33em"></mspace><munderover accent="false" accentunder="false"><mrow> ∏
-  </mrow><mrow>q=1</mrow><mrow>r</mrow></munderover><msubsup><mrow>s</mrow><mrow><msub><mrow>
-k</mrow><mrow>q−1</mrow></msub><msub><mrow>k</mrow><mrow>q</mrow></msub></mrow><mrow>(0)</mrow></msubsup>,<mspace class="qquad" width="2em"></mspace><msubsup><mrow>a</mrow><mrow>
-ii</mrow><mrow>∗</mrow></msubsup> = 1,
-</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<mstyle class="label" id="x6-43001r1"></mstyle><!-- endlabel --><msubsup><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mo>∗</mo></mrow></msubsup><mo>=</mo><msub><mrow><mi>max</mi></mrow><mrow>
+<mstyle class="text"><mtext>paths </mtext></mstyle><mi>i</mi><mo>=</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>,</mo><msub><mrow><mi>k</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><mi>j</mi></mrow></msub><mspace class="nbsp" width="0.33em"></mspace><munderover accent="false" accentunder="false"><mrow><mo>∏</mo></mrow><mrow><mi>q</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>r</mi></mrow></munderover><msubsup><mrow><mi>s</mi></mrow><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>q</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>q</mi></mrow></msub></mrow><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></msubsup><mo>,</mo><mspace class="qquad" width="2em"></mspace><msubsup><mrow><mi>a</mi></mrow><mrow><mi>ii</mi></mrow><mrow><mo>∗</mo></mrow></msubsup><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
 <!-- l. 24 --><p class="noindent">which in a forest reduces to the product along the unique path. Because all weights
-lie in <!-- l. 25 --><math display="inline">[0,1]</math>, a
+lie in <!-- l. 25 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>, a
 product can only shrink along a path, and one pass of the Floyd–Warshall recursion
-<!-- l. 25 --><math display="inline"><mrow><msubsup><mrow>a</mrow><mrow>ij</mrow><mrow>∗</mrow></msubsup> ←max(<munderover accent="false" accentunder="false"><mrow>a</mrow><mrow>ij</mrow><mrow>∗</mrow></munderover>,<mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow>a</mrow><mrow>ik</mrow><mrow>∗</mrow></msubsup><msubsup><mrow>a</mrow><mrow>kj</mrow><mrow>∗</mrow></msubsup>)</mrow></math> over all
-intermediate nodes <!-- l. 25 --><math display="inline">k</math>
-in the <!-- l. 25 --><math display="inline">(max,×)</math>
+<!-- l. 25 --><math display="inline"><mrow><msubsup><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mo>∗</mo></mrow></msubsup><mo>←</mo><mi>max</mi><mo>(</mo><munderover accent="false" accentunder="false"><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mo>∗</mo></mrow></munderover><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><msubsup><mrow><mi>a</mi></mrow><mrow><mi>ik</mi></mrow><mrow><mo>∗</mo></mrow></msubsup><msubsup><mrow><mi>a</mi></mrow><mrow><mi>kj</mi></mrow><mrow><mo>∗</mo></mrow></msubsup><mo>)</mo></mrow></math> over all
+intermediate nodes <!-- l. 25 --><math display="inline"><mi>k</mi></math>
+in the <!-- l. 25 --><math display="inline"><mo>(</mo><mi>max</mi><mo>,</mo><mo>×</mo><mo>)</mo></math>
 semiring computes the closure exactly. The dissimilarity
-<!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow>∗</mrow></msup></mrow></math> is then
+<!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><mo>−</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow></msup></mrow></math> is then
 embedded in the plane by metric multidimensional scaling (MDS) [<a id="x6-43002"></a><a id="page.77"></a><a href="#X0-borg_2005_mds">20</a>]: coordinates
-<!-- l. 25 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub> ∈<msup><mrow>ℝ</mrow><mrow>2</mrow></msup></mrow></math> are
+<!-- l. 25 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>∈</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> are
 sought that minimize the <span class="ec-lmri-10x-x-109">stress</span> </p><table class="equation"><tr><td>
 <!-- l. 26 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-43003r2"></mstyle><!-- endlabel --><msub><mrow>σ</mrow><mrow>1</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle>) = <msqrt><mrow><mfrac><mrow><msub><mrow> ∑
-  </mrow><mrow>i&lt;j</mrow></msub><msup><mrow>( <mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>j</mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> −<msub><mrow>d</mrow><mrow>ij</mrow></msub>)</mrow><mrow>2</mrow></msup></mrow>
-<mrow><msub><mrow> ∑
-  </mrow><mrow>i&lt;j</mrow></msub><msubsup><mrow>d</mrow><mrow>ij</mrow><mrow>2</mrow></msubsup></mrow></mfrac></mrow></msqrt>             ,
-</mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<mstyle class="label" id="x6-43003r2"></mstyle><!-- endlabel --><msub><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐘</mtext></mstyle><mo>)</mo><mo>=</mo><msqrt><mrow><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msup><mrow><mo>(</mo><mrow><mo fence="true" form="prefix">‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow><mi>j</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow><mo>−</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msubsup><mrow><mi>d</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac></mrow></msqrt><mo>,</mo></mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
 <!-- l. 29 --><p class="noindent">the normalized stress-1 of Kruskal [<a id="x6-43004"></a><a id="page.78"></a><a href="#X0-kruskal_1964_mds">77</a>]. <span class="ec-lmtt-10x-x-109">spmviz </span>minimizes it by majorization
 (SMACOF), started from the deterministic classical (Torgerson) solution, and
-reports <!-- l. 30 --><math display="inline"><msub><mrow>σ</mrow><mrow>1</mrow></msub></math>
+reports <!-- l. 30 --><math display="inline"><msub><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
 with every map; values around 0.1 are good, values above 0.3 warn that the plane
 cannot hold the dissimilarities faithfully [<a id="x6-43005"></a><a href="#X0-borg_2005_mds">20</a>].
 </p><!-- l. 32 --><p class="indent">   In the CM map the sequences of one tree form a cloud around their start
@@ -135,20 +128,19 @@ frequent sequences belong to the same scenario?</span>
 </p>
 <h4 class="subsectionHead" id="the-transactionbased-map-tm"><span class="titlemark">4.2.3   </span> <a id="x6-440004.2.3"></a>The transaction-based map (TM)</h4>
 <!-- l. 36 --><p class="noindent">The TM view ignores the extension tree and compares the <span class="ec-lmri-10x-x-109">supports</span>. Let
-<!-- l. 36 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle> ∈<msup><mrow>{0,1}</mrow><mrow>P×N</mrow></msup></mrow></math> be the pattern–sequence
-incidence matrix, <!-- l. 36 --><math display="inline"><mrow><msub><mrow>t</mrow><mrow>ik</mrow></msub> = 1</mrow></math>
-if sequence <!-- l. 36 --><math display="inline">k</math>
-supports <!-- l. 36 --><math display="inline"><msub><mrow>φ</mrow><mrow>i</mrow></msub></math>.
+<!-- l. 36 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle><mo>∈</mo><msup><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></mrow><mrow><mi>P</mi><mo>×</mo><mi>N</mi></mrow></msup></mrow></math> be the pattern–sequence
+incidence matrix, <!-- l. 36 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>ik</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math>
+if sequence <!-- l. 36 --><math display="inline"><mi>k</mi></math>
+supports <!-- l. 36 --><math display="inline"><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub></math>.
 The similarity of two patterns is the Jaccard index of their supporting sets,
 </p><table class="equation"><tr><td>
 <!-- l. 37 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-44001r3"></mstyle><!-- endlabel --><msub><mrow>s</mrow><mrow>ij</mrow></msub> = <mfrac><mrow> <mrow><mo fence="true" form="prefix">|</mo><mrow><msub><mrow>T</mrow><mrow>i</mrow></msub> ∩<msub><mrow>T</mrow><mrow>j</mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow> </mrow>
-<mrow> <mrow><mo fence="true" form="prefix">|</mo><mrow><msub><mrow>T</mrow><mrow>i</mrow></msub> ∪<msub><mrow>T</mrow><mrow>j</mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow> </mrow></mfrac> =            <mfrac><mrow><msub><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>)</mrow><mrow>ij</mrow></msub></mrow>
-<mrow>σ(<msub><mrow>φ</mrow><mrow>i</mrow></msub>) + σ(<msub><mrow>φ</mrow><mrow>j</mrow></msub>) −<msub><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>)</mrow><mrow>ij</mrow></msub></mrow></mfrac>,
-</mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
-<!-- l. 40 --><p class="noindent">where <!-- l. 41 --><math display="inline"><msub><mrow>T</mrow><mrow>i</mrow></msub></math> is the set of
-sequences supporting <!-- l. 41 --><math display="inline"><msub><mrow>φ</mrow><mrow>i</mrow></msub></math>;
-<!-- l. 41 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle> = <mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> is
+<mstyle class="label" id="x6-44001r3"></mstyle><!-- endlabel --><msub><mrow><mi>s</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><mfrac><mrow> <mrow><mo fence="true" form="prefix">|</mo><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∩</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow> </mrow>
+<mrow> <mrow><mo fence="true" form="prefix">|</mo><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∪</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow> </mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>)</mo></mrow><mrow><mi>ij</mi></mrow></msub></mrow>
+<mrow><mi>σ</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>+</mo><mi>σ</mi><mo>(</mo><msub><mrow><mi>φ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mo>−</mo><msub><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>)</mo></mrow><mrow><mi>ij</mi></mrow></msub></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
+<!-- l. 40 --><p class="noindent">where <!-- l. 41 --><math display="inline"><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub></math> is the set of
+sequences supporting <!-- l. 41 --><math display="inline"><msub><mrow><mi>φ</mi></mrow><mrow><mi>i</mi></mrow></msub></math>;
+<!-- l. 41 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐃</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> is
 embedded by MDS as before [<a id="x6-44002"></a><a href="#X0-bantay_2024_nbvfs">1</a>]. Patterns that occur in the same traces — the
 events of a sub-process that runs interleaved with others — form clusters,
 whatever their start events. The view answers <span class="ec-lmri-10x-x-109">which frequent sequences occur
@@ -169,19 +161,17 @@ two ways. A weighted mean is transparent but sensitive to the different
 scales of the similarities. <span class="ec-lmri-10x-x-109">Similarity network fusion </span>(SNF), developed for
 combining patient similarities from several genomic data types [<a id="x6-45002"></a><a href="#X0-wang_2014_snf">74</a>], avoids the
 scale problem: each similarity is turned into a row-normalized matrix
-<!-- l. 60 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow>(v)</mrow></msup></math> and a sparse
-local kernel <!-- l. 60 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow>(v)</mrow></msup></math>
-that keeps the <!-- l. 60 --><math display="inline">k</math>
+<!-- l. 60 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mo>(</mo><mi>v</mi><mo>)</mo></mrow></msup></math> and a sparse
+local kernel <!-- l. 60 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow><mo>(</mo><mi>v</mi><mo>)</mo></mrow></msup></math>
+that keeps the <!-- l. 60 --><math display="inline"><mi>k</mi></math>
 nearest neighbours of every pattern, and the matrices are diffused through each
 other, </p><table class="equation"><tr><td>
 <!-- l. 61 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-45003r4"></mstyle><!-- endlabel --><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow>(v)</mrow></msup> ←<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow>(v)</mrow></msup>(   <mfrac><mrow>1</mrow>
-<mrow>V −1</mrow></mfrac><msub><mrow>∑
-   </mrow><mrow>u≠v</mrow></msub><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow>(u)</mrow></msup>)<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow>(v)<mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>,<mspace class="qquad" width="2em"></mspace>v = 1,…,V,
-</mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
+<mstyle class="label" id="x6-45003r4"></mstyle><!-- endlabel --><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mo>(</mo><mi>v</mi><mo>)</mo></mrow></msup><mo>←</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow><mo>(</mo><mi>v</mi><mo>)</mo></mrow></msup><mo>(</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>V</mi><mo>−</mo><mn>1</mn></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>u</mi><mo>≠</mo><mi>v</mi></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mo>(</mo><mi>u</mi><mo>)</mo></mrow></msup><mo>)</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow><mo>(</mo><mi>v</mi><mo>)</mo><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>v</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>V</mi><mo>,</mo></mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
 <!-- l. 64 --><p class="noindent">for a fixed number of iterations; the fused similarity is the average of the
-<!-- l. 65 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow>(v)</mrow></msup></math>, rescaled
-to <!-- l. 65 --><math display="inline">[0,1]</math>.
+<!-- l. 65 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mo>(</mo><mi>v</mi><mo>)</mo></mrow></msup></math>, rescaled
+to <!-- l. 65 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>.
 Strong local agreements between the similarities are reinforced, weak
 disagreements fade. <span class="ec-lmtt-10x-x-109">NBVFS("fused") </span>uses SNF of the confidence, transaction and
 content similarities by default and a weighted mean when weights are
@@ -192,7 +182,7 @@ given.
 <!-- l. 69 --><p class="noindent">The second open question of the paper is how to segment the
 network [<a id="x6-46001"></a><a id="page.80"></a><a href="#X0-bantay_2024_nbvfs">1</a>]. A map invites the eye to find clusters, and an
 algorithm can find them as well: <span class="ec-lmtt-10x-x-109">pattern_communities </span>builds the
-<!-- l. 69 --><math display="inline">k</math>-nearest-neighbour
+<!-- l. 69 --><math display="inline"><mi>k</mi></math>-nearest-neighbour
 graph of a similarity matrix and partitions it by Louvain modularity
 maximization [<a id="x6-46002"></a><a href="#X0-blondel_2008_louvain">75</a>]. With the transaction similarity, a community gathers patterns
                                                                      
@@ -376,7 +366,7 @@ combinations of cascades and nuisance alarms fill the space between the cores.</
 <span class="ec-lmss-10x-x-109">O1085</span>, <span class="ec-lmss-10x-x-109">O1080</span>, <span class="ec-lmss-10x-x-109">O1081</span>) followed by the alarms <span class="ec-lmss-10x-x-109">A309 </span>and <span class="ec-lmss-10x-x-109">A330</span>. Figure <a href="#nbvfswn-of-the-industrial-alarm-log-the-extension-tree-of-the-most-frequent-start-event-o">4.9</a> draws
 the extension tree of the most frequent start event; fig. <a href="#nbvfscm-left-and-nbvfstm-right-of-the-frequent-sequences-of-the-alarm-log-the-three-most-frequent-start-events-highlighted">4.10</a> puts the CM and
 TM maps side by side. The repetitive sequences of operator actions, such as
-<!-- l. 125 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1084</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1085</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1084</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1085</mtext></mstyle>⋯<mspace class="thinspace" width="0.17em"></mspace>⟩</mrow></math>, are
+<!-- l. 125 --><math display="inline"><mrow><mo>⟨</mo><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1084</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1085</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1084</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1085</mtext></mstyle><mo>⋯</mo><mspace class="thinspace" width="0.17em"></mspace><mo>⟩</mo></mrow></math>, are
 long and confident chains, and the CM map stretches them along one dominant
 direction. The TM map shows no sharp clusters: the frequent operator actions
 occur in traces of many kinds, so the sequences of the three most frequent start
