@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_explosion
+==========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_explosion
+
+.. include:: spmviz.viz.plot_explosion.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

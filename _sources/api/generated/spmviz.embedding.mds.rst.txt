@@ -1,0 +1,12 @@
+﻿spmviz.embedding.mds
+====================
+
+.. currentmodule:: spmviz.embedding
+
+.. autofunction:: mds
+
+.. include:: spmviz.embedding.mds.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

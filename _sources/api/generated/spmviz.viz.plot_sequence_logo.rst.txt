@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_sequence\_logo
+===============================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_sequence_logo
+
+.. include:: spmviz.viz.plot_sequence_logo.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

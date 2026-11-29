@@ -1,0 +1,12 @@
+﻿spmviz.data.format\_pattern
+===========================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: format_pattern
+
+.. include:: spmviz.data.format_pattern.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

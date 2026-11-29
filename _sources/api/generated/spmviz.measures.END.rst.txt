@@ -1,0 +1,6 @@
+﻿spmviz.measures.END
+===================
+
+.. currentmodule:: spmviz.measures
+
+.. autodata:: END

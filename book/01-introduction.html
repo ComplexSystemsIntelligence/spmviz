@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Introduction · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/01-introduction.html" />
+<meta property="og:title" content="1 Introduction · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/01-introduction.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="introduction"><span class="titlemark">Chapter 1</span><br/> <a id="x3-70001"></a>Introduction</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter explains why frequent sequences need visualization, which
+questions the different views answer, and how an analysis proceeds from an event
+log to a picture that can be interpreted and shared. It introduces the
+network-based visualization of frequent sequences that gave rise to the book,
+the <span class="ec-lmtt-10x-x-109">spmviz </span>package, and a first session with it. The theory starts in
+chapter <a href="02-sequences-patterns-and-their-mining.html#sequences-patterns-and-their-mining">2</a>.
+</p>
+</div>
+<h3 class="sectionHead" id="problem-and-idea"><span class="titlemark">1.1   </span> <a id="x3-80001.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">An event log records what happened, in which order, and to whom: the pages a
+visitor opened, the alarms a plant raised and the actions its operators took, the
+activities of a day. Grouping the events by case (a session, a trace, a day) gives a
+database of sequences. Sequential pattern mining, introduced by Agrawal and
+Srikant [<a id="x3-8001"></a><a id="page.11"></a><a href="#X0-agrawal_1995_spm">6</a>], finds the sequences of events that occur, in this order but not
+necessarily consecutively, in at least a given share of the cases. Thirty years of
+research have made the mining fast [<a id="x3-8002"></a><a href="#X0-srikant_1996_gsp">7</a>, <a id="x3-8003"></a><a href="#X0-pei_2004_prefixspan">8</a>, <a id="x3-8004"></a><a href="#X0-zaki_2001_spade">9</a>, <a id="x3-8005"></a><a href="#X0-ayres_2002_spam">10</a>, <a id="x3-8006"></a><a href="#X0-fournier_2014_cmspam">11</a>] and have produced
+condensed representations, constraints and interestingness measures [<a id="x3-8007"></a><a href="#X0-mooney_2013_survey">12</a>,
+<a id="x3-8008"></a><a href="#X0-fournier_2017_survey">13</a>].
+</p><!-- l. 10 --><p class="indent">   The output of a mining run is a list of patterns with their supports, and the
+list is long. The four short sequences of the PrefixSpan paper already contain 53
+frequent sequences at a support threshold of one half (section <a href="02-sequences-patterns-and-their-mining.html#examples">2.6</a>), and a real log
+yields hundreds at the thresholds that analysts use. The list is also redundant:
+every subsequence of a frequent sequence is frequent, so a single long pattern
+appears together with all of its prefixes and many of its subsequences. A
+table of patterns answers the question <span class="ec-lmri-10x-x-109">is this sequence frequent?</span>, but not
+the questions an analyst actually has. Where does the process branch?
+Which sequences grow out of which? Which patterns describe the same
+sub-process? How do two groups of cases differ? What is likely to happen
+next?
+</p><!-- l. 12 --><p class="indent">   Visualization addresses these questions by exploiting the structure that the
+patterns share. Frequent sequences form a tree under extension, they inherit their
+                                                                     
+
+                                                                     
+supports from each other, they are supported by overlapping sets of cases, and
+they can be laid back onto the sequences they were mined from. Each of these
+relations suggests a family of views, and the literature of visual analytics [<a id="x3-8009"></a><a href="#X0-guo_2022_survey">14</a>, <a id="x3-8010"></a><a href="#X0-yeshchenko_2024_survey">15</a>,
+<a id="x3-8011"></a><a href="#X0-jentner_2019_patterns">16</a>], process mining [<a id="x3-8012"></a><a href="#X0-vanderaalst_2016_pm">17</a>] and social-science sequence analysis [<a id="x3-8013"></a><a href="#X0-gabadinho_2011_traminer">18</a>, <a id="x3-8014"></a><a href="#X0-brzinsky_2014_graphical">19</a>] has
+developed them largely independently of each other. The network-based
+visualization of frequent sequences (NBVFS) of Bántay and Abonyi [<a id="x3-8015"></a><a href="#X0-bantay_2024_nbvfs">1</a>]
+adds three views that make the relations between the frequent sequences
+themselves visible: a weighted network of extensions and two maps that place
+similar sequences close to each other. Figure <a href="#from-an-event-log-to-an-interpretable-picture">1.1</a> shows how the pieces fit
+together.
+</p>
+<figure class="figure">
+<!-- l. 15 --><p class="noindent" id="from-an-event-log-to-an-interpretable-picture"><img alt="Figure 1.1" src="main_web0x.svg"/>
+<a id="x3-8016r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1.  </span></span><span class="content"><span class="ec-lmr-10">From  an  event  log  to  an  interpretable  picture.  The  log  becomes
+a sequence database; mining with constraints gives a pattern set, which can be
+condensed further. Some views summarize the raw sequences directly (sunbursts,
+Sankey  diagrams,  index  plots),  others  draw  the  pattern  set  (networks,  maps,
+lattices), and several do both (sequence index plots with pattern occurrences). Every
+view exports its data, so the analysis can continue in other tools.</span>
+</span></figcaption><!-- tex4ht:label?: x3-8016r1  -->
+</figure>
+<h3 class="sectionHead" id="what-visualization-can-and-cannot-tell"><span class="titlemark">1.2   </span> <a id="x3-90001.2"></a>What visualization can and cannot tell</h3>
+<!-- l. 46 --><p class="noindent">The views of this book are descriptive. They show which sequences are
+frequent and how the frequent sequences relate to each other, but frequency
+is not causality, and a frequent sequence of two alarms does not prove
+that the first causes the second. Three further limits should be kept in
+mind.
+</p><!-- l. 48 --><p class="indent">   First, every view depends on the mining parameters. The support threshold,
+the gap and span constraints and the maximum length decide which patterns
+exist at all, and a pattern absent from a picture may only be absent from
+the pattern set. Chapter <a href="02-sequences-patterns-and-their-mining.html#sequences-patterns-and-their-mining">2</a> shows how quickly the number of patterns
+changes with the threshold and the gap, and each example of the book
+ends with such a parameter study. Second, many views aggregate. A
+Sankey diagram or a directly-follows graph keeps only consecutive pairs
+and forgets the history; a sunburst keeps the history but only from the
+start of the sequence. The higher-order networks of chapter <a href="06-flows-and-transitions.html#flows-and-transitions">6</a> and the
+word trees of chapter <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns">5</a> relax these limitations, and the network-based
+maps of chapter <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences">4</a> keep the patterns themselves as the objects of the
+picture. Third, maps obtained by multidimensional scaling distort distances.
+Their stress, reported by the package with every map, tells how much
+[<a id="x3-9001"></a><a id="page.15"></a><a href="#X0-borg_2005_mds">20</a>].
+   
+</p>
+<h3 class="sectionHead" id="the-toolbox"><span class="titlemark">1.3   </span> <a id="x3-100001.3"></a>The toolbox</h3>
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10x-x-109">spmviz </span>is a pure Python package built on NumPy, SciPy, pandas, NetworkX and
+Matplotlib [<a id="x3-10001"></a><a href="#X0-harris_2020_numpy">21</a>, <a id="x3-10002"></a><a href="#X0-virtanen_2020_scipy">22</a>, <a id="x3-10003"></a><a href="#X0-hagberg_2008_networkx">23</a>, <a id="x3-10004"></a><a href="#X0-hunter_2007_matplotlib">24</a>]. Its modules follow the workflow of fig. <a href="#from-an-event-log-to-an-interpretable-picture">1.1</a>:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">data</span>: <span class="ec-lmtt-10x-x-109">SequenceDatabase </span>reads event tables, SPMF files, XES logs
+                                                                     
+
+                                                                     
+     and  pm4py  objects,  and  <span class="ec-lmtt-10x-x-109">PatternSet </span>holds  patterns  with  their
+     supports and supporting sequences (<span class="ec-lmtt-10x-x-109">spmviz.data</span>, <span class="ec-lmtt-10x-x-109">spmviz.patterns</span>,
+     <span class="ec-lmtt-10x-x-109">spmviz.io</span>);
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">mining</span>: PrefixSpan, SPAM, CM-SPAM, SPADE and GSP with gap,
+     span and time constraints, closed, maximal and generator patterns,
+     top-<!-- l. 56 --><math display="inline">k</math>
+     mining, sequential rules, episodes, and adapters to the <span class="ec-lmtt-10x-x-109">prefixspan</span>,
+     <span class="ec-lmtt-10x-x-109">seq2pat</span>and <span class="ec-lmtt-10x-x-109">gsppy</span>packages and to SPMF [<a id="x3-10005"></a><a id="page.16"></a><a href="#X0-prefixspan_py">25</a>, <a id="x3-10006"></a><a href="#X0-wang_2022_seq2pat">26</a>, <a id="x3-10007"></a><a href="#X0-gsppy_py">27</a>, <a id="x3-10008"></a><a href="#X0-fournier_2016_spmf">28</a>] (<span class="ec-lmtt-10x-x-109">spmviz.mining</span>,
+     <span class="ec-lmtt-10x-x-109">spmviz.backends</span>);
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">structure</span>:  measures,  similarities,  extension  networks,  prefix  trees,
+     transition graphs, higher-order networks, communities, embeddings,
+     MDL                                                                      summaries
+     and  next-event  prediction  (<span class="ec-lmtt-10x-x-109">spmviz.measures</span>,  <span class="ec-lmtt-10x-x-109">spmviz.networks</span>,
+     <span class="ec-lmtt-10x-x-109">spmviz.embedding</span>, <span class="ec-lmtt-10x-x-109">spmviz.summary</span>, <span class="ec-lmtt-10x-x-109">spmviz.predict</span>);
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">views</span>: the <span class="ec-lmtt-10x-x-109">NBVFS </span>estimator, nearly forty static views in <span class="ec-lmtt-10x-x-109">spmviz.viz</span>
+     and interactive twins in <span class="ec-lmtt-10x-x-109">spmviz.interactive</span>.</li></ul>
+<!-- l. 61 --><p class="noindent">The package bundles the two real logs of the NBVFS paper, the anonymized
+alarm log of an alkylation plant and a click-stream excerpt of the BPI
+Challenge 2016 [<a id="x3-10009"></a><a href="#X0-bpic_2016">29</a>], small textbook databases, a public-domain melody
+collection and a chess-opening book, generators of synthetic data with known
+structure, and a downloader for the benchmark databases distributed with
+SPMF.
+   
+</p>
+<h3 class="sectionHead" id="a-first-session"><span class="titlemark">1.4   </span> <a id="x3-110001.4"></a>A first session</h3>
+<!-- l. 65 --><p class="noindent">The click-stream of the NBVFS paper serves as the running example of the book:
+343 sessions of applicants for unemployment benefit on the portal of the Dutch
+Employee Insurance Agency, over 14 services coded 0–13. Mining it as in the
+paper and drawing the extension network of the sessions that start with service 2
+(<span class="ec-lmss-10x-x-109">Hours worked</span>) takes four lines:
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 67 -->
+<pre class="lstlisting" id="listing-1"><span class="label"><a id="x3-11001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">spmviz</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">as</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sv</span> 
+</span><span class="label"><a id="x3-11002r2"></a></span> 
+<span class="label"><a id="x3-11003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.datasets.load_clickstream()</span>                       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">343 sessions, 14 services</span> 
+</span><span class="label"><a id="x3-11004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.mine(db, min_support=0.01, max_gap=1, max_length=10)</span> 
+</span><span class="label"><a id="x3-11005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">                     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">PatternSet(n_patterns=241, algorithm=’cmspam’, ...)</span> 
+</span><span class="label"><a id="x3-11006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wn</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.NBVFS(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">wn</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">start_items=[2]).fit(ps)</span>               </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">weighted extension network</span> 
+</span><span class="label"><a id="x3-11007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wn</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">plot</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000">                                                  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">wn.graph_ is a networkx.DiGraph</span> 
+</span><span class="label"><a id="x3-11008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">predict_next</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[0, 1])</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">after "Your last employer -&gt; The dismissal": The dismissal (0.45), ...</span></span></pre>
+<!-- l. 78 --><p class="noindent">The pattern set keeps every pattern with its support and the identifiers of
+its supporting sequences; it can be filtered, condensed (<span class="ec-lmtt-10x-x-109">ps.closed()</span>
+leaves 219 of the 241 patterns, <span class="ec-lmtt-10x-x-109">ps.maximal() </span>53), turned into a table
+(<span class="ec-lmtt-10x-x-109">ps.to_frame()</span>) or a graph (<span class="ec-lmtt-10x-x-109">ps.to_networkx()</span>), and drawn by every view of
+the book.
+   
+</p>
+<h3 class="sectionHead" id="how-the-book-is-organized"><span class="titlemark">1.5   </span> <a id="x3-120001.5"></a>How the book is organized</h3>
+<!-- l. 82 --><p class="noindent">Chapter <a href="02-sequences-patterns-and-their-mining.html#sequences-patterns-and-their-mining">2</a> defines sequences, containment, support and constraints, the
+condensed representations of a pattern set, the extension tree and its confidences,
+and the five mining algorithms of the package. Chapter <a href="03-a-map-of-the-visualizations.html#a-map-of-the-visualizations-of-frequent-sequences">3</a> surveys the
+visualizations of frequent sequences proposed in the literature and arranges them
+by the relation they draw and the question they answer. Chapter <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences">4</a> develops the
+network-based views of Bántay and Abonyi and extends them with fused
+similarities and community-based segmentation. Chapter <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns">5</a> presents trees of
+prefixes and patterns, among them two new views, the continuation-entropy tree
+and the contrast sunburst. Chapter <a href="06-flows-and-transitions.html#flows-and-transitions">6</a> covers flows and transitions, from Sankey
+diagrams to pattern-induced higher-order networks. Chapter <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets">7</a> treats matrices,
+maps and set views, including pattern landscapes. Chapter <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries">8</a> returns to the
+sequences themselves: index plots, chronograms, dotted charts, sequence logos,
+arc diagrams, episodes and summaries by the minimum description length
+principle. Chapter <a href="09-interoperability.html#interoperability">9</a> shows how data enter and results leave the package, and
+chapter <a href="10-benchmarks-and-case-studies.html#benchmarks-and-case-studies">10</a> reports benchmarks and two case studies. Chapter <a href="a-api-reference.html#api-reference">A</a> lists the
+application programming interface, chapter <a href="b-from-the-nbvfs-scripts-to.html#from-the-nbvfs-scripts-to-spmviz">B</a> maps the scripts of the
+original paper to the package, and chapter <a href="c-the-example-gallery.html#the-example-gallery">C</a> catalogues the example
+scripts.
+   
+</p>
+<h3 class="sectionHead" id="further-reading"><span class="titlemark">1.6   </span> <a id="x3-130001.6"></a>Further reading</h3>
+<!-- l. 86 --><p class="noindent">The surveys of Mooney and Roddick [<a id="x3-13001"></a><a id="page.17"></a><a href="#X0-mooney_2013_survey">12</a>] and of Fournier-Viger and co-authors
+[<a id="x3-13002"></a><a href="#X0-fournier_2017_survey">13</a>] cover the algorithms of sequential pattern mining. Guo and co-authors [<a id="x3-13003"></a><a href="#X0-guo_2022_survey">14</a>]
+and Yeshchenko and Mendling [<a id="x3-13004"></a><a href="#X0-yeshchenko_2024_survey">15</a>] survey the visual analysis of event sequences,
+and Jentner and Keim [<a id="x3-13005"></a><a href="#X0-jentner_2019_patterns">16</a>] the visualization of patterns. Van der Aalst’s
+textbook [<a id="x3-13006"></a><a href="#X0-vanderaalst_2016_pm">17</a>] is the standard reference of process mining, and Gabadinho and
+co-authors [<a id="x3-13007"></a><a href="#X0-gabadinho_2011_traminer">18</a>] describe the sequence-analysis tradition of the social sciences and
+its R package TraMineR.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-sequences-patterns-and-their-mining.html'><small>Next</small>Sequences, patterns and their mining</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-80001.1'>1.1 Problem and idea</a></li><li><a href='#x3-90001.2'>1.2 What visualization can and cannot tell</a></li><li><a href='#x3-100001.3'>1.3 The toolbox</a></li><li><a href='#x3-110001.4'>1.4 A first session</a></li><li><a href='#x3-120001.5'>1.5 How the book is organized</a></li><li><a href='#x3-130001.6'>1.6 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

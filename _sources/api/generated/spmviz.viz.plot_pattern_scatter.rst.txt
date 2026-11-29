@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_pattern\_scatter
+=================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_pattern_scatter
+
+.. include:: spmviz.viz.plot_pattern_scatter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

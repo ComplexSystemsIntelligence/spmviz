@@ -1,0 +1,12 @@
+﻿spmviz.viz.embed\_patterns
+==========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: embed_patterns
+
+.. include:: spmviz.viz.embed_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

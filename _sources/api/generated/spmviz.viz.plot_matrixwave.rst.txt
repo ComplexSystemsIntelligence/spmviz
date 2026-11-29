@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_matrixwave
+===========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_matrixwave
+
+.. include:: spmviz.viz.plot_matrixwave.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

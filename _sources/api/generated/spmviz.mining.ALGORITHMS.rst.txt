@@ -1,0 +1,6 @@
+﻿spmviz.mining.ALGORITHMS
+========================
+
+.. currentmodule:: spmviz.mining
+
+.. autodata:: ALGORITHMS

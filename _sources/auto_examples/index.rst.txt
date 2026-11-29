@@ -1,0 +1,823 @@
+:orphan:
+
+Example gallery
+===============
+
+Every example loads or generates its own data, explains the method and what the
+picture shows, and ends with a short study of the main parameter. The first
+section uses tiny, familiar data (textbook databases, daily routines, chess
+openings, melodies); later sections turn to the clickstream and the industrial
+alarm log of Bántay & Abonyi (2024) and to the benchmark databases of the
+sequential pattern mining literature. The same scripts produce the figures of
+the book.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+First steps: data, mining, constraints, files
+---------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The database of Pei et al. (2001) has four customers; each bought itemsets (several items at once) in a sequence. A sequential pattern is a sequence of itemsets contained, in order, in at least min_support customers. We mine the patterns contained in at least half of the customers and show them as a glyph table: events as colored tiles, simultaneous items stacked, the support and the confidence of the last extension as bars.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_steps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_steps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">First steps: four sequences of the PrefixSpan paper</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three hundred days of three kinds of people — early birds, commuters and remote workers — each a sequence of activities from waking up to going to sleep. The raw sequences are summarized by a sunburst (rings = steps, angle = number of days), the frequent sequences by a prefix tree, and the most typical patterns by a glyph table. Patterns may skip activities (``max_gap=2`` allows one activity in between).">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_daily_routines_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_daily_routines`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">An everyday example: daily routines</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The package implements PrefixSpan (pattern growth), SPAM and CM-SPAM (vertical bitmaps, the algorithm used by Bántay &amp; Abonyi, 2024), SPADE (vertical id-lists) and GSP (level-wise). They differ in speed, never in the result: the same patterns with the same supports and supporting sequences. External miners (the prefixspan package, seq2pat, gsppy, SPMF) return the same PatternSet and can be compared in the same way.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_algorithms_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_algorithms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Five algorithms, one answer</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A pattern ⟨wake up, coffee⟩ is contained in a day even if hours pass between the two. Constraints restrict which occurrences count: max_gap bounds the distance of consecutive matched elements (``max_gap=1`` = directly consecutive), max_span the length of the whole occurrence, and with gap_unit=&quot;time&quot; both are measured on the timestamps (here hours).">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_04_constraints_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_04_constraints`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gaps, spans and time windows</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Event logs usually arrive as long tables (case, activity, timestamp). They become a SequenceDatabase; results go to pandas tables, SPMF files, JSON, and every graph to networkx and on to GraphML, GEXF (Gephi, with positions and colors), Cytoscape JSON or igraph — node attributes included.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_05_import_export_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_05_import_export`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Import and export: pandas, SPMF, networkx, Gephi, Cytoscape</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Network-based visualisation of frequent sequences (NBVFS)
+----------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bántay &amp; Abonyi (2024) draw frequent sequences as a network: every sequence is a node, and an edge joins it to each of its one-event extensions. The edge weight is the confidence of the extension, c(\varphi_j)=\sigma(\varphi_j)/\sigma(\varphi_i): the share of the sequences containing \varphi_i that continue with the added event. Node color is the length, node size the cumulative confidence (the share of the start event&#x27;s sequences that reach the node). With a maximum gap the frequent sequences are prefix-closed, so the network is a forest rooted at the frequent single events.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_01_weighted_network_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_01_weighted_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NBVFS-WN: the weighted extension network</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The weighted network only links a sequence with its direct extensions. The CM map gives every pair of sequences a similarity: adjacent sequences have the confidence of their extension, and sequences further apart in the same tree the largest product of confidences along a path (a max-product transitive closure \mathbf{A}^). Metric multidimensional scaling of \mathbf{D}=\mathbf{1}-\mathbf{A}^ places similar sequences close together; node size is the support, color the starting event, edges join a sequence to its parent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_02_confidence_mds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_02_confidence_mds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NBVFS-CM: confidence-based MDS map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The third map ignores the tree structure: two sequences are similar when they are supported by the same traces (Jaccard similarity of their supporting sequence sets). Groups of sequences that occur together — the events of a sub-process running in parallel with others — form clusters. The synthetic alarm floods below interleave cascades of four sub-processes (pump, cooling, compressor, separator) with nuisance alarms; the TM map separates the four cascades without knowing them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_03_transaction_mds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_03_transaction_mds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NBVFS-TM: transaction-based MDS map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The log of a hydrofluoric-acid alkylation plant (Bántay &amp; Abonyi, 2024): 28,536 alarms (codes 100–499, printed A…) and operator actions (codes above 1000, printed O…) in 3,956 traces. As in the paper, CM-SPAM mines it with 1% minimum support and maximum gap 2. The three maps answer three questions: which alarm follows which (WN), which scenarios belong to the same alarm chain (CM), and which scenarios occur in the same traces (TM).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_04_alarm_log_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_04_alarm_log`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The industrial alarm log of the paper</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The paper closes with two open questions: how to combine similarity measures, and how to segment the network into groups. Here the confidence (tree structure), transaction (co-occurrence) and content (longest common subsequence) similarities are fused by similarity network fusion (Wang et al., 2014), and Louvain communities of the similarity graph are extracted. Each community is a candidate sub-process; its supporting traces form a sub-log.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_05_fused_similarity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_05_fused_similarity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond the paper: fused similarities and pattern communities</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Trees: prefix trees, sunbursts, icicles, word trees
+---------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two thousand games drawn from a small opening book of 33 main lines. Every game is the sequence of its first moves (plies). The sunburst stacks the moves ring by ring: the angle of a wedge is the share of games that start with that move sequence, so the familiar families — 1.e4 e5 open games, the Sicilian 1.e4 c5, the closed 1.d4 d5 and the Indian 1.d4 Nf6 systems — appear as large slices with their branches. Frequent sequences then summarize the book.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_01_chess_sunburst_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_01_chess_sunburst`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A spectacular sunburst: chess openings</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A new view: the prefix tree of web-shop journeys colored by the entropy of what comes next at every node, H=-\sum_e P(e\mid\text{prefix})\log_2 P(e\mid\text{prefix}) (the end of the journey included). Green nodes have a predictable next step, vermilion nodes are decision points where visitors scatter. For process monitoring the vermilion nodes are where an early warning or a nudge pays off.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_02_entropy_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_02_entropy_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where does the process branch? The continuation-entropy tree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A double tree puts one event in the middle and grows two trees from it: the steps that follow its first occurrence (right) and those that precede it (left, read backwards). Font size and line width encode the number of sequences. It is the view of choice for questions like what happens before and after a visitor adds something to the cart? — and works just as well for melodies.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_03_word_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_03_word_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Word trees around a pivot</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mobile and desktop visitors walk through the same shop differently. The contrast sunburst colors every prefix by the log-ratio of its relative frequency in the two groups (blue: more frequent on desktop, vermilion: on mobile). The contrast table of the frequent sequences adds Fisher&#x27;s exact test (Dong &amp; Li, 1999, emerging patterns).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_04_contrast_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_04_contrast_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing two groups: contrast sunburst</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LifeFlow (Wongsuphasawat et al., 2011) aggregates sequences into a tree and places each node at the mean time elapsed since the start, so the horizontal gaps show how long the steps take. Here the days of the three personas: early birds reach their first coffee quickly, remote workers start work right after it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_05_lifeflow_icicle_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_05_lifeflow_icicle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time-aware icicles (LifeFlow)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Flows: Sankey diagrams, transition graphs, higher-order networks
+----------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The alluvial (Sankey) diagram follows sequences step by step: column t stacks the pages seen at step t, ribbons carry visitors to the next step, white boxes (``$``) collect those who left. Frequence (Perer &amp; Wang, 2014) popularized it for frequent event sequences. With an anchor, the diagram shows what happens after a chosen pattern.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_flows/images/thumb/sphx_glr_plot_01_sankey_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_flows/plot_01_sankey`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sankey diagram of web-shop journeys</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The directly-follows graph of process mining (van der Aalst, 2016) counts consecutive pairs: a first-order summary that is easy to read but forgets the history. The same information as a row-normalized transition matrix, and as a MatrixWave-style sequence of step-by-step matrices (Zhao et al., 2015).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_flows/images/thumb/sphx_glr_plot_02_transition_graph_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_flows/plot_02_transition_graph`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Transition graphs, matrices and MatrixWave</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A chord diagram arranges the activities on a circle; a ribbon from one arc to another carries the transitions between them (colored by the source). It shows the loops of a day at a glance: work ↔ lunch, dinner → tv → sleep.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_flows/images/thumb/sphx_glr_plot_03_chord_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_flows/plot_03_chord`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chord diagram of everyday transitions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A new view of the extension network: columns are pattern lengths, ribbons carry the support of a pattern to its one-event extensions, and the rest of the support (the sequences in which the pattern is not continued by a kept child) flows to stop. It reads like a funnel of frequent sequences.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_flows/images/thumb/sphx_glr_plot_04_growth_sankey_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_flows/plot_04_growth_sankey`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How support splits when sequences grow</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The transition graph assumes that the next step depends only on the current one. In the daily routines it does not: after work people go to lunch if they came from the morning commute, but commute home if they came from lunch. A higher-order network (Xu, Wickramarathne &amp; Chawla, 2016) keeps such memory nodes — work|commute is &quot;work, reached after commute&quot; — only where the frequent sequences change the continuation distribution significantly (Kullback–Leibler divergence above k/\log_2(1+\sigma)).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_flows/images/thumb/sphx_glr_plot_05_higher_order_network_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_flows/plot_05_higher_order_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pattern-induced higher-order networks: when history matters</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Maps and matrices of pattern sets
+---------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The pattern–sequence incidence matrix \mathbf{T} (patterns in rows, supporting sequences in columns) is the data behind the transaction map. Seriated by hierarchical clustering, its blocks are groups of patterns supported by the same traces. The seriated similarity matrix with its dendrogram shows the same groups as a square heatmap.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_01_incidence_similarity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_01_incidence_similarity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Matrices of a pattern set</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Splitting a pattern between two itemsets gives a rule antecedent ⇒ consequent with confidence \sigma(\varphi)/\sigma(\alpha) and lift. The grouped matrix (Hahsler &amp; Karpienko, 2017) puts antecedents in columns and consequents in rows; balloon area is the support, color the lift.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_02_rules_matrix_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_02_rules_matrix`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequential rules as a grouped matrix</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every pattern is a point; the axes are two interestingness measures and grey lines join each pattern to its parent (Stolper, Perer &amp; Gotz, 2014). Frequent but unsurprising patterns sit at the right, rare but confident ones at the top left; lift separates real dependencies from coincidences.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_03_measure_scatter_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_03_measure_scatter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Patterns in the plane of two measures</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A new view: the transaction map turned into a terrain. The support-weighted kernel density of the pattern coordinates is drawn as contour levels, and every peak is named after its most supported long pattern. Families of frequent patterns become mountains; isolated combinations stay in the plains.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_04_landscape_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_04_landscape`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pattern landscapes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The frequent patterns are ordered by containment: the Hasse diagram draws an edge from every pattern to its one-item super-patterns, one row per length, closed patterns ringed. The UpSet plot (Lex et al., 2014) answers a different question: which of the top patterns occur together in the same sequences?">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_05_lattice_upset_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_05_lattice_upset`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lattices and UpSet plots</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Sequences: index plots, logos, arcs, episodes, summaries
+--------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The index plot of social-science sequence analysis (Brzinsky-Fay, 2014) draws every sequence as a row of colored cells. Combined with the mined patterns it answers where a frequent sequence occurs: the earliest occurrence of each highlighted pattern is marked, and sorting by the patterns brings the supporting sequences to the top.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_01_index_plot_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_01_index_plot`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequence index plots with pattern occurrences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two summaries from TraMineR (Gabadinho et al., 2011): the state distribution plot stacks the events found at each position (with the cross-sectional entropy as a line), the sequence frequency plot shows the most frequent complete sequences with bar heights proportional to their frequency.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_02_chronogram_frequency_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_02_chronogram_frequency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chronograms and sequence frequency plots</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The dotted chart of process mining (Song &amp; van der Aalst, 2007) plots every event at its time (here relative to the start of the trace) and its trace. A highlighted pattern is drawn as a line through its occurrence, revealing its typical duration and position in the flood.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_03_dotted_chart_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_03_dotted_chart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dotted chart of alarm floods</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Borrowed from bioinformatics (Schneider &amp; Stephens, 1990): every column stacks the events seen at a position relative to an anchor, letter heights proportional to their probability times the information content of the column (\log_2 K - H). Conserved steps are tall, variable steps are low.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_04_sequence_logo_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_04_sequence_logo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequence logos</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wattenberg&#x27;s arc diagram (2002) joins consecutive occurrences of every repeated subsequence of one long sequence by a semicircle; thickness is the length of the repeat. Beethoven&#x27;s Ode to Joy shows its form at once: the opening phrase returns, the bridge stands apart.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_05_arc_diagram_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_05_arc_diagram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Arc diagram of a melody</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Without trace boundaries, an alarm log is one long stream. Frequent episodes (Mannila, Toivonen &amp; Verkamo, 1997) are found in sliding windows: a serial episode is ordered, a parallel one is a set. WINEPI counts the share of windows containing the episode, MINEPI its minimal occurrences; the timeline shows the minimal occurrences of the top episodes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_06_episodes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_06_episodes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Episodes in one long alarm stream</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Instead of hundreds of frequent sequences, the Minimum Description Length principle picks the few that compress the data best (Krimp, SQS: Tatti &amp; Vreeken, 2012). Every sequence is covered greedily by the selected patterns; the cover plot shows which runs of each day each pattern explains.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_07_mdl_summary_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_07_mdl_summary`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A summary in a few patterns: MDL</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Applications and benchmarks
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The databases distributed with SPMF (Fournier-Viger et al., 2016) are the common yardstick of the literature: SIGN (sign language), LEVIATHAN and BIBLE (text), BMS1/BMS2, FIFA and KOSARAK (click streams), BIKE (bike stations), MSNBC (page categories). fetch_spmf downloads and caches them. Here SIGN is mined and drawn; the book reports run times on all of them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_01_benchmarks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_01_benchmarks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Benchmark databases of sequential pattern mining</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The clickstream of the paper, read as a story. Where do applicants start, which service sequences are typical, where do they hesitate, and which steps are predictable?">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_02_clickstream_story_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_02_clickstream_story`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Case study: the UWV unemployment-benefit application</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Operators of a chemical plant face alarm floods. Frequent sequences of alarms and operator actions (Bántay et al., 2023; Bántay &amp; Abonyi, 2024) give two aids: a map of the typical scenarios, and an online prediction of the next event from the longest frequent sequence that matches the alarms seen so far.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_03_alarm_early_warning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_03_alarm_early_warning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Case study: early warning in alarm management</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every tree, flow and map has an interactive twin (plotly): zoomable sunbursts and icicles, Sankey diagrams, hoverable NBVFS maps. to_html writes a standalone page; engine=&quot;pyvis&quot; reproduces the draggable physics view of the original NbVFS implementation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_04_interactive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_04_interactive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interactive figures</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_basics/index.rst
+   /auto_examples/02_nbvfs/index.rst
+   /auto_examples/03_trees/index.rst
+   /auto_examples/04_flows/index.rst
+   /auto_examples/05_maps/index.rst
+   /auto_examples/06_sequences/index.rst
+   /auto_examples/07_applications/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

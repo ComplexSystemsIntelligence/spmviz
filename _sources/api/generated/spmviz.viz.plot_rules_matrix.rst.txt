@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_rules\_matrix
+==============================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_rules_matrix
+
+.. include:: spmviz.viz.plot_rules_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

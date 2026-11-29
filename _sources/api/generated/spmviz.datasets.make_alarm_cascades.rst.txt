@@ -1,0 +1,12 @@
+﻿spmviz.datasets.make\_alarm\_cascades
+=====================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: make_alarm_cascades
+
+.. include:: spmviz.datasets.make_alarm_cascades.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿spmviz.mining.spade
+===================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: spade
+
+.. include:: spmviz.mining.spade.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

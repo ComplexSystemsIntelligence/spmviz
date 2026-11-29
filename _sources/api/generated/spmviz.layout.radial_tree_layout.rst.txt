@@ -1,0 +1,12 @@
+﻿spmviz.layout.radial\_tree\_layout
+==================================
+
+.. currentmodule:: spmviz.layout
+
+.. autofunction:: radial_tree_layout
+
+.. include:: spmviz.layout.radial_tree_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

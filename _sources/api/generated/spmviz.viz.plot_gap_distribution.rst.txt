@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_gap\_distribution
+==================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_gap_distribution
+
+.. include:: spmviz.viz.plot_gap_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

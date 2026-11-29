@@ -1,0 +1,12 @@
+﻿spmviz.datasets.make\_planted\_patterns
+=======================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: make_planted_patterns
+
+.. include:: spmviz.datasets.make_planted_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

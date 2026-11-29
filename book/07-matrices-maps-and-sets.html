@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Matrices, maps and sets · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/07-matrices-maps-and-sets.html" />
+<meta property="og:title" content="7 Matrices, maps and sets · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/07-matrices-maps-and-sets.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li class='current'><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesmapsplotlatticeupsetpy"></span><span id="examplesmapsplotlandscapepy"></span><span id="examplesmapsplotmeasurescatterpy"></span><span id="examplesmapsplotrulesmatrixpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="matrices-maps-and-sets"><span class="titlemark">Chapter 7</span><br/> <a id="x9-830007"></a>Matrices, maps and sets</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A pattern set has more structure than its extension tree: patterns are
+supported by overlapping sets of cases, they can be split into rules, they are
+ordered by containment, and they can be scored by interestingness measures.
+This chapter draws these structures as matrices (incidence, similarity, grouped
+rules), as points in the plane of two measures, as a terrain of pattern families, as
+a lattice, and as intersections of supporting sets. The pattern landscape is
+new.
+</p>
+</div>
+<h3 class="sectionHead" id="problem-and-idea6"><span class="titlemark">7.1   </span> <a id="x9-840007.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">The network-based maps of chapter <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences">4</a> compress the similarities of the
+patterns into two coordinates, and the compression costs accuracy. The
+matrices behind them can be drawn directly: the pattern–sequence incidence
+matrix, a pattern–pattern similarity matrix, or a matrix of rules. Matrix
+views do not overlap and scale to dense relations [<a id="x9-84001"></a><a id="page.215"></a><a href="#X0-ghoniem_2004_matrix">73</a>], but their message
+depends entirely on the order of the rows and columns, the problem of
+<span class="ec-lmri-10x-x-109">seriation </span>[<a id="x9-84002"></a><a href="#X0-behrisch_2016_reordering">72</a>]. Other questions call for other pictures. Which patterns are
+interesting rather than merely frequent is a question about measures, best
+answered by a scatter plot [<a id="x9-84003"></a><a href="#X0-stolper_2014_progressive">64</a>]; which patterns contain which is a question
+about an order, answered by a Hasse diagram; which patterns occur
+in the same cases is a question about sets, answered by an UpSet plot
+[<a id="x9-84004"></a><a href="#X0-lex_2014_upset">67</a>].
+   
+</p>
+<h3 class="sectionHead" id="theory4"><span class="titlemark">7.2   </span> <a id="x9-850007.2"></a>Theory</h3>
+<h4 class="subsectionHead" id="incidence-and-similarity-matrices"><span class="titlemark">7.2.1   </span> <a id="x9-860007.2.1"></a>Incidence and similarity matrices</h4>
+<!-- l. 14 --><p class="noindent">The incidence matrix <!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle> ∈<msup><mrow>{0,1}</mrow><mrow>P×N</mrow></msup></mrow></math>
+of section <a href="04-network-based-visualization-of-frequent.html#the-transactionbased-map-tm">4.2.3</a> has a row per pattern and a column per sequence. Its rows are ordered
+by the leaf order of a hierarchical clustering of the patterns (average linkage on
+<!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">1</mtext></mstyle> −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> with the Jaccard
+similarity <!-- l. 14 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math>,
+with optimal leaf ordering), its columns by the first pattern that each
+sequence supports. Blocks of the seriated matrix are groups of patterns
+supported by the same sequences; a row that spans several blocks
+is a pattern shared by several groups. The square similarity matrix
+<!-- l. 14 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></math>,
+seriated in the same way and shown with its dendrogram, displays the same
+groups without the sequences. Any similarity of the book can be used:
+transaction (Jaccard of supports), confidence (eq. (<a href="04-network-based-visualization-of-frequent.html#x6-43001r1">4.1</a>)), content (longest
+common subsequence) or a fused one.
+   
+</p>
+<h4 class="subsectionHead" id="sequential-rules-and-the-grouped-matrix"><span class="titlemark">7.2.2   </span> <a id="x9-870007.2.2"></a>Sequential rules and the grouped matrix</h4>
+<!-- l. 18 --><p class="noindent">Splitting a pattern <!-- l. 18 --><math display="inline"><mrow>φ = ⟨<msub><mrow>φ</mrow><mrow>1</mrow></msub>⋯<msub><mrow>φ</mrow><mrow>m</mrow></msub>⟩</mrow></math>
+between two of its elements gives a <span class="ec-lmri-10x-x-109">sequential rule</span>
+<!-- l. 18 --><math display="inline">α ⇒β</math> with
+antecedent <!-- l. 18 --><math display="inline"><mrow>α = ⟨<msub><mrow>φ</mrow><mrow>1</mrow></msub>⋯<msub><mrow>φ</mrow><mrow>q</mrow></msub>⟩</mrow></math>and
+consequent <!-- l. 18 --><math display="inline"><mrow>β = ⟨<msub><mrow>φ</mrow><mrow>q+1</mrow></msub>⋯<msub><mrow>φ</mrow><mrow>m</mrow></msub>⟩</mrow></math>.
+Its confidence and lift are </p><table class="equation"><tr><td>
+<!-- l. 19 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-87001r1"></mstyle><!-- endlabel -->c(α ⇒β) = <mfrac><mrow>σ(φ)</mrow>
+<mrow>σ(α)</mrow></mfrac>,<mspace class="qquad" width="2em"></mspace>lift<!-- nolimits -->(α ⇒β) = <mfrac><mrow>c(α ⇒β)<mspace class="thinspace" width="0.17em"></mspace>N</mrow>
+<mrow>σ(β)</mrow></mfrac>      :
+</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 23 --><p class="noindent">the share of the cases containing <!-- l. 24 --><math display="inline">α</math>
+                                                                     
+
+                                                                     
+in which <!-- l. 24 --><math display="inline">β</math>
+follows, and the ratio of this share to the frequency of
+<!-- l. 24 --><math display="inline">β</math>
+alone. Rules of this kind, read from frequent sequences, have been used for
+sequence prediction [<a id="x9-87002"></a><a id="page.216"></a><a href="#X0-fournier_2012_rules">37</a>] and for alarm suppression [<a id="x9-87003"></a><a href="#X0-dorgo_2018_suppression">2</a>]. The grouped matrix of
+Hahsler and Karpienko puts antecedents in the columns and consequents
+in the rows of a balloon plot, balloon area proportional to the support
+and color to a measure [<a id="x9-87004"></a><a href="#X0-hahsler_2017_grouped">65</a>, <a id="x9-87005"></a><a href="#X0-hahsler_2017_arulesviz">66</a>]; <span class="ec-lmtt-10x-x-109">spmviz </span>orders both axes by the total
+support of their rules, so that the strongest rules gather in the upper left
+corner.
+   
+</p>
+<h4 class="subsectionHead" id="measure-scatter-plots"><span class="titlemark">7.2.3   </span> <a id="x9-880007.2.3"></a>Measure scatter plots</h4>
+<!-- l. 28 --><p class="noindent">Every pattern is a point in the plane of two measures — relative support and
+confidence, confidence and lift, support and length — and a thin line joins
+each pattern to its parent, so that the extension tree is still visible [<a id="x9-88001"></a><a id="page.217"></a><a href="#X0-stolper_2014_progressive">64</a>].
+Frequent but unsurprising patterns sit at the right, rare but confident
+ones at the top left; lift separates real dependencies from coincidences of
+frequent events. Color can show the start event, the length or a group
+contrast.
+   
+</p>
+<h4 class="subsectionHead" id="pattern-landscapes"><span class="titlemark">7.2.4   </span> <a id="x9-890007.2.4"></a>Pattern landscapes</h4>
+<!-- l. 32 --><p class="noindent">Maps of several hundred patterns are crowded, and the eye looks for regions rather
+than points. The <span class="ec-lmri-10x-x-109">pattern landscape </span>turns a map into a terrain. Given coordinates
+<!-- l. 32 --><math display="inline"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub></math> of the
+patterns, from the transaction map for instance, it draws the support-weighted
+Gaussian kernel density </p><table class="equation"><tr><td>
+<!-- l. 33 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-89001r2"></mstyle><!-- endlabel -->f(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle>) = <mfrac><mrow><msub><mrow>∑
+  </mrow><mrow>i</mrow></msub>σ(<msub><mrow>φ</mrow><mrow>i</mrow></msub>)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>K</mrow><mrow>h</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow><mrow>i</mrow></msub>)</mrow>
+<mrow><msub><mrow>∑
+  </mrow><mrow>i</mrow></msub>σ(<msub><mrow>φ</mrow><mrow>i</mrow></msub>)</mrow></mfrac>        ,
+</mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<!-- l. 36 --><p class="noindent">as contour levels, with the bandwidth
+<!-- l. 37 --><math display="inline">h</math>
+chosen by Scott’s rule or by the analyst. Families of frequent patterns that occur
+in the same cases become mountains, isolated combinations remain in the plains,
+and every peak is named after the most supported long pattern near it. The
+landscape inherits the distortions of the map below it but makes its clusters and
+their weight visible at once.
+   
+</p>
+<h4 class="subsectionHead" id="lattices-and-set-views"><span class="titlemark">7.2.5   </span> <a id="x9-900007.2.5"></a>Lattices and set views</h4>
+<!-- l. 41 --><p class="noindent">Containment orders the frequent sequences. Their <span class="ec-lmri-10x-x-109">Hasse diagram </span>has an edge
+<!-- l. 41 --><math display="inline">φ →ψ</math> whenever
+<!-- l. 41 --><math display="inline">ψ</math> has one item
+more than <!-- l. 41 --><math display="inline">φ</math>
+and contains it, wherever the item is inserted; drawn with one row per length
+and the closed patterns ringed, it shows how the pattern set is built
+from short patterns and where the support stops changing. The lattice
+is denser than the extension tree, in which every pattern has a single
+parent, so it is drawn for a few levels and the most supported patterns of
+each.
+</p><!-- l. 43 --><p class="indent">   The supporting sets <!-- l. 43 --><math display="inline"><msub><mrow>T</mrow><mrow>i</mrow></msub></math>
+of the patterns can also be compared as sets. The <span class="ec-lmri-10x-x-109">UpSet </span>plot [<a id="x9-90001"></a><a id="page.218"></a><a href="#X0-lex_2014_upset">67</a>] lists the
+intersections of the supporting sets of a few patterns as rows of a dot matrix,
+with a bar for the number of sequences in each exact intersection and a bar for
+the support of each pattern. It answers a question that no map answers exactly:
+in how many cases do these patterns occur <span class="ec-lmri-10x-x-109">together</span>, and in how many
+alone?
+</p>
+<div class="box summarybox">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Matrices, maps and sets</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Seriated  incidence  and  similarity  matrices  show  groups  of  patterns
+   supported by the same cases.
+   </li>
+<li class="itemize">The grouped rule matrix draws antecedents against consequents, with
+   support and lift or confidence.
+   </li>
+<li class="itemize">Measure scatter plots separate interesting patterns from merely frequent
+   ones.
+   </li>
+<li class="itemize">Pattern landscapes turn a map into a terrain of pattern families.
+   </li>
+<li class="itemize">The lattice shows the containment order, the UpSet plot the overlaps of
+   the supporting sets.</li></ul>
+</div>
+<h3 class="sectionHead" id="using-it-in-spmviz4"><span class="titlemark">7.3   </span> <a id="x9-910007.3"></a>Using it in spmviz</h3>
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10x-x-109">plot_incidence(ps) </span>and <span class="ec-lmtt-10x-x-109">plot_similarity_matrix(ps, similarity) </span>draw the
+seriated matrices, <span class="ec-lmtt-10x-x-109">seriate(S) </span>returns the order; <span class="ec-lmtt-10x-x-109">ps.incidence() </span>is the sparse
+matrix <!-- l. 57 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐓</mtext></mstyle></math>
+and <span class="ec-lmtt-10x-x-109">networks.similarity_matrix(ps, name) </span>any of the similarities.
+<span class="ec-lmtt-10x-x-109">ps.rules(min_confidence) </span>(or <span class="ec-lmtt-10x-x-109">sequential_rules</span>) returns the rules as a data
+frame with confidence and lift, and <span class="ec-lmtt-10x-x-109">plot_rules_matrix(rules) </span>draws the grouped
+matrix. <span class="ec-lmtt-10x-x-109">measures.pattern_measures(ps) </span>computes support, confidence,
+cumulative confidence, lift, leverage, number of children and, optionally, entropy
+and timing for every pattern, and <span class="ec-lmtt-10x-x-109">plot_pattern_scatter(ps, x, y) </span>draws any
+two of them. <span class="ec-lmtt-10x-x-109">plot_landscape(ps, similarity) </span>draws the landscape
+(<span class="ec-lmtt-10x-x-109">embedding.landscape </span>returns the density grid); <span class="ec-lmtt-10x-x-109">plot_lattice </span>and
+                                                                     
+
+                                                                     
+<span class="ec-lmtt-10x-x-109">plot_upset </span>draw the set views, and <span class="ec-lmtt-10x-x-109">networks.pattern_lattice </span>returns the
+Hasse diagram as a graph.
+   
+</p>
+<h3 class="sectionHead" id="examples4"><span class="titlemark">7.4   </span> <a id="x9-920007.4"></a>Examples</h3>
+<!-- l. 61 --><p class="noindent"><span class="paragraphHead" id="matrices-of-the-alarm-floods"> <a id="x9-93000"></a><span class="ec-lmbx-10x-x-109">Matrices of the alarm floods.</span></span>
+   Figure <a href="#seriated-patternsequence-incidence-matrix-of-the-synthetic-alarm-floods-four-blocks-four-cascades">7.1</a> is the seriated incidence matrix of the 40 most supported frequent
+sequences of the synthetic alarm floods of section <a href="04-network-based-visualization-of-frequent.html#examples1">4.5</a>: the four cascades appear
+as four blocks of rows supported by largely disjoint sets of floods; the floods with
+two cascades link the blocks. The seriated transaction similarity (fig. <a href="#the-seriated-transaction-similarity-of-the-patterns-with-its-dendrogram">7.2</a>) shows
+the same blocks; the content similarity (fig. <a href="#the-seriated-content-similarity-longest-common-subsequence-of-the-same-patterns">7.3</a>) groups patterns by their events
+rather than by their cases.
+</p>
+<!-- l. 63 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x9-93001r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_incidence</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top=40)</span> 
+</span><span class="label"><a id="x9-93002r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_similarity_matrix</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transaction</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top=40)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 65 --><p class="noindent" id="seriated-patternsequence-incidence-matrix-of-the-synthetic-alarm-floods-four-blocks-four-cascades"><img alt="Figure 7.1" class="exfig" src="figures/05_maps/plot_01_incidence_similarity_1.png"/> <a id="x9-93005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1. </span></span><span class="content"><span class="ec-lmr-10">Seriated pattern–sequence incidence matrix of the synthetic alarm
+floods: four blocks, four cascades.</span> </span></figcaption><!-- tex4ht:label?: x9-93005r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/05_maps/plot_01_incidence_similarity.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_maps/plot_01_incidence_similarity.html" target="_blank" rel="noopener">Example <code>plot_01_incidence_similarity.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 67 --><p class="noindent" id="the-seriated-transaction-similarity-of-the-patterns-with-its-dendrogram"><img alt="Figure 7.2" class="exfig" src="figures/05_maps/plot_01_incidence_similarity_2.png"/> <a id="x9-93006r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2.  </span></span><span class="content"><span class="ec-lmr-10">The  seriated  transaction  similarity  of  the  40  patterns  with  its
+dendrogram.</span> </span></figcaption><!-- tex4ht:label?: x9-93006r2  -->
+</figure>
+<figure class="figure">
+<!-- l. 69 --><p class="noindent" id="the-seriated-content-similarity-longest-common-subsequence-of-the-same-patterns"><img alt="Figure 7.3" class="exfig" src="figures/05_maps/plot_01_incidence_similarity_3.png"/> <a id="x9-93007r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">The seriated content similarity (longest common subsequence) of the
+same patterns.</span> </span></figcaption><!-- tex4ht:label?: x9-93007r3  -->
+</figure>
+<!-- l. 71 --><p class="noindent"><span class="paragraphHead" id="rules"> <a id="x9-94000"></a><span class="ec-lmbx-10x-x-109">Rules.</span></span>
+   The rules of confidence at least 0.6 of the alarm floods (fig. <a href="#grouped-matrix-of-the-sequential-rules-of-the-alarm-floods-antecedents-in-columns-consequents-in-rows-balloon-area-support-color-lift">7.4</a>)
+pair every alarm with the operator action that ends its cascade:
+<!-- l. 71 --><math display="inline"><mrow><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖫𝖮𝖶𝖥𝖫𝖮𝖶</mtext></mstyle> ⇒<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖯𝖴𝖬𝖯𝖲𝖳𝖠𝖱𝖳</mtext></mstyle></mrow></math> has confidence
+1 and lift 2.99, <!-- l. 71 --><math display="inline"><mrow><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖪-𝖲𝖴𝖱𝖦𝖤</mtext></mstyle> ⇒<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖫𝖮𝖠𝖣𝖣𝖮𝖶𝖭</mtext></mstyle></mrow></math>
+confidence 1 and lift 3.0. Figure <a href="#the-same-rules-colored-by-confidence">7.5</a> colors the same balloons by confidence.
+</p>
+<!-- l. 73 --><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x9-94001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ps.rules(min_confidence=0.6)</span> 
+</span><span class="label"><a id="x9-94002r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rule</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">support</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">confidence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lift</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]])</span></span> 
+<span class="label"><a id="x9-94003r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_rules_matrix</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rules</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top_antecedents=14, top_consequents=10)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 75 --><p class="noindent" id="grouped-matrix-of-the-sequential-rules-of-the-alarm-floods-antecedents-in-columns-consequents-in-rows-balloon-area-support-color-lift"><img alt="Figure 7.4" class="exfig" src="figures/05_maps/plot_02_rules_matrix_1.png"/> <a id="x9-94006r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4.  </span></span><span class="content"><span class="ec-lmr-10">Grouped  matrix  of  the  sequential  rules  of  the  alarm  floods:
+antecedents in columns, consequents in rows, balloon area = support, color = lift.</span></span></figcaption><!-- tex4ht:label?: x9-94006r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/05_maps/plot_02_rules_matrix.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_maps/plot_02_rules_matrix.html" target="_blank" rel="noopener">Example <code>plot_02_rules_matrix.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 77 --><p class="noindent" id="the-same-rules-colored-by-confidence"><img alt="Figure 7.5" class="exfig" src="figures/05_maps/plot_02_rules_matrix_2.png"/> <a id="x9-94007r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5. </span></span><span class="content"><span class="ec-lmr-10">The same rules colored by confidence.</span> </span></figcaption><!-- tex4ht:label?: x9-94007r5  -->
+</figure>
+<!-- l. 79 --><p class="noindent"><span class="paragraphHead" id="interesting-patterns-of-the-clickstream"> <a id="x9-95000"></a><span class="ec-lmbx-10x-x-109">Interesting patterns of the click-stream.</span></span>
+   Figure <a href="#the-clickstream-patterns-by-relative-support-and-confidence-grey-lines-join-every-pattern-to-its-parent">7.6</a> places the 241 frequent sequences of the click-stream in the plane
+of relative support and confidence; fig. <a href="#the-clickstream-patterns-of-length-at-least-two-by-confidence-and-lift-colored-by-start-event">7.7</a> in the plane of confidence and lift.
+The patterns with the highest lift are repetitions of <span class="ec-lmss-10x-x-109">Your situation </span>and the pair
+<!-- l. 79 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖳𝗁𝖾 𝗅𝖺𝖻𝗈𝗋 𝗆𝖺𝗋𝗄𝖾𝗍</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝗍𝗁𝖾𝗋 𝗂𝗇𝖿𝗈𝗋𝗆𝖺𝗍𝗂𝗈𝗇</mtext></mstyle>⟩</mrow></math>: rare
+services that, once visited, are visited again or followed by a specific next
+one.
+</p>
+<!-- l. 81 --><pre class="lstinputlisting" id="listing-28"><span class="label"><a id="x9-95001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_pattern_scatter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rel_support</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">confidence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">labels=10)</span> 
+</span><span class="label"><a id="x9-95002r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_pattern_scatter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">min_length</span></span><span style="color:#000000"><span class="ec-lmtt-9">=2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">confidence</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lift</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">color_by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">labels=8)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 83 --><p class="noindent" id="the-clickstream-patterns-by-relative-support-and-confidence-grey-lines-join-every-pattern-to-its-parent"><img alt="Figure 7.6" class="exfig" src="figures/05_maps/plot_03_measure_scatter_1.png"/> <a id="x9-95005r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.6. </span></span><span class="content"><span class="ec-lmr-10">The click-stream patterns by relative support and confidence; grey
+lines join every pattern to its parent.</span> </span></figcaption><!-- tex4ht:label?: x9-95005r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/05_maps/plot_03_measure_scatter.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_maps/plot_03_measure_scatter.html" target="_blank" rel="noopener">Example <code>plot_03_measure_scatter.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 85 --><p class="noindent" id="the-clickstream-patterns-of-length-at-least-two-by-confidence-and-lift-colored-by-start-event"><img alt="Figure 7.7" class="exfig" src="figures/05_maps/plot_03_measure_scatter_2.png"/> <a id="x9-95006r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.7. </span></span><span class="content"><span class="ec-lmr-10">The click-stream patterns of length at least two by confidence and
+lift, colored by start event.</span> </span></figcaption><!-- tex4ht:label?: x9-95006r7  -->
+</figure>
+<!-- l. 87 --><p class="noindent"><span class="paragraphHead" id="a-landscape"> <a id="x9-96000"></a><span class="ec-lmbx-10x-x-109">A landscape.</span></span>
+   The transaction map of the alarm floods becomes the landscape of fig. <a href="#the-pattern-landscape-of-the-synthetic-alarm-floods-supportweighted-density-of-the-transaction-map-peaks-named-after-their-most-supported-long-patterns">7.8</a>:
+four mountains named after their longest patterns, one per cascade. Figure <a href="#landscapes-with-bandwidths-and-">7.9</a>
+varies the bandwidth.
+</p>
+<!-- l. 89 --><pre class="lstinputlisting" id="listing-29"><span class="label"><a id="x9-96001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_landscape</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">similarity=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transaction</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">peaks=5)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 91 --><p class="noindent" id="the-pattern-landscape-of-the-synthetic-alarm-floods-supportweighted-density-of-the-transaction-map-peaks-named-after-their-most-supported-long-patterns"><img alt="Figure 7.8" class="exfig" src="figures/05_maps/plot_04_landscape_1.png"/> <a id="x9-96004r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.8. </span></span><span class="content"><span class="ec-lmr-10">The pattern landscape of the synthetic alarm floods: support-weighted
+density  of  the  transaction  map,  peaks  named  after  their  most  supported  long
+patterns.</span> </span></figcaption><!-- tex4ht:label?: x9-96004r8  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/05_maps/plot_04_landscape.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_maps/plot_04_landscape.html" target="_blank" rel="noopener">Example <code>plot_04_landscape.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 93 --><p class="noindent" id="landscapes-with-bandwidths-and-"><img alt="Figure 7.9" class="exfig" src="figures/05_maps/plot_04_landscape_2.png"/> <a id="x9-96005r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.9. </span></span><span class="content"><span class="ec-lmr-10">Landscapes with bandwidths 0.15, 0.3 and 0.6.</span> </span></figcaption><!-- tex4ht:label?: x9-96005r9  -->
+</figure>
+<!-- l. 95 --><p class="noindent"><span class="paragraphHead" id="lattice-and-upset"> <a id="x9-97000"></a><span class="ec-lmbx-10x-x-109">Lattice and UpSet.</span></span>
+   Figure <a href="#the-containment-lattice-of-the-dailyroutine-patterns-one-row-per-length-edges-to-oneitem-superpatterns-closed-patterns-ringed">7.10</a> is the containment lattice of the daily-routine patterns up to
+length four, nine patterns per level, closed patterns ringed. The UpSet plot of the
+seven most supported patterns of length at least two (fig. <a href="#upset-plot-of-the-supporting-days-of-the-seven-most-supported-patterns-of-length-at-least-two">7.11</a>) shows how often
+they occur together in the same day.
+</p>
+<!-- l. 97 --><pre class="lstinputlisting" id="listing-30"><span class="label"><a id="x9-97001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_lattice</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_length=4, top_per_level=9)</span> 
+</span><span class="label"><a id="x9-97002r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_upset</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">min_length</span></span><span style="color:#000000"><span class="ec-lmtt-9">=2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top=7)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 99 --><p class="noindent" id="the-containment-lattice-of-the-dailyroutine-patterns-one-row-per-length-edges-to-oneitem-superpatterns-closed-patterns-ringed"><img alt="Figure 7.10" class="exfig" src="figures/05_maps/plot_05_lattice_upset_1.png"/> <a id="x9-97005r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.10. </span></span><span class="content"><span class="ec-lmr-10">The containment lattice of the daily-routine patterns: one row per
+length, edges to one-item super-patterns, closed patterns ringed.</span> </span></figcaption><!-- tex4ht:label?: x9-97005r10  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/05_maps/plot_05_lattice_upset.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_maps/plot_05_lattice_upset.html" target="_blank" rel="noopener">Example <code>plot_05_lattice_upset.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 101 --><p class="noindent" id="upset-plot-of-the-supporting-days-of-the-seven-most-supported-patterns-of-length-at-least-two"><img alt="Figure 7.11" class="exfig" src="figures/05_maps/plot_05_lattice_upset_2.png"/> <a id="x9-97006r11"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.11. </span></span><span class="content"><span class="ec-lmr-10">UpSet plot of the supporting days of the seven most supported
+patterns of length at least two.</span> </span></figcaption><!-- tex4ht:label?: x9-97006r11  -->
+</figure>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-flows-and-transitions.html'><small>Previous</small>Flows and transitions</a><a class='next' href='08-sequence-views-and-summaries.html'><small>Next</small>Sequence views and summaries</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-840007.1'>7.1 Problem and idea</a></li><li><a href='#x9-850007.2'>7.2 Theory</a></li><li><a href='#x9-910007.3'>7.3 Using it in spmviz</a></li><li><a href='#x9-920007.4'>7.4 Examples</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

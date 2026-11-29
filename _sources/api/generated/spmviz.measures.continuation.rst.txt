@@ -1,0 +1,12 @@
+﻿spmviz.measures.continuation
+============================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: continuation
+
+.. include:: spmviz.measures.continuation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_landscape
+==========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_landscape
+
+.. include:: spmviz.viz.plot_landscape.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

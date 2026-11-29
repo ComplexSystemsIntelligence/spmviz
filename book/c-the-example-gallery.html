@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C The example gallery · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/c-the-example-gallery.html" />
+<meta property="og:title" content="C The example gallery · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/c-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li class='current'><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="the-example-gallery"><span class="titlemark">Appendix C</span><br/> <a id="x15-149000C"></a>The example gallery</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts generate or load their own data, explain the method in their comments,
+and end with a study of the main parameters. The same scripts produce the
+gallery of the online documentation, the Jupyter notebooks, and every
+computed figure and code listing of this book. The tables below list them by
+folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first figure of the book that each script
+produced.
+</p>
+</div>
+<h3 class="sectionHead" id="first-steps-data"><span class="titlemark">C.1   </span> <a id="x15-150000C.1"></a>First steps: data, mining, constraints, files</h3>
+<!-- l. 7 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/01_basics/</span>. The methods are described in chapter <a href="02-sequences-patterns-and-their-mining.html#sequences-patterns-and-their-mining">2</a>.
+</p><!-- l. 9 --><p class="indent">
+<a id="x15-150001r1"></a></p> <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-32"><colgroup id="TBL-32-1g"><col id="TBL-32-1"/><col id="TBL-32-2"/><col id="TBL-32-3"/></colgroup>
+<tr id="TBL-32-1-"><td class="td01" colspan="3" id="TBL-32-1-1" style="text-align:left;"></td></tr><tr id="TBL-32-2-"><td class="td01" id="TBL-32-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-32-2-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-32-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-32-3-"><td class="td01" colspan="3" id="TBL-32-3-1" style="text-align:left;"></td></tr><tr id="TBL-32-5-"><td class="td01" id="TBL-32-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-32-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-32-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-32-14-"><td class="td01" id="TBL-32-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10">plot_01_first_steps.py</span> </p></td><td class="td11" id="TBL-32-14-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">First
+  steps:
+  four
+  sequences
+  of
+  the
+  PrefixSpan
+  paper</span> </p></td><td class="td10" id="TBL-32-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><a href="02-sequences-patterns-and-their-mining.html#a-glyph-table-of-the-longest-frequent-sequences-of-the-prefixspan-database"><span class="ec-lmr-10">2.2</span><!-- tex4ht:ref: fig:found:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-15-"><td class="td01" id="TBL-32-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10">plot_02_daily_routines.py</span> </p></td><td class="td11" id="TBL-32-15-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">An
+  everyday
+  example:
+  daily
+  routines</span> </p></td><td class="td10" id="TBL-32-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><a href="02-sequences-patterns-and-their-mining.html#how-three-hundred-days-begin-the-sunburst-of-the-first-four-activities-rings-are-steps-angles-numbers-of-days"><span class="ec-lmr-10">2.4</span><!-- tex4ht:ref: fig:found:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-16-"><td class="td01" id="TBL-32-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-10">plot_03_algorithms.py</span> </p></td><td class="td11" id="TBL-32-16-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Five
+  algorithms,
+  one
+  answer</span> </p></td><td class="td10" id="TBL-32-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><a href="02-sequences-patterns-and-their-mining.html#run-times-of-the-five-builtin-miners-on-a-thousand-webshop-journeys-all-return-the-same-patterns"><span class="ec-lmr-10">2.7</span><!-- tex4ht:ref: fig:found:ex3  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-17-"><td class="td01" id="TBL-32-17-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-10">plot_04_constraints.py</span> </p></td><td class="td11" id="TBL-32-17-2" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Gaps,
+  spans
+  and
+  time
+  windows</span> </p></td><td class="td10" id="TBL-32-17-3" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><a href="02-sequences-patterns-and-their-mining.html#sixty-days-as-rows-of-colored-activities-sorted-by-the-highlighted-patterns-wake-up-coffee-and-commute-work-whose-earliest-occurrences-are-marked"><span class="ec-lmr-10">2.8</span><!-- tex4ht:ref: fig:found:ex4  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-18-"><td class="td01" id="TBL-32-18-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-10">plot_05_import_export.py</span> </p></td><td class="td11" id="TBL-32-18-2" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">Import
+  and
+  export:
+  pandas,
+  SPMF,
+  networkx,
+  Gephi,
+  Cytoscape</span> </p></td><td class="td10" id="TBL-32-18-3" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-32-11-"><td class="td01" colspan="3" id="TBL-32-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="networkbased-visualization-of-frequent-sequences1"><span class="titlemark">C.2   </span> <a id="x15-151000C.2"></a>Network-based visualization of frequent sequences</h3>
+<!-- l. 21 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/02_nbvfs/</span>. The methods are described in chapter <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences">4</a>.
+</p><!-- l. 23 --><p class="indent">
+<a id="x15-151001r2"></a></p> <!-- l. 24 --><div class="longtable"> <table class="longtable" id="TBL-33"><colgroup id="TBL-33-1g"><col id="TBL-33-1"/><col id="TBL-33-2"/><col id="TBL-33-3"/></colgroup>
+<tr id="TBL-33-1-"><td class="td01" colspan="3" id="TBL-33-1-1" style="text-align:left;"></td></tr><tr id="TBL-33-2-"><td class="td01" id="TBL-33-2-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-33-2-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-33-2-3" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-33-3-"><td class="td01" colspan="3" id="TBL-33-3-1" style="text-align:left;"></td></tr><tr id="TBL-33-5-"><td class="td01" id="TBL-33-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-33-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-33-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-33-14-"><td class="td01" id="TBL-33-14-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">plot_01_weighted_network.py</span> </p></td><td class="td11" id="TBL-33-14-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">NBVFS-WN:
+  the
+  weighted
+  extension
+  network</span> </p></td><td class="td10" id="TBL-33-14-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><a href="04-network-based-visualization-of-frequent.html#nbvfswn-of-the-clickstream-sessions-starting-with-hours-worked-radial-layout-node-color-length-node-size-cumulative-confidence-edge-width-confidence"><span class="ec-lmr-10">4.1</span><!-- tex4ht:ref: fig:nbvfs:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-15-"><td class="td01" id="TBL-33-15-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">plot_02_confidence_mds.py</span> </p></td><td class="td11" id="TBL-33-15-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">NBVFS-CM:
+  confidence-based
+  MDS
+  map</span> </p></td><td class="td10" id="TBL-33-15-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><a href="04-network-based-visualization-of-frequent.html#nbvfscm-of-the-clickstream-with-three-start-events-highlighted-edges-join-every-sequence-to-its-parent-node-size-is-the-support"><span class="ec-lmr-10">4.4</span><!-- tex4ht:ref: fig:nbvfs:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-16-"><td class="td01" id="TBL-33-16-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">plot_03_transaction_mds.py</span> </p></td><td class="td11" id="TBL-33-16-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">NBVFS-TM:
+  transaction-based
+  MDS
+  map</span> </p></td><td class="td10" id="TBL-33-16-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><a href="04-network-based-visualization-of-frequent.html#nbvfstm-of-synthetic-alarm-floods-the-frequent-sequences-of-the-four-interleaved-subprocesses-form-four-clusters"><span class="ec-lmr-10">4.6</span><!-- tex4ht:ref: fig:nbvfs:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-17-"><td class="td01" id="TBL-33-17-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">plot_04_alarm_log.py</span> </p></td><td class="td11" id="TBL-33-17-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">The
+  industrial
+  alarm
+  log
+  of
+  the
+  paper</span> </p></td><td class="td10" id="TBL-33-17-3" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><a href="04-network-based-visualization-of-frequent.html#nbvfswn-of-the-industrial-alarm-log-the-extension-tree-of-the-most-frequent-start-event-o"><span class="ec-lmr-10">4.9</span><!-- tex4ht:ref: fig:nbvfs:ex4a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-18-"><td class="td01" id="TBL-33-18-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">plot_05_fused_similarity.py</span> </p></td><td class="td11" id="TBL-33-18-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Beyond
+  the
+  paper:
+  fused
+  similarities
+  and
+  pattern
+  communities</span> </p></td><td class="td10" id="TBL-33-18-3" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><a href="04-network-based-visualization-of-frequent.html#the-fused-map-similarity-network-fusion-of-the-confidence-transaction-and-content-similarities-of-the-synthetic-alarm-floods"><span class="ec-lmr-10">4.11</span><!-- tex4ht:ref: fig:nbvfs:ex5a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-33-11-"><td class="td01" colspan="3" id="TBL-33-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="trees-prefix-trees"><span class="titlemark">C.3   </span> <a id="x15-152000C.3"></a>Trees: prefix trees, sunbursts, icicles, word trees</h3>
+<!-- l. 35 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/03_trees/</span>. The methods are described in chapter <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns">5</a>.
+</p><!-- l. 37 --><p class="indent">
+<a id="x15-152001r3"></a></p> <!-- l. 38 --><div class="longtable"> <table class="longtable" id="TBL-34"><colgroup id="TBL-34-1g"><col id="TBL-34-1"/><col id="TBL-34-2"/><col id="TBL-34-3"/></colgroup>
+<tr id="TBL-34-1-"><td class="td01" colspan="3" id="TBL-34-1-1" style="text-align:left;"></td></tr><tr id="TBL-34-2-"><td class="td01" id="TBL-34-2-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-34-2-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-34-2-3" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-34-3-"><td class="td01" colspan="3" id="TBL-34-3-1" style="text-align:left;"></td></tr><tr id="TBL-34-5-"><td class="td01" id="TBL-34-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-34-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-34-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-34-14-"><td class="td01" id="TBL-34-14-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-10">plot_01_chess_sunburst.py</span> </p></td><td class="td11" id="TBL-34-14-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-10">A
+  spectacular
+  sunburst:
+  chess
+  openings</span> </p></td><td class="td10" id="TBL-34-14-3" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><a href="05-trees-of-prefixes-and-patterns.html#the-first-five-plies-of-games-from-an-opening-book-rings-are-plies-angles-are-numbers-of-games"><span class="ec-lmr-10">5.2</span><!-- tex4ht:ref: fig:trees:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-15-"><td class="td01" id="TBL-34-15-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-10">plot_02_entropy_tree.py</span> </p></td><td class="td11" id="TBL-34-15-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Where
+  does
+  the
+  process
+  branch?
+  The
+  continuation-entropy
+  tree</span> </p></td><td class="td10" id="TBL-34-15-3" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><a href="05-trees-of-prefixes-and-patterns.html#the-continuationentropy-tree-of-a-thousand-webshop-journeys-green-nodes-have-a-predictable-next-page-vermilion-nodes-are-decision-points"><span class="ec-lmr-10">5.5</span><!-- tex4ht:ref: fig:trees:ex2  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-16-"><td class="td01" id="TBL-34-16-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-10">plot_03_word_tree.py</span> </p></td><td class="td11" id="TBL-34-16-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Word
+  trees
+  around
+  a
+  pivot</span> </p></td><td class="td10" id="TBL-34-16-3" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><a href="05-trees-of-prefixes-and-patterns.html#the-double-tree-of-the-cart-page-the-steps-before-left-read-backwards-and-after-right-the-first-visit-to-the-cart"><span class="ec-lmr-10">5.6</span><!-- tex4ht:ref: fig:trees:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-17-"><td class="td01" id="TBL-34-17-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-10">plot_04_contrast_tree.py</span> </p></td><td class="td11" id="TBL-34-17-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">Comparing
+  two
+  groups:
+  contrast
+  sunburst</span> </p></td><td class="td10" id="TBL-34-17-3" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><a href="05-trees-of-prefixes-and-patterns.html#the-contrast-sunburst-of-desktop-blue-and-mobile-vermilion-visitors"><span class="ec-lmr-10">5.9</span><!-- tex4ht:ref: fig:trees:ex4a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-18-"><td class="td01" id="TBL-34-18-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-10">plot_05_lifeflow_icicle.py</span> </p></td><td class="td11" id="TBL-34-18-2" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-10">Time-aware
+  icicles
+  (LifeFlow)</span> </p></td><td class="td10" id="TBL-34-18-3" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><a href="05-trees-of-prefixes-and-patterns.html#lifeflow-of-the-daily-routines-every-activity-at-the-mean-time-since-waking-up-hours"><span class="ec-lmr-10">5.11</span><!-- tex4ht:ref: fig:trees:ex5a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-34-11-"><td class="td01" colspan="3" id="TBL-34-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="flows-sankey-diagrams"><span class="titlemark">C.4   </span> <a id="x15-153000C.4"></a>Flows: Sankey diagrams, transition graphs, higher-order networks</h3>
+<!-- l. 49 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/04_flows/</span>. The methods are described in chapter <a href="06-flows-and-transitions.html#flows-and-transitions">6</a>.
+</p><!-- l. 51 --><p class="indent">
+<a id="x15-153001r4"></a></p> <!-- l. 52 --><div class="longtable"> <table class="longtable" id="TBL-35"><colgroup id="TBL-35-1g"><col id="TBL-35-1"/><col id="TBL-35-2"/><col id="TBL-35-3"/></colgroup>
+<tr id="TBL-35-1-"><td class="td01" colspan="3" id="TBL-35-1-1" style="text-align:left;"></td></tr><tr id="TBL-35-2-"><td class="td01" id="TBL-35-2-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-35-2-2" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-35-2-3" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-35-3-"><td class="td01" colspan="3" id="TBL-35-3-1" style="text-align:left;"></td></tr><tr id="TBL-35-5-"><td class="td01" id="TBL-35-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-35-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-35-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-35-14-"><td class="td01" id="TBL-35-14-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10">plot_01_sankey.py</span> </p></td><td class="td11" id="TBL-35-14-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Sankey
+  diagram
+  of
+  web-shop
+  journeys</span> </p></td><td class="td10" id="TBL-35-14-3" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><a href="06-flows-and-transitions.html#sankey-diagram-of-a-thousand-webshop-journeys-six-pages-per-step-white-boxes-collect-the-visitors-who-leave"><span class="ec-lmr-10">6.1</span><!-- tex4ht:ref: fig:flows:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-15-"><td class="td01" id="TBL-35-15-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-10">plot_02_transition_graph.py</span> </p></td><td class="td11" id="TBL-35-15-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Transition
+  graphs,
+  matrices
+  and
+  MatrixWave</span> </p></td><td class="td10" id="TBL-35-15-3" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><a href="06-flows-and-transitions.html#the-directlyfollows-graph-of-the-web-shop-with-its-strongest-transitions-the-two-white-nodes-mark-the-start-and-the-end-of-the-journeys"><span class="ec-lmr-10">6.4</span><!-- tex4ht:ref: fig:flows:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-16-"><td class="td01" id="TBL-35-16-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">plot_03_chord.py</span> </p></td><td class="td11" id="TBL-35-16-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Chord
+  diagram
+  of
+  everyday
+  transitions</span> </p></td><td class="td10" id="TBL-35-16-3" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><a href="06-flows-and-transitions.html#the-chord-diagram-of-the-transitions-of-three-hundred-days-ribbons-colored-by-their-source-activity"><span class="ec-lmr-10">6.8</span><!-- tex4ht:ref: fig:flows:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-17-"><td class="td01" id="TBL-35-17-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">plot_04_growth_sankey.py</span> </p></td><td class="td11" id="TBL-35-17-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">How
+  support
+  splits
+  when
+  sequences
+  grow</span> </p></td><td class="td10" id="TBL-35-17-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><a href="06-flows-and-transitions.html#the-growth-sankey-of-the-frequent-sequences-that-start-with-wake-up-columns-are-lengths-ribbons-carry-supports-stop-collects-the-support-not-continued-by-a-drawn-child"><span class="ec-lmr-10">6.10</span><!-- tex4ht:ref: fig:flows:ex4a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-18-"><td class="td01" id="TBL-35-18-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">plot_05_higher_order_network.py</span> </p> </td><td class="td11" id="TBL-35-18-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Pattern-induced
+  higher-order
+  networks:
+  when
+  history
+  matters</span> </p></td><td class="td10" id="TBL-35-18-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><a href="06-flows-and-transitions.html#the-patterninduced-higherorder-network-of-the-daily-routines-activities-and-memory-nodes-ringed-such-as-workcommute"><span class="ec-lmr-10">6.12</span><!-- tex4ht:ref: fig:flows:ex5a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-35-11-"><td class="td01" colspan="3" id="TBL-35-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="maps-and-matrices-of-pattern-sets"><span class="titlemark">C.5   </span> <a id="x15-154000C.5"></a>Maps and matrices of pattern sets</h3>
+<!-- l. 63 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/05_maps/</span>. The methods are described in chapter <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets">7</a>.
+</p><!-- l. 65 --><p class="indent">
+<a id="x15-154001r5"></a></p> <!-- l. 66 --><div class="longtable"> <table class="longtable" id="TBL-36"><colgroup id="TBL-36-1g"><col id="TBL-36-1"/><col id="TBL-36-2"/><col id="TBL-36-3"/></colgroup>
+<tr id="TBL-36-1-"><td class="td01" colspan="3" id="TBL-36-1-1" style="text-align:left;"></td></tr><tr id="TBL-36-2-"><td class="td01" id="TBL-36-2-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-36-2-2" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-36-2-3" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-36-3-"><td class="td01" colspan="3" id="TBL-36-3-1" style="text-align:left;"></td></tr><tr id="TBL-36-5-"><td class="td01" id="TBL-36-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-36-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-36-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-36-14-"><td class="td01" id="TBL-36-14-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmtt-10">plot_01_incidence_similarity.py</span> </p> </td><td class="td11" id="TBL-36-14-2" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Matrices
+  of
+  a
+  pattern
+  set</span> </p></td><td class="td10" id="TBL-36-14-3" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><a href="07-matrices-maps-and-sets.html#seriated-patternsequence-incidence-matrix-of-the-synthetic-alarm-floods-four-blocks-four-cascades"><span class="ec-lmr-10">7.1</span><!-- tex4ht:ref: fig:maps:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-15-"><td class="td01" id="TBL-36-15-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">plot_02_rules_matrix.py</span> </p></td><td class="td11" id="TBL-36-15-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Sequential
+  rules
+  as
+  a
+  grouped
+  matrix</span> </p></td><td class="td10" id="TBL-36-15-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><a href="07-matrices-maps-and-sets.html#grouped-matrix-of-the-sequential-rules-of-the-alarm-floods-antecedents-in-columns-consequents-in-rows-balloon-area-support-color-lift"><span class="ec-lmr-10">7.4</span><!-- tex4ht:ref: fig:maps:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-16-"><td class="td01" id="TBL-36-16-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-10">plot_03_measure_scatter.py</span> </p></td><td class="td11" id="TBL-36-16-2" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Patterns
+  in
+  the
+  plane
+  of
+  two
+  measures</span> </p></td><td class="td10" id="TBL-36-16-3" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><a href="07-matrices-maps-and-sets.html#the-clickstream-patterns-by-relative-support-and-confidence-grey-lines-join-every-pattern-to-its-parent"><span class="ec-lmr-10">7.6</span><!-- tex4ht:ref: fig:maps:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-17-"><td class="td01" id="TBL-36-17-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmtt-10">plot_04_landscape.py</span> </p></td><td class="td11" id="TBL-36-17-2" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Pattern
+  landscapes</span> </p></td><td class="td10" id="TBL-36-17-3" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><a href="07-matrices-maps-and-sets.html#the-pattern-landscape-of-the-synthetic-alarm-floods-supportweighted-density-of-the-transaction-map-peaks-named-after-their-most-supported-long-patterns"><span class="ec-lmr-10">7.8</span><!-- tex4ht:ref: fig:maps:ex4a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-18-"><td class="td01" id="TBL-36-18-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmtt-10">plot_05_lattice_upset.py</span> </p></td><td class="td11" id="TBL-36-18-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">Lattices
+  and
+  UpSet
+  plots</span> </p></td><td class="td10" id="TBL-36-18-3" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><a href="07-matrices-maps-and-sets.html#the-containment-lattice-of-the-dailyroutine-patterns-one-row-per-length-edges-to-oneitem-superpatterns-closed-patterns-ringed"><span class="ec-lmr-10">7.10</span><!-- tex4ht:ref: fig:maps:ex5a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-36-11-"><td class="td01" colspan="3" id="TBL-36-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sequences-index-plots"><span class="titlemark">C.6   </span> <a id="x15-155000C.6"></a>Sequences: index plots, logos, arcs, episodes, summaries</h3>
+<!-- l. 77 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/06_sequences/</span>. The methods are described in chapter <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries">8</a>.
+</p><!-- l. 79 --><p class="indent">
+<a id="x15-155001r6"></a></p> <!-- l. 80 --><div class="longtable"> <table class="longtable" id="TBL-37"><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/><col id="TBL-37-3"/></colgroup>
+<tr id="TBL-37-1-"><td class="td01" colspan="3" id="TBL-37-1-1" style="text-align:left;"></td></tr><tr id="TBL-37-2-"><td class="td01" id="TBL-37-2-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-37-2-2" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-37-2-3" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-37-3-"><td class="td01" colspan="3" id="TBL-37-3-1" style="text-align:left;"></td></tr><tr id="TBL-37-5-"><td class="td01" id="TBL-37-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-37-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-37-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-37-14-"><td class="td01" id="TBL-37-14-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmtt-10">plot_01_index_plot.py</span> </p></td><td class="td11" id="TBL-37-14-2" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-10">Sequence
+  index
+  plots
+  with
+  pattern
+  occurrences</span> </p></td><td class="td10" id="TBL-37-14-3" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><a href="08-sequence-views-and-summaries.html#index-plot-of-eighty-alarm-floods-sorted-by-two-highlighted-patterns-whose-earliest-occurrences-are-marked"><span class="ec-lmr-10">8.1</span><!-- tex4ht:ref: fig:seq:ex1a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-15-"><td class="td01" id="TBL-37-15-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmtt-10">plot_02_chronogram_frequency.py</span> </p> </td><td class="td11" id="TBL-37-15-2" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Chronograms
+  and
+  sequence
+  frequency
+  plots</span> </p></td><td class="td10" id="TBL-37-15-3" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><a href="08-sequence-views-and-summaries.html#the-state-distribution-plot-chronogram-of-the-daily-routines-with-the-crosssectional-entropy-line-right-axis"><span class="ec-lmr-10">8.3</span><!-- tex4ht:ref: fig:seq:ex2a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-16-"><td class="td01" id="TBL-37-16-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmtt-10">plot_03_dotted_chart.py</span> </p></td><td class="td11" id="TBL-37-16-2" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">Dotted
+  chart
+  of
+  alarm
+  floods</span> </p></td><td class="td10" id="TBL-37-16-3" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><a href="08-sequence-views-and-summaries.html#dotted-chart-of-alarm-floods-time-since-the-start-of-each-flood-the-line-follows-the-pump-cascade"><span class="ec-lmr-10">8.5</span><!-- tex4ht:ref: fig:seq:ex3a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-17-"><td class="td01" id="TBL-37-17-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-10">plot_04_sequence_logo.py</span> </p></td><td class="td11" id="TBL-37-17-2" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">Sequence
+  logos</span> </p></td><td class="td10" id="TBL-37-17-3" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><a href="08-sequence-views-and-summaries.html#sequence-logo-of-the-webshop-journeys-around-the-first-visit-to-the-cart-heights-in-bits"><span class="ec-lmr-10">8.7</span><!-- tex4ht:ref: fig:seq:ex4a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-18-"><td class="td01" id="TBL-37-18-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-10">plot_05_arc_diagram.py</span> </p></td><td class="td11" id="TBL-37-18-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Arc
+  diagram
+  of
+  a
+  melody</span> </p></td><td class="td10" id="TBL-37-18-3" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><a href="08-sequence-views-and-summaries.html#arc-diagram-of-ode-to-joy-repeats-of-at-least-three-notes"><span class="ec-lmr-10">8.9</span><!-- tex4ht:ref: fig:seq:ex5a  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-19-"><td class="td01" id="TBL-37-19-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-10">plot_06_episodes.py</span> </p></td><td class="td11" id="TBL-37-19-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Episodes
+  in
+  one
+  long
+  alarm
+  stream</span> </p></td><td class="td10" id="TBL-37-19-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><a href="08-sequence-views-and-summaries.html#minimal-occurrences-of-the-eight-most-frequent-serial-episodes-of-the-busiest-day-of-the-alarm-log-window-ten-minutes-the-numbers-are-winepi-frequencies"><span class="ec-lmr-10">8.11</span><!-- tex4ht:ref: fig:seq:ex6  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-20-"><td class="td01" id="TBL-37-20-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-10">plot_07_mdl_summary.py</span> </p></td><td class="td11" id="TBL-37-20-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">A
+  summary
+  in
+  a
+  few
+  patterns:
+  MDL</span> </p></td><td class="td10" id="TBL-37-20-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><a href="08-sequence-views-and-summaries.html#the-mdl-cover-of-forty-days-every-run-of-activities-is-colored-by-the-summary-pattern-that-covers-it"><span class="ec-lmr-10">8.12</span><!-- tex4ht:ref: fig:seq:ex7  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-37-11-"><td class="td01" colspan="3" id="TBL-37-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="applications-and-benchmarks"><span class="titlemark">C.7   </span> <a id="x15-156000C.7"></a>Applications and benchmarks</h3>
+<!-- l. 93 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/07_applications/</span>. The methods are described in chapter <a href="10-benchmarks-and-case-studies.html#benchmarks-and-case-studies">10</a>.
+</p><!-- l. 95 --><p class="indent">
+<a id="x15-156001r7"></a></p> <!-- l. 96 --><div class="longtable"> <table class="longtable" id="TBL-38"><colgroup id="TBL-38-1g"><col id="TBL-38-1"/><col id="TBL-38-2"/><col id="TBL-38-3"/></colgroup>
+<tr id="TBL-38-1-"><td class="td01" colspan="3" id="TBL-38-1-1" style="text-align:left;"></td></tr><tr id="TBL-38-2-"><td class="td01" id="TBL-38-2-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-38-2-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-38-2-3" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-38-3-"><td class="td01" colspan="3" id="TBL-38-3-1" style="text-align:left;"></td></tr><tr id="TBL-38-5-"><td class="td01" id="TBL-38-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-38-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-38-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-38-14-"><td class="td01" id="TBL-38-14-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-10">plot_01_benchmarks.py</span> </p></td><td class="td11" id="TBL-38-14-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Benchmark
+  databases
+  of
+  sequential
+  pattern
+  mining</span> </p></td><td class="td10" id="TBL-38-14-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><a href="10-benchmarks-and-case-studies.html#the-sign-benchmark-the-cm-map-of-its-frequent-sequences-of-length-at-least-two-left-and-the-sunburst-of-the-first-three-signs-of-its-utterances-right"><span class="ec-lmr-10">10.1</span><!-- tex4ht:ref: fig:apps:bench  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-15-"><td class="td01" id="TBL-38-15-1" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmtt-10">plot_02_clickstream_story.py</span> </p></td><td class="td11" id="TBL-38-15-2" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-10">Case
+  study:
+  the
+  UWV
+  unemployment-benefit
+  application</span> </p></td><td class="td10" id="TBL-38-15-3" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><a href="10-benchmarks-and-case-studies.html#the-first-five-steps-of-the-sessions-as-a-sankey-diagram"><span class="ec-lmr-10">10.2</span><!-- tex4ht:ref: fig:apps:click1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-16-"><td class="td01" id="TBL-38-16-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmtt-10">plot_03_alarm_early_warning.py</span> </p> </td><td class="td11" id="TBL-38-16-2" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">Case
+  study:
+  early
+  warning
+  in
+  alarm
+  management</span> </p></td><td class="td10" id="TBL-38-16-3" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><a href="10-benchmarks-and-case-studies.html#frequent-scenarios-starting-with-the-operator-action-o-the-three-most-frequent-continuations-of-every-node-edge-width-proportional-to-the-support"><span class="ec-lmr-10">10.6</span><!-- tex4ht:ref: fig:apps:alarm1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-17-"><td class="td01" id="TBL-38-17-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-10">plot_04_interactive.py</span> </p></td><td class="td11" id="TBL-38-17-2" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">Interactive
+  figures</span> </p></td><td class="td10" id="TBL-38-17-3" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-38-11-"><td class="td01" colspan="3" id="TBL-38-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 40 -->
+<!-- l. 40 --><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<nav class='pager'><a class='prev' href='b-from-the-nbvfs-scripts-to.html'><small>Previous</small>From the NbVFS scripts to spmviz</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x15-150000C.1'>C.1 First steps: data, mining, constraints, files</a></li><li><a href='#x15-151000C.2'>C.2 Network-based visualization of frequent sequences</a></li><li><a href='#x15-152000C.3'>C.3 Trees: prefix trees, sunbursts, icicles, word trees</a></li><li><a href='#x15-153000C.4'>C.4 Flows: Sankey diagrams, transition graphs, higher-order networks</a></li><li><a href='#x15-154000C.5'>C.5 Maps and matrices of pattern sets</a></li><li><a href='#x15-155000C.6'>C.6 Sequences: index plots, logos, arcs, episodes, summaries</a></li><li><a href='#x15-156000C.7'>C.7 Applications and benchmarks</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

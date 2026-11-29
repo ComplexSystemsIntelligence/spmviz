@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Sequence views and summaries · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/08-sequence-views-and-summaries.html" />
+<meta property="og:title" content="8 Sequence views and summaries · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/08-sequence-views-and-summaries.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li class='current'><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplessequencesplotmdlsummarypy"></span><span id="examplessequencesplotepisodespy"></span><span id="examplessequencesplotarcdiagrampy"></span><span id="examplessequencesplotsequencelogopy"></span><span id="examplessequencesplotdottedchartpy"></span><span id="examplessequencesplotchronogramfrequencypy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="sequence-views-and-summaries"><span class="titlemark">Chapter 8</span><br/> <a id="x10-980008"></a>Sequence views and summaries</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   After the trees, flows and maps of aggregated data, this chapter returns to
+the sequences themselves. It presents the views of social-science sequence analysis
+(index plots, chronograms, sequence frequency plots), the dotted chart of process
+mining, the sequence logo of bioinformatics and the arc diagram of text
+visualization, each combined with the mined patterns. It then treats two kinds of
+summaries: episodes, the frequent patterns of one long stream without case
+boundaries, and pattern sets selected by the minimum description length
+principle.
+</p>
+</div>
+<h3 class="sectionHead" id="problem-and-idea7"><span class="titlemark">8.1   </span> <a id="x10-990008.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">Every aggregation hides something, and a pattern found by mining is only
+trustworthy once it has been seen in the data. The views of this chapter keep
+every case visible, or nearly so, and use the patterns to organize the picture:
+to sort the cases, to mark the occurrences of a pattern, or to align the
+cases at an anchor. They come from several traditions. Social-science
+sequence analysis, with its R package TraMineR, developed index plots,
+chronograms and frequency plots for life courses and careers [<a id="x10-99001"></a><a id="page.255"></a><a href="#X0-gabadinho_2011_traminer">18</a>, <a id="x10-99002"></a><a href="#X0-brzinsky_2014_graphical">19</a>, <a id="x10-99003"></a><a href="#X0-fasang_2014_rfsp">39</a>]. Process
+mining contributed the dotted chart [<a id="x10-99004"></a><a href="#X0-song_2007_dotted">40</a>], bioinformatics the sequence logo
+[<a id="x10-99005"></a><a href="#X0-schneider_1990_logos">41</a>], and text visualization the arc diagram [<a id="x10-99006"></a><a href="#X0-wattenberg_2002_arcs">42</a>]. The second half of the
+chapter deals with two situations in which the usual pattern set is the
+wrong summary: a log without case boundaries, where episodes replace
+sequential patterns [<a id="x10-99007"></a><a href="#X0-mannila_1997_episodes">38</a>], and a pattern set too large to read, where a
+summary by the minimum description length principle replaces it [<a id="x10-99008"></a><a href="#X0-vreeken_2011_krimp">68</a>,
+<a id="x10-99009"></a><a href="#X0-tatti_2012_sqs">69</a>].
+   
+</p>
+<h3 class="sectionHead" id="theory5"><span class="titlemark">8.2   </span> <a id="x10-1000008.2"></a>Theory</h3>
+<h4 class="subsectionHead" id="index-plots-chronograms-and-frequency-plots"><span class="titlemark">8.2.1   </span> <a id="x10-1010008.2.1"></a>Index plots, chronograms and frequency plots</h4>
+<!-- l. 14 --><p class="noindent">A <span class="ec-lmri-10x-x-109">sequence index plot  </span>draws sequence
+<!-- l. 14 --><math display="inline">i</math> as
+row <!-- l. 14 --><math display="inline">i</math>
+of colored cells, one cell per element [<a id="x10-101001"></a><a id="page.256"></a><a href="#X0-brzinsky_2014_graphical">19</a>]. What it shows depends on the order of
+the rows: sorting by length shows the distribution of lengths, sorting by the first
+events shows the beginnings, and sorting by a pattern puts the supporting
+sequences first. <span class="ec-lmtt-10x-x-109">spmviz </span>adds the patterns to the picture: the earliest occurrence
+of each highlighted pattern is marked in every sequence that contains it, so
+the plot answers where a frequent sequence occurs and what surrounds
+it.
+</p><!-- l. 16 --><p class="indent">   The <span class="ec-lmri-10x-x-109">state distribution plot </span>or chronogram stacks, at every position
+<!-- l. 16 --><math display="inline">t</math>,
+the shares of the events among the sequences that are still running at
+<!-- l. 16 --><math display="inline">t</math> [<a id="x10-101002"></a><a href="#X0-gabadinho_2011_traminer">18</a>]; a line adds the
+cross-sectional entropy <!-- l. 16 --><math display="inline"><mrow> −<msub><mrow>∑
+  <!-- nolimits --></mrow><mrow>e</mrow></msub><msub><mrow>p</mrow><mrow>t</mrow></msub>(e)<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub><msub><mrow>p</mrow><mrow>t</mrow></msub>(e)</mrow></math>,
+which is low where the cases are synchronized and high where they diverge. The
+<span class="ec-lmri-10x-x-109">sequence frequency plot </span>draws the most frequent complete sequences
+as stacked rows with heights proportional to their frequency [<a href="#X0-gabadinho_2011_traminer">18</a>]. It is
+the right view when whole sequences repeat, as in short web sessions or
+standardized procedures, and an uninformative one when every case is
+unique.
+   
+</p>
+<h4 class="subsectionHead" id="dotted-charts"><span class="titlemark">8.2.2   </span> <a id="x10-1020008.2.2"></a>Dotted charts</h4>
+<!-- l. 20 --><p class="noindent">The dotted chart plots every event as a dot at its time and its case [<a id="x10-102001"></a><a href="#X0-song_2007_dotted">40</a>]. With
+relative times (time since the start of the case) it shows how long the cases take
+and when the events happen within them; with absolute times it shows bursts,
+shifts and seasonality. A highlighted pattern is drawn as a line through its
+earliest occurrence in each case, which shows its typical position and duration.
+The duration of the occurrences of several patterns is summarized in a box plot
+                                                                     
+
+                                                                     
+per pattern; with <span class="ec-lmtt-10x-x-109">gap_unit="time" </span>the same durations become span constraints
+for mining (section <a href="02-sequences-patterns-and-their-mining.html#sequences-and-containment">2.2.1</a>).
+   
+</p>
+<h4 class="subsectionHead" id="sequence-logos"><span class="titlemark">8.2.3   </span> <a id="x10-1030008.2.3"></a>Sequence logos</h4>
+<!-- l. 24 --><p class="noindent">Aligning the sequences at the first occurrence of an anchor
+<!-- l. 24 --><math display="inline">α</math> gives, at every relative
+position <!-- l. 24 --><math display="inline">j</math> (negative
+before <!-- l. 24 --><math display="inline">α</math>, positive
+after), a distribution <!-- l. 24 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>j</mrow></msub>(e)</mrow></math>
+of the events found there. The sequence logo stacks the events of each column with
+heights <!-- l. 24 --><math display="inline"><mrow><msub><mrow>p</mrow><mrow>j</mrow></msub>(e)<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>R</mrow><mrow>j</mrow></msub></mrow></math>,
+where </p><table class="equation"><tr><td>
+<!-- l. 25 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x10-103001r1"></mstyle><!-- endlabel --><msub><mrow>R</mrow><mrow>j</mrow></msub> =<msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>K −<msub><mrow>H</mrow><mrow>j</mrow></msub>,<mspace class="qquad" width="2em"></mspace><msub><mrow>H</mrow><mrow>j</mrow></msub> = −<msub><mrow>∑
+   </mrow><mrow>e</mrow></msub><msub><mrow>p</mrow><mrow>j</mrow></msub>(e)<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub><msub><mrow>p</mrow><mrow>j</mrow></msub>(e),
+</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 28 --><p class="noindent">is the information content of the column in bits and
+<!-- l. 29 --><math display="inline">K</math> the
+size of the alphabet [<a id="x10-103002"></a><a id="page.257"></a><a href="#X0-schneider_1990_logos">41</a>]. Conserved positions — steps that almost always come
+at that distance from the anchor — are tall, variable positions are low. The logo
+is the aligned counterpart of the continuation-entropy tree of section <a href="05-trees-of-prefixes-and-patterns.html#the-continuationentropy-tree">5.2.3</a>: the
+tree measures uncertainty given the whole prefix, the logo given only the distance
+from the anchor. Without an anchor the columns are the first positions of the
+sequences.
+   
+</p>
+<h4 class="subsectionHead" id="arc-diagrams"><span class="titlemark">8.2.4   </span> <a id="x10-1040008.2.4"></a>Arc diagrams</h4>
+<!-- l. 33 --><p class="noindent">The arc diagram of Wattenberg draws one long sequence on a line and joins the
+consecutive non-overlapping occurrences of every maximal repeated contiguous
+subsequence by a semicircle, whose thickness is the length of the repeat [<a id="x10-104001"></a><a href="#X0-wattenberg_2002_arcs">42</a>].
+Large arcs between distant parts reveal the form of a piece of music, a text
+or a long log: a refrain returns, a bridge stands apart. It complements
+the frequent sequences of a database: it finds what repeats <span class="ec-lmri-10x-x-109">within </span>one
+sequence.
+   
+</p>
+<h4 class="subsectionHead" id="episodes"><span class="titlemark">8.2.5   </span> <a id="x10-1050008.2.5"></a>Episodes</h4>
+<!-- l. 37 --><p class="noindent">Many alarm and event logs have no natural case identifier: they are one long
+stream of timestamped events. Mannila, Toivonen and Verkamo defined <span class="ec-lmri-10x-x-109">episodes</span>
+for this setting [<a id="x10-105001"></a><a id="page.258"></a><a href="#X0-mannila_1997_episodes">38</a>]. A <span class="ec-lmri-10x-x-109">serial </span>episode is an ordered sequence of events,
+a <span class="ec-lmri-10x-x-109">parallel </span>episode a set of events in any order. Given a window width
+<!-- l. 37 --><math display="inline">w</math>, WINEPI slides
+a window <!-- l. 37 --><math display="inline">[s,s + w)</math>
+over the stream and defines the frequency of an episode as the share of the
+windows that contain it; MINEPI counts its <span class="ec-lmri-10x-x-109">minimal occurrences</span>, time intervals
+<!-- l. 37 --><math display="inline"><mrow>[<msub><mrow>t</mrow><mrow>s</mrow></msub>,<msub><mrow>t</mrow><mrow>e</mrow></msub>]</mrow></math> of width
+below <!-- l. 37 --><math display="inline">w</math>
+that contain the episode and no shorter interval inside them does. A window
+<!-- l. 37 --><math display="inline">[s,s + w)</math> contains the
+occurrence <!-- l. 37 --><math display="inline"><mrow>[<msub><mrow>t</mrow><mrow>s</mrow></msub>,<msub><mrow>t</mrow><mrow>e</mrow></msub>]</mrow></math>
+exactly when <!-- l. 37 --><math display="inline"><mrow><msub><mrow>t</mrow><mrow>e</mrow></msub> −w &lt; s ≤<msub><mrow>t</mrow><mrow>s</mrow></msub></mrow></math>,
+so the WINEPI frequency of a serial episode is the total length of the union
+of these intervals over its minimal occurrences, divided by the length
+<!-- l. 37 --><math display="inline">T + w</math> of
+the range of window starts; <span class="ec-lmtt-10x-x-109">spmviz </span>computes it this way, without materializing
+the windows. Serial episodes are grown one event at a time from the minimal
+occurrences of their prefixes, parallel episodes level by level, as in GSP. The
+<span class="ec-lmri-10x-x-109">episode timeline </span>draws the minimal occurrences of the top episodes as segments
+on the time axis, one row per episode.
+   
+                                                                     
+
+                                                                     
+</p>
+<h4 class="subsectionHead" id="summaries-by-minimum-description-length"><span class="titlemark">8.2.6   </span> <a id="x10-1060008.2.6"></a>Summaries by minimum description length</h4>
+<!-- l. 41 --><p class="noindent">The minimum description length (MDL) principle selects the set of patterns
+that compresses the data best: the best model is the one that minimizes
+the length of the model plus the length of the data encoded with it.
+Krimp applied the principle to itemsets [<a id="x10-106001"></a><a id="page.259"></a><a href="#X0-vreeken_2011_krimp">68</a>], SQS [<a id="x10-106002"></a><a href="#X0-tatti_2012_sqs">69</a>] and SQUISH [<a id="x10-106003"></a><a href="#X0-bhattacharyya_2017_squish">70</a>]
+to event sequences, and Sequence Synopsis to the visual summary of
+event data [<a id="x10-106004"></a><a href="#X0-chen_2018_synopsis">71</a>]. <span class="ec-lmtt-10x-x-109">spmviz </span>implements a transparent variant. A <span class="ec-lmri-10x-x-109">code table</span>
+<!-- l. 41 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></math> contains
+the single events and a set of contiguous patterns. Every sequence is covered
+greedily from left to right by the code table, longest patterns first; the <span class="ec-lmri-10x-x-109">usage</span>
+<!-- l. 41 --><math display="inline">u(X)</math> of a
+code <!-- l. 41 --><math display="inline">X</math> is
+the number of times it is used in the covers, and its code length is the Shannon code
+length <!-- l. 41 --><math display="inline"><mrow> −<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>(u(X)∕<msub><mrow>∑
+  <!-- nolimits --></mrow><mrow>Y </mrow></msub>u(Y ))</mrow></math>.
+The total description length is </p><table class="equation"><tr><td>
+<!-- l. 42 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x10-106005r2"></mstyle><!-- endlabel -->L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>) = L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>)+L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>∣<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>),<mspace class="qquad" width="2em"></mspace>L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>∣<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>) =<msub><mrow> ∑
+   </mrow><mrow>X</mrow></msub>u(X)(−<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub> <mfrac><mrow>u(X)</mrow>
+<mrow><msub><mrow>∑
+  </mrow><mrow>Y </mrow></msub>u(Y )</mrow></mfrac>),
+</mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
+<!-- l. 46 --><p class="noindent">where <!-- l. 47 --><math display="inline"><mrow>L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>)</mrow></math>
+encodes every pattern of the table by the codes of its events in
+the singleton table and by its own code. Candidate patterns, the
+contiguous frequent sequences, are tried in order of decreasing
+<!-- l. 47 --><math display="inline"><mrow>σ(X)<mspace class="thinspace" width="0.17em"></mspace>(|X|−1)</mrow></math>, the
+number of codes a pattern could save in the covers, and kept when they shorten
+<!-- l. 47 --><math display="inline">L</math>; a
+final pass removes patterns whose removal shortens it further. The result is a
+handful of patterns that together explain the data, with the compression ratio
+<!-- l. 47 --><math display="inline"><mrow>L(<mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>)∕L(<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></mrow><mrow>0</mrow></msub>,<mstyle mathvariant="script"><mtext mathvariant="script">𝒟</mtext></mstyle>)</mrow></math> against the
+singleton-only table <!-- l. 47 --><math display="inline"><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞𝒯</mtext></mstyle></mrow><mrow>0</mrow></msub></math>
+as a measure of how much structure they capture. The <span class="ec-lmri-10x-x-109">cover plot </span>shows the
+                                                                     
+
+                                                                     
+sequences as rows and colors every run of elements by the pattern that covers
+it.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web8x.svg"/><a id="x10-106006r1"></a><a id="x10-106007r5"></a><a id="x10-106008r1"></a><a id="x10-106009r2"></a><a id="x10-106010r3"></a><a id="x10-106011r4"></a><a id="x10-106012r5"></a><a id="x10-106013r6"></a><a id="x10-106014r7"></a>
+</p><div class="box summarybox">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Sequence views and summaries</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Index plots show every case; sorted and annotated by patterns they show
+   where a pattern occurs.
+   </li>
+<li class="itemize">Chronograms show the distribution of events by position, frequency plots
+   the most common complete sequences.
+   </li>
+<li class="itemize">Dotted charts add time; sequence logos align the cases at an anchor and
+   measure how conserved each step is.
+   </li>
+<li class="itemize">Arc diagrams find the repeats within one long sequence.
+   </li>
+<li class="itemize">Episodes are the patterns of a stream without cases; MDL summaries
+   replace hundreds of patterns by a few that compress the data.</li></ul>
+</div>
+<h3 class="sectionHead" id="using-it-in-spmviz5"><span class="titlemark">8.3   </span> <a id="x10-1070008.3"></a>Using it in spmviz</h3>
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-10x-x-109">plot_sequence_index(db, sort, highlight)</span>, <span class="ec-lmtt-10x-x-109">plot_state_distribution</span>,
+<span class="ec-lmtt-10x-x-109">plot_sequence_frequency</span>, <span class="ec-lmtt-10x-x-109">plot_dotted_chart(db, highlight)</span>,
+<span class="ec-lmtt-10x-x-109">plot_gap_distribution</span>, <span class="ec-lmtt-10x-x-109">plot_sequence_logo(db, anchor) </span>and
+<span class="ec-lmtt-10x-x-109">plot_arc_diagram(sequence) </span>draw the sequence views. <span class="ec-lmtt-10x-x-109">mine_episodes(events,
+times, window, ...) </span>with <span class="ec-lmtt-10x-x-109">min_frequency </span>(WINEPI) or <span class="ec-lmtt-10x-x-109">min_count </span>(MINEPI)
+and <span class="ec-lmtt-10x-x-109">kind </span>returns an <span class="ec-lmtt-10x-x-109">EpisodeSet </span>(a <span class="ec-lmtt-10x-x-109">PatternSet </span>with frequencies and minimal
+occurrences), drawn by <span class="ec-lmtt-10x-x-109">plot_episode_timeline</span>. <span class="ec-lmtt-10x-x-109">mdl_summary(db,
+min_support, max_length, max_patterns) </span>returns an <span class="ec-lmtt-10x-x-109">MDLSummary </span>with the
+selected patterns, their usages, the covers and the description lengths, drawn by
+<span class="ec-lmtt-10x-x-109">plot_cover</span>.
+   
+</p>
+<h3 class="sectionHead" id="examples5"><span class="titlemark">8.4   </span> <a id="x10-1080008.4"></a>Examples</h3>
+<!-- l. 79 --><p class="noindent"><span class="paragraphHead" id="index-plots"> <a id="x10-109000"></a><span class="ec-lmbx-10x-x-109">Index plots.</span></span>
+   Figure <a href="#index-plot-of-eighty-alarm-floods-sorted-by-two-highlighted-patterns-whose-earliest-occurrences-are-marked">8.1</a> shows eighty synthetic alarm floods sorted by two patterns, the pump
+cascade <!-- l. 79 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖫𝖮𝖶𝖥𝖫𝖮𝖶</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖯-𝖳𝖱𝖨𝖯</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮𝖯-𝖯𝖴𝖬𝖯𝖲𝖳𝖠𝖱𝖳</mtext></mstyle>⟩</mrow></math>and the
+cooling pair <!-- l. 79 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢-𝖧𝖨𝖳𝖤𝖬𝖯</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖢-𝖵𝖠𝖫𝖵𝖤</mtext></mstyle>⟩</mrow></math>;
+their earliest occurrences are marked, and the floods that contain them come
+first. Sorted by length (fig. <a href="#the-same-floods-sorted-by-length">8.2</a>), the same plot shows how long the floods
+are.
+</p>
+<!-- l. 81 --><pre class="lstinputlisting" id="listing-31"><span class="label"><a id="x10-109001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_sequence_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_sequences=80, sort=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pattern</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x10-109002r21"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">highlight=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">LOWFLOW</span></span><span style="color:#008662"> <span class="ec-lmtt-9">P-TRIP OP-PUMPSTART"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">HITEMP</span></span><span style="color:#008662"> <span class="ec-lmtt-9">C-VALVE"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_length=14)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 83 --><p class="noindent" id="index-plot-of-eighty-alarm-floods-sorted-by-two-highlighted-patterns-whose-earliest-occurrences-are-marked"><img alt="Figure 8.1" class="exfig" src="figures/06_sequences/plot_01_index_plot_1.png"/> <a id="x10-109005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1. </span></span><span class="content"><span class="ec-lmr-10">Index plot of eighty alarm floods sorted by two highlighted patterns,
+whose earliest occurrences are marked.</span> </span></figcaption><!-- tex4ht:label?: x10-109005r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/06_sequences/plot_01_index_plot.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_sequences/plot_01_index_plot.html" target="_blank" rel="noopener">Example <code>plot_01_index_plot.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 85 --><p class="noindent" id="the-same-floods-sorted-by-length"><img alt="Figure 8.2" class="exfig" src="figures/06_sequences/plot_01_index_plot_2.png"/> <a id="x10-109006r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">The same floods sorted by length.</span> </span></figcaption><!-- tex4ht:label?: x10-109006r2  -->
+</figure>
+<!-- l. 87 --><p class="noindent"><span class="paragraphHead" id="chronogram-and-frequency-plot"> <a id="x10-110000"></a><span class="ec-lmbx-10x-x-109">Chronogram and frequency plot.</span></span>
+   The chronogram of the daily routines (fig. <a href="#the-state-distribution-plot-chronogram-of-the-daily-routines-with-the-crosssectional-entropy-line-right-axis">8.3</a>) shows the day unfolding
+position by position: waking up and coffee at the start, work in the middle,
+dinner, television and sleep at the end; the entropy line is low at the ends of the
+day and high in its middle. The sequence frequency plot of the web shop
+(fig. <a href="#the-ten-most-frequent-complete-webshop-journeys-bar-heights-proportional-to-their-frequency">8.4</a>) shows that the ten most frequent complete journeys make up 59% of all
+journeys.
+</p>
+<!-- l. 89 --><pre class="lstinputlisting" id="listing-32"><span class="label"><a id="x10-110001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_state_distribution</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">days</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_steps=15)</span> 
+</span><span class="label"><a id="x10-110002r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_sequence_frequency</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">shop</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top=10)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 91 --><p class="noindent" id="the-state-distribution-plot-chronogram-of-the-daily-routines-with-the-crosssectional-entropy-line-right-axis"><img alt="Figure 8.3" class="exfig" src="figures/06_sequences/plot_02_chronogram_frequency_1.png"/> <a id="x10-110005r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3. </span></span><span class="content"><span class="ec-lmr-10">The state distribution plot (chronogram) of the daily routines, with
+the cross-sectional entropy (line, right axis).</span> </span></figcaption><!-- tex4ht:label?: x10-110005r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/06_sequences/plot_02_chronogram_frequency.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_sequences/plot_02_chronogram_frequency.html" target="_blank" rel="noopener">Example <code>plot_02_chronogram_frequency.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 93 --><p class="noindent" id="the-ten-most-frequent-complete-webshop-journeys-bar-heights-proportional-to-their-frequency"><img alt="Figure 8.4" class="exfig" src="figures/06_sequences/plot_02_chronogram_frequency_2.png"/> <a id="x10-110006r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.4.  </span></span><span class="content"><span class="ec-lmr-10">The  ten  most  frequent  complete  web-shop  journeys,  bar  heights
+proportional to their frequency.</span> </span></figcaption><!-- tex4ht:label?: x10-110006r4  -->
+</figure>
+<!-- l. 95 --><p class="noindent"><span class="paragraphHead" id="dotted-chart"> <a id="x10-111000"></a><span class="ec-lmbx-10x-x-109">Dotted chart.</span></span>
+   Figure <a href="#dotted-chart-of-alarm-floods-time-since-the-start-of-each-flood-the-line-follows-the-pump-cascade">8.5</a> plots the events of 120 synthetic alarm floods against the time
+since the start of the flood; the line through the pump cascade shows where
+in the flood it happens and how long it takes. Figure <a href="#time-spans-of-the-occurrences-of-the-most-frequent-patterns">8.6</a> summarizes
+the time spans of the occurrences of the most frequent patterns as box
+plots.
+</p>
+<!-- l. 97 --><pre class="lstinputlisting" id="listing-33"><span class="label"><a id="x10-111001r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_dotted_chart</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_sequences=120, highlight=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">LOWFLOW</span></span><span style="color:#008662"> <span class="ec-lmtt-9">P-TRIP OP-PUMPSTART"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 99 --><p class="noindent" id="dotted-chart-of-alarm-floods-time-since-the-start-of-each-flood-the-line-follows-the-pump-cascade"><img alt="Figure 8.5" class="exfig" src="figures/06_sequences/plot_03_dotted_chart_1.png"/> <a id="x10-111004r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5. </span></span><span class="content"><span class="ec-lmr-10">Dotted chart of 120 alarm floods (time since the start of each flood);
+the line follows the pump cascade.</span> </span></figcaption><!-- tex4ht:label?: x10-111004r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/06_sequences/plot_03_dotted_chart.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_sequences/plot_03_dotted_chart.html" target="_blank" rel="noopener">Example <code>plot_03_dotted_chart.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 101 --><p class="noindent" id="time-spans-of-the-occurrences-of-the-most-frequent-patterns"><img alt="Figure 8.6" class="exfig" src="figures/06_sequences/plot_03_dotted_chart_2.png"/> <a id="x10-111005r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.6. </span></span><span class="content"><span class="ec-lmr-10">Time spans of the occurrences of the most frequent patterns.</span> </span></figcaption><!-- tex4ht:label?: x10-111005r6  -->
+</figure>
+<!-- l. 103 --><p class="noindent"><span class="paragraphHead" id="sequence-logos1"> <a id="x10-112000"></a><span class="ec-lmbx-10x-x-109">Sequence logos.</span></span>
+   Around the first visit to the cart (fig. <a href="#sequence-logo-of-the-webshop-journeys-around-the-first-visit-to-the-cart-heights-in-bits">8.7</a>) the logo is tallest at the cart itself
+and at the position just before it, mostly a product page; the positions
+further away are more variable. The logo of the first notes of the melody
+phrases (fig. <a href="#the-first-notes-of-the-phrases-of-thirteen-songs-probabilities">8.8</a>) shows the probabilities of the notes, without information
+weighting.
+</p>
+<!-- l. 105 --><pre class="lstinputlisting" id="listing-34"><span class="label"><a id="x10-112001r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_sequence_logo</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">shop</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">anchor=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cart</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">before=3, after=4)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 107 --><p class="noindent" id="sequence-logo-of-the-webshop-journeys-around-the-first-visit-to-the-cart-heights-in-bits"><img alt="Figure 8.7" class="exfig" src="figures/06_sequences/plot_04_sequence_logo_1.png"/> <a id="x10-112004r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.7. </span></span><span class="content"><span class="ec-lmr-10">Sequence logo of the web-shop journeys around the first visit to the
+cart; heights in bits.</span> </span></figcaption><!-- tex4ht:label?: x10-112004r7  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/06_sequences/plot_04_sequence_logo.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_sequences/plot_04_sequence_logo.html" target="_blank" rel="noopener">Example <code>plot_04_sequence_logo.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 109 --><p class="noindent" id="the-first-notes-of-the-phrases-of-thirteen-songs-probabilities"><img alt="Figure 8.8" class="exfig" src="figures/06_sequences/plot_04_sequence_logo_2.png"/> <a id="x10-112005r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.8. </span></span><span class="content"><span class="ec-lmr-10">The first notes of the phrases of thirteen songs (probabilities).</span> </span></figcaption><!-- tex4ht:label?: x10-112005r8  -->
+</figure>
+<!-- l. 111 --><p class="noindent"><span class="paragraphHead" id="arc-diagrams-of-melodies"> <a id="x10-113000"></a><span class="ec-lmbx-10x-x-109">Arc diagrams of melodies.</span></span>
+   The arc diagram of Beethoven’s <span class="ec-lmri-10x-x-109">Ode to Joy </span>(fig. <a href="#arc-diagram-of-ode-to-joy-repeats-of-at-least-three-notes">8.9</a>) shows its form at once:
+the opening phrase returns, joined by the largest arcs, while the bridge stands
+apart. <span class="ec-lmri-10x-x-109">Twinkle, Twinkle, Little Star </span>(fig. <a href="#arc-diagram-of-twinkle-twinkle-little-star">8.10</a>) repeats its first phrase at the end
+and its middle phrase twice.
+</p>
+<!-- l. 113 --><pre class="lstinputlisting" id="listing-35"><span class="label"><a id="x10-113001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ode</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= songs[titles.index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Ode</span></span><span style="color:#008662"> <span class="ec-lmtt-9">to Joy"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x10-113002r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_arc_diagram</span></span><span style="color:#000000"><span class="ec-lmtt-9">([</span></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ode], min_length=3, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Ode</span></span><span style="color:#008662"> <span class="ec-lmtt-9">to Joy: repeats of at least three notes"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 115 --><p class="noindent" id="arc-diagram-of-ode-to-joy-repeats-of-at-least-three-notes"><img alt="Figure 8.9" class="exfig" src="figures/06_sequences/plot_05_arc_diagram_1.png"/> <a id="x10-113005r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.9. </span></span><span class="content"><span class="ec-lmr-10">Arc diagram of </span><span class="ec-lmri-10">Ode to Joy</span><span class="ec-lmr-10">: repeats of at least three notes.</span> </span></figcaption><!-- tex4ht:label?: x10-113005r9  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/06_sequences/plot_05_arc_diagram.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_sequences/plot_05_arc_diagram.html" target="_blank" rel="noopener">Example <code>plot_05_arc_diagram.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 117 --><p class="noindent" id="arc-diagram-of-twinkle-twinkle-little-star"><img alt="Figure 8.10" class="exfig" src="figures/06_sequences/plot_05_arc_diagram_2.png"/> <a id="x10-113006r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.10. </span></span><span class="content"><span class="ec-lmr-10">Arc diagram of </span><span class="ec-lmri-10">Twinkle, Twinkle, Little Star</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x10-113006r10  -->
+</figure>
+<!-- l. 119 --><p class="noindent"><span class="paragraphHead" id="episodes-of-an-alarm-stream"> <a id="x10-114000"></a><span class="ec-lmbx-10x-x-109">Episodes of an alarm stream.</span></span>
+   The busiest day of the alkylation plant, 1,150 events, is treated as one stream with
+times in minutes. With a ten-minute window, the most frequent serial episode of two
+events is <!-- l. 119 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1132</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖮1136</mtext></mstyle>⟩</mrow></math>,
+contained in 8% of the windows, with 12 minimal occurrences; fig. <a href="#minimal-occurrences-of-the-eight-most-frequent-serial-episodes-of-the-busiest-day-of-the-alarm-log-window-ten-minutes-the-numbers-are-winepi-frequencies">8.11</a> draws the
+minimal occurrences of the eight most frequent serial episodes.
+</p>
+<!-- l. 121 --><pre class="lstinputlisting" id="listing-36"><span class="label"><a id="x10-114001r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ep</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.mine_episodes(events, times=minutes, window=10, min_frequency=0.02, max_length=3)</span> 
+</span><span class="label"><a id="x10-114002r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">multi</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ep.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">filter</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">min_length</span></span><span style="color:#000000"><span class="ec-lmtt-9">=2)</span></span> 
+<span class="label"><a id="x10-114003r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">multi</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">frequency</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(8)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pattern</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">frequency</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">minimal_occurrences</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]])</span></span> 
+<span class="label"><a id="x10-114004r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_episode_timeline</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ep</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top=8)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 123 --><p class="noindent" id="minimal-occurrences-of-the-eight-most-frequent-serial-episodes-of-the-busiest-day-of-the-alarm-log-window-ten-minutes-the-numbers-are-winepi-frequencies"><img alt="Figure 8.11" class="exfig" src="figures/06_sequences/plot_06_episodes_1.png"/> <a id="x10-114007r11"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.11. </span></span><span class="content"><span class="ec-lmr-10">Minimal occurrences of the eight most frequent serial episodes of
+the busiest day of the alarm log (window ten minutes); the numbers are WINEPI
+frequencies.</span> </span></figcaption><!-- tex4ht:label?: x10-114007r11  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/06_sequences/plot_06_episodes.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_sequences/plot_06_episodes.html" target="_blank" rel="noopener">Example <code>plot_06_episodes.py</code> in the gallery</a></p></figure>
+<!-- l. 125 --><p class="noindent"><span class="paragraphHead" id="a-summary-in-a-few-patterns"> <a id="x10-115000"></a><span class="ec-lmbx-10x-x-109">A summary in a few patterns.</span></span>
+   From the contiguous frequent sequences of the daily routines, the MDL summary
+keeps eight patterns that shorten the description to 76% of the singleton code
+(fig. <a href="#the-mdl-cover-of-forty-days-every-run-of-activities-is-colored-by-the-summary-pattern-that-covers-it">8.12</a>); among them are the three persona-specific mornings and the evenings
+<!-- l. 125 --><math display="inline"><mrow>⟨<mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗐𝗈𝗋𝗄</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖼𝗈𝗆𝗆𝗎𝗍𝖾</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗀𝗒𝗆</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝖽𝗂𝗇𝗇𝖾𝗋</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗍𝗏</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace><mstyle class="text"><mtext class="textsf" mathvariant="sans-serif">𝗌𝗅𝖾𝖾𝗉</mtext></mstyle>⟩</mrow></math>.
+Allowing 2, 5, 10 or 20 patterns gives compression ratios of 0.93, 0.90, 0.77 and
+0.73: the first patterns explain most of the structure.
+</p>
+<!-- l. 127 --><pre class="lstinputlisting" id="listing-37"><span class="label"><a id="x10-115001r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">summary</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.mdl_summary(db, min_support=0.1, max_length=8, max_patterns=12)</span> 
+</span><span class="label"><a id="x10-115002r20"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">len</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">summary</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">patterns</span></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">patterns, description length {summary.compression:.0%} of the singleton code"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-115003r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">summary</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-115004r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_cover</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">summary, max_sequences=40, max_length=15)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 129 --><p class="noindent" id="the-mdl-cover-of-forty-days-every-run-of-activities-is-colored-by-the-summary-pattern-that-covers-it"><img alt="Figure 8.12" class="exfig" src="figures/06_sequences/plot_07_mdl_summary_1.png"/> <a id="x10-115007r12"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.12. </span></span><span class="content"><span class="ec-lmr-10">The MDL cover of forty days: every run of activities is colored by
+the summary pattern that covers it.</span> </span></figcaption><!-- tex4ht:label?: x10-115007r12  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/06_sequences/plot_07_mdl_summary.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_sequences/plot_07_mdl_summary.html" target="_blank" rel="noopener">Example <code>plot_07_mdl_summary.py</code> in the gallery</a></p></figure>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-matrices-maps-and-sets.html'><small>Previous</small>Matrices, maps and sets</a><a class='next' href='09-interoperability.html'><small>Next</small>Interoperability</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-990008.1'>8.1 Problem and idea</a></li><li><a href='#x10-1000008.2'>8.2 Theory</a></li><li><a href='#x10-1070008.3'>8.3 Using it in spmviz</a></li><li><a href='#x10-1080008.4'>8.4 Examples</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

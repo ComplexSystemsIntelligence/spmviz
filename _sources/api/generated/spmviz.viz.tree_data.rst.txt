@@ -1,0 +1,12 @@
+﻿spmviz.viz.tree\_data
+=====================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: tree_data
+
+.. include:: spmviz.viz.tree_data.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

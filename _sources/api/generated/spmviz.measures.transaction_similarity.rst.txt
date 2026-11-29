@@ -1,0 +1,12 @@
+﻿spmviz.measures.transaction\_similarity
+=======================================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: transaction_similarity
+
+.. include:: spmviz.measures.transaction_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

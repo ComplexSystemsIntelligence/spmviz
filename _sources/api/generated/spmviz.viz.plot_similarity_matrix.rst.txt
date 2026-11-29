@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_similarity\_matrix
+===================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_similarity_matrix
+
+.. include:: spmviz.viz.plot_similarity_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

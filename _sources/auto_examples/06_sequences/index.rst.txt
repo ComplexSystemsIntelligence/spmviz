@@ -1,0 +1,156 @@
+
+
+.. _sphx_glr_auto_examples_06_sequences:
+
+Sequences: index plots, logos, arcs, episodes, summaries
+--------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The index plot of social-science sequence analysis (Brzinsky-Fay, 2014) draws every sequence as a row of colored cells. Combined with the mined patterns it answers where a frequent sequence occurs: the earliest occurrence of each highlighted pattern is marked, and sorting by the patterns brings the supporting sequences to the top.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_01_index_plot_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_01_index_plot`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequence index plots with pattern occurrences</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two summaries from TraMineR (Gabadinho et al., 2011): the state distribution plot stacks the events found at each position (with the cross-sectional entropy as a line), the sequence frequency plot shows the most frequent complete sequences with bar heights proportional to their frequency.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_02_chronogram_frequency_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_02_chronogram_frequency`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chronograms and sequence frequency plots</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The dotted chart of process mining (Song &amp; van der Aalst, 2007) plots every event at its time (here relative to the start of the trace) and its trace. A highlighted pattern is drawn as a line through its occurrence, revealing its typical duration and position in the flood.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_03_dotted_chart_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_03_dotted_chart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Dotted chart of alarm floods</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Borrowed from bioinformatics (Schneider &amp; Stephens, 1990): every column stacks the events seen at a position relative to an anchor, letter heights proportional to their probability times the information content of the column (\log_2 K - H). Conserved steps are tall, variable steps are low.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_04_sequence_logo_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_04_sequence_logo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequence logos</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Wattenberg&#x27;s arc diagram (2002) joins consecutive occurrences of every repeated subsequence of one long sequence by a semicircle; thickness is the length of the repeat. Beethoven&#x27;s Ode to Joy shows its form at once: the opening phrase returns, the bridge stands apart.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_05_arc_diagram_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_05_arc_diagram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Arc diagram of a melody</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Without trace boundaries, an alarm log is one long stream. Frequent episodes (Mannila, Toivonen &amp; Verkamo, 1997) are found in sliding windows: a serial episode is ordered, a parallel one is a set. WINEPI counts the share of windows containing the episode, MINEPI its minimal occurrences; the timeline shows the minimal occurrences of the top episodes.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_06_episodes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_06_episodes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Episodes in one long alarm stream</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Instead of hundreds of frequent sequences, the Minimum Description Length principle picks the few that compress the data best (Krimp, SQS: Tatti &amp; Vreeken, 2012). Every sequence is covered greedily by the selected patterns; the cover plot shows which runs of each day each pattern explains.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_sequences/images/thumb/sphx_glr_plot_07_mdl_summary_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_sequences/plot_07_mdl_summary`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A summary in a few patterns: MDL</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_sequences/plot_01_index_plot
+   /auto_examples/06_sequences/plot_02_chronogram_frequency
+   /auto_examples/06_sequences/plot_03_dotted_chart
+   /auto_examples/06_sequences/plot_04_sequence_logo
+   /auto_examples/06_sequences/plot_05_arc_diagram
+   /auto_examples/06_sequences/plot_06_episodes
+   /auto_examples/06_sequences/plot_07_mdl_summary
+

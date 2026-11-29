@@ -1,0 +1,12 @@
+﻿spmviz.mining.maximal\_mask
+===========================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: maximal_mask
+
+.. include:: spmviz.mining.maximal_mask.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

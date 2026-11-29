@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_sequence\_index
+================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_sequence_index
+
+.. include:: spmviz.viz.plot_sequence_index.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

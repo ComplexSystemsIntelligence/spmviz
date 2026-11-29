@@ -1,0 +1,12 @@
+﻿spmviz.measures.entropy
+=======================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: entropy
+
+.. include:: spmviz.measures.entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

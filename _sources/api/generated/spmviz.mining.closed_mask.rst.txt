@@ -1,0 +1,12 @@
+﻿spmviz.mining.closed\_mask
+==========================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: closed_mask
+
+.. include:: spmviz.mining.closed_mask.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

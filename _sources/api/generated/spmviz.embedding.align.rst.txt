@@ -1,0 +1,12 @@
+﻿spmviz.embedding.align
+======================
+
+.. currentmodule:: spmviz.embedding
+
+.. autofunction:: align
+
+.. include:: spmviz.embedding.align.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

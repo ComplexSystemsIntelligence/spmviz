@@ -1,0 +1,12 @@
+﻿spmviz.data.pattern\_length
+===========================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: pattern_length
+
+.. include:: spmviz.data.pattern_length.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿spmviz.mining.sequential\_rules
+===============================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: sequential_rules
+
+.. include:: spmviz.mining.sequential_rules.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

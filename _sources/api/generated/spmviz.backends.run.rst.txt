@@ -1,0 +1,12 @@
+﻿spmviz.backends.run
+===================
+
+.. currentmodule:: spmviz.backends
+
+.. autofunction:: run
+
+.. include:: spmviz.backends.run.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

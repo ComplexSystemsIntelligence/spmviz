@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_chord
+======================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_chord
+
+.. include:: spmviz.viz.plot_chord.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

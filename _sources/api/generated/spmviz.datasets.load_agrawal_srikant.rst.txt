@@ -1,0 +1,12 @@
+﻿spmviz.datasets.load\_agrawal\_srikant
+======================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: load_agrawal_srikant
+
+.. include:: spmviz.datasets.load_agrawal_srikant.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

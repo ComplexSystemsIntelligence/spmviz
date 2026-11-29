@@ -1,0 +1,46 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_07_applications_sg_execution_times:
+
+
+Computation times
+=================
+**00:05.271** total execution time for 4 files **from auto_examples/07_applications**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_01_benchmarks.py` (``plot_01_benchmarks.py``)
+     - 00:03.332
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_03_alarm_early_warning.py` (``plot_03_alarm_early_warning.py``)
+     - 00:00.885
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_04_interactive.py` (``plot_04_interactive.py``)
+     - 00:00.703
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_02_clickstream_story.py` (``plot_02_clickstream_story.py``)
+     - 00:00.351
+     - 0.0

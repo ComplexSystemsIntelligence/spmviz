@@ -1,0 +1,12 @@
+﻿spmviz.mining.gsp
+=================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: gsp
+
+.. include:: spmviz.mining.gsp.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

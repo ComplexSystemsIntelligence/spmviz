@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_transition\_graph
+==================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_transition_graph
+
+.. include:: spmviz.viz.plot_transition_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

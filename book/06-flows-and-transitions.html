@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Flows and transitions · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/06-flows-and-transitions.html" />
+<meta property="og:title" content="6 Flows and transitions · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/06-flows-and-transitions.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li class='current'><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesflowsplothigherordernetworkpy"></span><span id="examplesflowsplotgrowthsankeypy"></span><span id="examplesflowsplotchordpy"></span><span id="examplesflowsplottransitiongraphpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="flows-and-transitions"><span class="titlemark">Chapter 6</span><br/> <a id="x8-690006"></a>Flows and transitions</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Flow views follow the cases from step to step. This chapter covers the Sankey
+diagram, the directly-follows graph and its matrix forms, MatrixWave
+and the chord diagram, all of which aggregate consecutive steps. It then
+introduces two views that connect flows with frequent sequences: the
+growth Sankey, which shows how support splits when frequent sequences
+grow, and the pattern-induced higher-order network, which keeps the
+history of a step only where frequent sequences show that the history
+matters.
+</p>
+</div>
+<h3 class="sectionHead" id="problem-and-idea5"><span class="titlemark">6.1   </span> <a id="x8-700006.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">Trees keep the whole history of every prefix, and their size grows with it. Flow
+views make the opposite choice: they keep only what happens between two
+consecutive steps, at a given position (Sankey diagrams, MatrixWave) or
+anywhere in the sequences (directly-follows graphs, chord diagrams). The
+aggregation makes them compact and familiar — the directly-follows graph is the
+standard first view of process mining [<a id="x8-70001"></a><a id="page.169"></a><a href="#X0-vanderaalst_2016_pm">17</a>] — but it also makes them forget: a
+directly-follows graph cannot tell whether visitors who reach checkout came
+from the cart or from a saved basket, because both paths share the same
+edges. Frequent sequences carry exactly this missing information, and the
+two new views of the chapter use them to put the history back where it
+matters.
+   
+</p>
+<h3 class="sectionHead" id="theory3"><span class="titlemark">6.2   </span> <a id="x8-710006.2"></a>Theory</h3>
+<h4 class="subsectionHead" id="sankey-diagrams"><span class="titlemark">6.2.1   </span> <a id="x8-720006.2.1"></a>Sankey diagrams</h4>
+<!-- l. 14 --><p class="noindent">A Sankey or alluvial diagram has one column per step
+<!-- l. 14 --><math display="inline">t = 1,…,T</math>. Column
+<!-- l. 14 --><math display="inline">t</math> stacks the events
+found at position <!-- l. 14 --><math display="inline">t</math>
+of the sequences, with heights proportional to their counts; a ribbon from event
+<!-- l. 14 --><math display="inline">a</math> in column
+<!-- l. 14 --><math display="inline">t</math> to event
+<!-- l. 14 --><math display="inline">b</math> in column
+<!-- l. 14 --><math display="inline">t + 1</math> carries the
+sequences that have <!-- l. 14 --><math display="inline">a</math>
+at position <!-- l. 14 --><math display="inline">t</math>
+and <!-- l. 14 --><math display="inline">b</math> at
+position <!-- l. 14 --><math display="inline">t + 1</math>,
+and a terminal box collects the sequences that end at step
+<!-- l. 14 --><math display="inline">t</math>
+[<a id="x8-72001"></a><a href="#X0-riehmann_2005_sankey">45</a>]. Frequence used the diagram for frequent event sequences
+of patients [<a id="x8-72002"></a><a href="#X0-perer_2014_frequence">46</a>], and DecisionFlow made it scale to thousands of
+event types by merging [<a id="x8-72003"></a><a href="#X0-gotz_2014_decisionflow">47</a>]. To stay readable, each column keeps its
+<!-- l. 14 --><math display="inline">k</math> most
+frequent events and merges the others into <span class="ec-lmss-10x-x-109">other</span>. With an <span class="ec-lmri-10x-x-109">anchor </span>pattern
+<!-- l. 14 --><math display="inline">α</math>,
+the positions are counted from the end of the first occurrence of
+<!-- l. 14 --><math display="inline">α</math>, so the diagram shows
+what happens after <!-- l. 14 --><math display="inline">α</math>.
+   
+</p>
+<h4 class="subsectionHead" id="directlyfollows-graphs-and-transition-matrices"><span class="titlemark">6.2.2   </span> <a id="x8-730006.2.2"></a>Directly-follows graphs and transition matrices</h4>
+<!-- l. 18 --><p class="noindent">The <span class="ec-lmri-10x-x-109">directly-follows graph </span>(DFG) has the events as nodes and an edge
+<!-- l. 18 --><math display="inline">a →b</math> weighted by the
+number of times <!-- l. 18 --><math display="inline">b</math>
+directly follows <!-- l. 18 --><math display="inline">a</math>
+anywhere in the sequences; artificial start and end nodes mark the first
+and last events. Normalizing every row gives the transition probabilities
+<!-- l. 18 --><math display="inline">P(b∣a)</math> of a
+first-order Markov chain, and the same numbers drawn as a heat map form the
+                                                                     
+
+                                                                     
+<span class="ec-lmri-10x-x-109">transition matrix</span>. Node-link drawings of dense DFGs become unreadable;
+filtering the edges by frequency is the usual remedy, and matrices are the better
+choice when many events are connected [<a id="x8-73001"></a><a id="page.170"></a><a href="#X0-ghoniem_2004_matrix">73</a>]. MatrixWave [<a id="x8-73002"></a><a href="#X0-zhao_2015_matrixwave">43</a>] splits the
+transition matrix by position: one matrix for the transitions from step 1 to step
+2, one from step 2 to step 3, and so on, arranged in a chain. A <span class="ec-lmri-10x-x-109">chord
+diagram </span>arranges the events on a circle and draws a ribbon from the arc of
+<!-- l. 18 --><math display="inline">a</math> to the
+arc of <!-- l. 18 --><math display="inline">b</math>
+for every transition [<a id="x8-73003"></a><a href="#X0-krzywinski_2009_circos">44</a>]; it shows loops and reciprocal flows well.
+   
+</p>
+<h4 class="subsectionHead" id="the-growth-sankey"><span class="titlemark">6.2.3   </span> <a id="x8-740006.2.3"></a>The growth Sankey</h4>
+<!-- l. 22 --><p class="noindent">The extension tree of section <a href="02-sequences-patterns-and-their-mining.html#antimonotonicity-and-the-extension-tree">2.2.2</a> can be drawn as a flow as well. In the <span class="ec-lmri-10x-x-109">growth Sankey</span>, column
+<!-- l. 22 --><math display="inline">k</math> holds frequent
+sequences of length <!-- l. 22 --><math display="inline">k</math>,
+a ribbon from <!-- l. 22 --><math display="inline">π(φ)</math>
+to <!-- l. 22 --><math display="inline">φ</math> carries
+<!-- l. 22 --><math display="inline">σ(φ)</math>, and the rest of the
+support of a parent, <!-- l. 22 --><math display="inline"><mrow>σ(π(φ)) −∑
+  <!-- nolimits -->σ(φ)</mrow></math>
+over its drawn children, flows to a <span class="ec-lmss-10x-x-109">stop </span>box. Each column keeps the
+<!-- l. 22 --><math display="inline">k</math> most
+supported children of every drawn parent. The diagram reads like a funnel of
+frequent sequences: it shows at a glance which continuations keep most of the
+support and how quickly the support of a start event thins out with length. The
+flow is exact when the children exclude each other, as in a prefix tree. When gaps
+are allowed, a case can continue a pattern in several ways and support several
+children, and the ribbons leaving a node can then carry more than the
+node itself — a visible reminder that frequent sequences, unlike prefixes,
+overlap.
+   
+</p>
+<h4 class="subsectionHead" id="patterninduced-higherorder-networks"><span class="titlemark">6.2.4   </span> <a id="x8-750006.2.4"></a>Pattern-induced higher-order networks</h4>
+<!-- l. 26 --><p class="noindent">A first-order network assumes that the next step depends on the current step
+only. Rosvall and co-authors showed that this assumption distorts the flows and
+                                                                     
+
+                                                                     
+communities of many real networks, and that second-order models correct them [<a id="x8-75001"></a><a id="page.171"></a><a href="#X0-rosvall_2014_memory">49</a>].
+Xu, Wickramarathne and Chawla went further and let each node keep as much history
+as the data justify [<a id="x8-75002"></a><a href="#X0-xu_2016_hon">50</a>]. Their BuildHON algorithm compares, for every context
+<!-- l. 26 --><math display="inline"><mrow>h = ⟨<msub><mrow>e</mrow><mrow>i−k+1</mrow></msub>⋯<msub><mrow>e</mrow><mrow>i</mrow></msub>⟩</mrow></math> of order
+<!-- l. 26 --><math display="inline">k</math>, the distribution of the
+next event <!-- l. 26 --><math display="inline">P(⋅∣h)</math> with the
+distribution <!-- l. 26 --><math display="inline">P(⋅∣h′)</math> of the shorter
+context <!-- l. 26 --><math display="inline">h′</math> that drops the
+oldest event, and keeps <!-- l. 26 --><math display="inline">h</math>
+as a separate node when the Kullback–Leibler divergence exceeds a threshold
+that falls with the support of the context, </p><table class="equation"><tr><td>
+<!-- l. 27 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-75003r1"></mstyle><!-- endlabel --><msub><mrow>D</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">KL</mtext></mstyle></mrow></msub>(P(⋅∣h)<mspace class="thinspace" width="0.17em"></mspace>∥<mspace class="thinspace" width="0.17em"></mspace>P(⋅∣h′)) =<msub><mrow> ∑</mrow><mrow>
+e</mrow></msub>P(e∣h)<msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub> <mfrac><mrow>P(e∣h)</mrow>
+<mrow>P(e∣h′)</mrow></mfrac><mspace class="thickpace" width="0.28em"></mspace> &gt; <mspace class="thickpace" width="0.28em"></mspace> <mfrac><mrow>k</mrow>
+<mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>(1 + σ(h))</mrow></mfrac>.
+</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 30 --><p class="noindent">A context is examined only if its support reaches a minimum, which makes the
+contexts contiguous frequent sequences; the kept contexts are those frequent
+sequences whose continuation cannot be told from their last event alone. They
+become <span class="ec-lmri-10x-x-109">memory nodes</span>: <span class="ec-lmss-10x-x-109">work|commute </span>is the event <span class="ec-lmss-10x-x-109">work </span>reached after
+<span class="ec-lmss-10x-x-109">commute</span>. Every edge of the network leads to the node of the longest
+kept context of its target, so a walk on the network remembers exactly
+as much history as the frequent sequences require. We call the result a
+<span class="ec-lmri-10x-x-109">pattern-induced </span>higher-order network. It is the flow-view counterpart of the
+continuation-entropy tree of section <a href="05-trees-of-prefixes-and-patterns.html#the-continuationentropy-tree">5.2.3</a>: the entropy tree marks where the next
+step is uncertain, the higher-order network where the history changes
+it.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web7x.svg"/><a id="x8-75004r1"></a><a id="x8-75005r4"></a><a id="x8-75006r1"></a><a id="x8-75007r2"></a><a id="x8-75008r3"></a><a id="x8-75009r4"></a><a id="x8-75010r5"></a><a id="x8-75011r6"></a><a id="x8-75012r7"></a><a id="x8-75013r8"></a>
+</p><div class="box summarybox">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Flows and transitions</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Sankey diagrams follow the cases step by step; an anchor shows what
+   happens after a pattern.
+   </li>
+<li class="itemize">The directly-follows graph, the transition matrix, MatrixWave and the
+   chord diagram aggregate consecutive pairs; they are compact but forget
+   the history.
+   </li>
+<li class="itemize">The growth Sankey draws how the support of frequent sequences splits
+   as they grow.
+   </li>
+<li class="itemize">The pattern-induced higher-order network keeps memory nodes exactly
+                                                                     
+
+                                                                     
+   where frequent sequences change the next step significantly.</li></ul>
+</div>
+<h3 class="sectionHead" id="using-it-in-spmviz3"><span class="titlemark">6.3   </span> <a id="x8-760006.3"></a>Using it in spmviz</h3>
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10x-x-109">plot_sankey(db, max_steps, top, anchor) </span>draws the Sankey diagram,
+<span class="ec-lmtt-10x-x-109">plot_transition_graph</span>, <span class="ec-lmtt-10x-x-109">plot_transition_matrix </span>and <span class="ec-lmtt-10x-x-109">plot_matrixwave </span>the
+first-order views, <span class="ec-lmtt-10x-x-109">plot_chord </span>the chord diagram and <span class="ec-lmtt-10x-x-109">plot_growth_sankey(ps)</span>
+the growth Sankey. <span class="ec-lmtt-10x-x-109">networks.transition_graph(db) </span>returns the DFG as a
+NetworkX <span class="ec-lmtt-10x-x-109">DiGraph </span>with <span class="ec-lmtt-10x-x-109">count</span>, <span class="ec-lmtt-10x-x-109">probability </span>and <span class="ec-lmtt-10x-x-109">n_sequences </span>on the
+edges; <span class="ec-lmtt-10x-x-109">networks.higher_order_network(db, max_order, min_support,
+threshold) </span>returns the higher-order network with the attributes <span class="ec-lmtt-10x-x-109">item</span>,
+<span class="ec-lmtt-10x-x-109">history</span>, <span class="ec-lmtt-10x-x-109">order</span>, <span class="ec-lmtt-10x-x-109">count </span>and <span class="ec-lmtt-10x-x-109">entropy </span>on the nodes, and <span class="ec-lmtt-10x-x-109">plot_hon </span>draws it.
+<span class="ec-lmtt-10x-x-109">interactive.sankey_figure </span>gives an interactive Sankey diagram.
+   
+</p>
+<h3 class="sectionHead" id="examples3"><span class="titlemark">6.4   </span> <a id="x8-770006.4"></a>Examples</h3>
+<!-- l. 62 --><p class="noindent"><span class="paragraphHead" id="sankey-diagrams-of-a-web-shop"> <a id="x8-78000"></a><span class="ec-lmbx-10x-x-109">Sankey diagrams of a web shop.</span></span>
+   Figure <a href="#sankey-diagram-of-a-thousand-webshop-journeys-six-pages-per-step-white-boxes-collect-the-visitors-who-leave">6.1</a> follows the thousand synthetic journeys of chapter <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns">5</a> through five
+steps; fig. <a href="#the-four-steps-after-the-first-visit-to-the-cart-anchored-sankey-diagram">6.2</a> anchors the diagram at the first visit to the cart and shows
+the four steps after it, and fig. <a href="#three-and-eight-pages-per-step-the-merged-other-band-shrinks-the-diagram-grows-busier">6.3</a> compares three and eight pages per
+column.
+</p>
+<!-- l. 64 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x8-78001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_sankey</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_steps=5, top=6)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 66 --><p class="noindent" id="sankey-diagram-of-a-thousand-webshop-journeys-six-pages-per-step-white-boxes-collect-the-visitors-who-leave"><img alt="Figure 6.1" class="exfig" src="figures/04_flows/plot_01_sankey_1.png"/> <a id="x8-78004r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1. </span></span><span class="content"><span class="ec-lmr-10">Sankey diagram of a thousand web-shop journeys, six pages per step;
+white boxes collect the visitors who leave.</span> </span></figcaption><!-- tex4ht:label?: x8-78004r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/04_flows/plot_01_sankey.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_flows/plot_01_sankey.html" target="_blank" rel="noopener">Example <code>plot_01_sankey.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent" id="the-four-steps-after-the-first-visit-to-the-cart-anchored-sankey-diagram"><img alt="Figure 6.2" class="exfig" src="figures/04_flows/plot_01_sankey_2.png"/> <a id="x8-78005r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2.  </span></span><span class="content"><span class="ec-lmr-10">The  four  steps  after  the  first  visit  to  the  cart  (anchored  Sankey
+diagram).</span> </span></figcaption><!-- tex4ht:label?: x8-78005r2  -->
+</figure>
+<figure class="figure">
+<!-- l. 70 --><p class="noindent" id="three-and-eight-pages-per-step-the-merged-other-band-shrinks-the-diagram-grows-busier"><img alt="Figure 6.3" class="exfig" src="figures/04_flows/plot_01_sankey_3.png"/> <a id="x8-78006r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Three and eight pages per step: the merged </span><span class="ec-lmss-10">other </span><span class="ec-lmr-10">band shrinks, the
+diagram grows busier.</span> </span></figcaption><!-- tex4ht:label?: x8-78006r3  -->
+</figure>
+<!-- l. 72 --><p class="noindent"><span class="paragraphHead" id="directlyfollows-graph-matrix-and-matrixwave"> <a id="x8-79000"></a><span class="ec-lmbx-10x-x-109">Directly-follows graph, matrix and MatrixWave.</span></span>
+   Figure <a href="#the-directlyfollows-graph-of-the-web-shop-with-its-strongest-transitions-the-two-white-nodes-mark-the-start-and-the-end-of-the-journeys">6.4</a> is the DFG of the shop with its 24 strongest transitions; the edge
+from <span class="ec-lmss-10x-x-109">product </span>to <span class="ec-lmss-10x-x-109">cart </span>counts 273 transitions in 254 journeys, 29% of all transitions
+out of product pages. Figure <a href="#the-rownormalized-transition-matrix-of-the-web-shop">6.5</a> shows the full transition matrix, fig. <a href="#matrixwave-one-transition-matrix-per-step-for-the-first-three-steps">6.6</a> the
+MatrixWave of the first three steps, and fig. <a href="#the-ten-and-the-forty-strongest-transitions">6.7</a> the effect of the frequency
+filter.
+</p>
+<!-- l. 74 --><pre class="lstinputlisting" id="listing-22"><span class="label"><a id="x8-79001r19"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_transition_graph</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top_edges=24)</span> 
+</span><span class="label"><a id="x8-79002r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.networks.transition_graph(db)</span>         </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">networkx.DiGraph with counts and probabilities</span> 
+</span><span class="label"><a id="x8-79003r21"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">product</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cart</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 76 --><p class="noindent" id="the-directlyfollows-graph-of-the-web-shop-with-its-strongest-transitions-the-two-white-nodes-mark-the-start-and-the-end-of-the-journeys"><img alt="Figure 6.4" class="exfig" src="figures/04_flows/plot_02_transition_graph_1.png"/> <a id="x8-79006r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4.  </span></span><span class="content"><span class="ec-lmr-10">The  directly-follows  graph  of  the  web  shop  with  its  24  strongest
+transitions; the two white nodes mark the start and the end of the journeys.</span> </span></figcaption><!-- tex4ht:label?: x8-79006r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/04_flows/plot_02_transition_graph.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_flows/plot_02_transition_graph.html" target="_blank" rel="noopener">Example <code>plot_02_transition_graph.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 78 --><p class="noindent" id="the-rownormalized-transition-matrix-of-the-web-shop"><img alt="Figure 6.5" class="exfig" src="figures/04_flows/plot_02_transition_graph_2.png"/> <a id="x8-79007r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5. </span></span><span class="content"><span class="ec-lmr-10">The row-normalized transition matrix of the web shop.</span> </span></figcaption><!-- tex4ht:label?: x8-79007r5  -->
+</figure>
+<figure class="figure">
+<!-- l. 80 --><p class="noindent" id="matrixwave-one-transition-matrix-per-step-for-the-first-three-steps"><img alt="Figure 6.6" class="exfig" src="figures/04_flows/plot_02_transition_graph_3.png"/> <a id="x8-79008r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6. </span></span><span class="content"><span class="ec-lmr-10">MatrixWave: one transition matrix per step, for the first three steps.</span></span></figcaption><!-- tex4ht:label?: x8-79008r6  -->
+</figure>
+<figure class="figure">
+<!-- l. 82 --><p class="noindent" id="the-ten-and-the-forty-strongest-transitions"><img alt="Figure 6.7" class="exfig" src="figures/04_flows/plot_02_transition_graph_4.png"/> <a id="x8-79009r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.7. </span></span><span class="content"><span class="ec-lmr-10">The ten and the forty strongest transitions.</span> </span></figcaption><!-- tex4ht:label?: x8-79009r7  -->
+</figure>
+<!-- l. 84 --><p class="noindent"><span class="paragraphHead" id="chord-diagrams-of-a-day"> <a id="x8-80000"></a><span class="ec-lmbx-10x-x-109">Chord diagrams of a day.</span></span>
+   The chord diagram of the daily routines (fig. <a href="#the-chord-diagram-of-the-transitions-of-three-hundred-days-ribbons-colored-by-their-source-activity">6.8</a>) shows the loops of a day at
+a glance; one chord per persona (fig. <a href="#one-chord-diagram-per-persona-commuters-remote-workers-and-early-birds">6.9</a>) shows how differently the three kinds of
+people move between their activities.
+</p>
+<!-- l. 86 --><pre class="lstinputlisting" id="listing-23"><span class="label"><a id="x8-80001r16"></a></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.datasets.make_daily_routines(300, random_state=0)</span> 
+</span><span class="label"><a id="x8-80002r17"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_chord</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top=12)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 88 --><p class="noindent" id="the-chord-diagram-of-the-transitions-of-three-hundred-days-ribbons-colored-by-their-source-activity"><img alt="Figure 6.8" class="exfig" src="figures/04_flows/plot_03_chord_1.png"/> <a id="x8-80005r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.8. </span></span><span class="content"><span class="ec-lmr-10">The chord diagram of the transitions of three hundred days, ribbons
+colored by their source activity.</span> </span></figcaption><!-- tex4ht:label?: x8-80005r8  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/04_flows/plot_03_chord.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_flows/plot_03_chord.html" target="_blank" rel="noopener">Example <code>plot_03_chord.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 90 --><p class="noindent" id="one-chord-diagram-per-persona-commuters-remote-workers-and-early-birds"><img alt="Figure 6.9" class="exfig" src="figures/04_flows/plot_03_chord_2.png"/> <a id="x8-80006r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.9. </span></span><span class="content"><span class="ec-lmr-10">One chord diagram per persona: commuters, remote workers and early
+birds.</span> </span></figcaption><!-- tex4ht:label?: x8-80006r9  -->
+</figure>
+<!-- l. 92 --><p class="noindent"><span class="paragraphHead" id="growth-sankey"> <a id="x8-81000"></a><span class="ec-lmbx-10x-x-109">Growth Sankey.</span></span>
+   Figure <a href="#the-growth-sankey-of-the-frequent-sequences-that-start-with-wake-up-columns-are-lengths-ribbons-carry-supports-stop-collects-the-support-not-continued-by-a-drawn-child">6.10</a> draws how the support of the frequent sequences that start with
+<span class="ec-lmss-10x-x-109">wake up </span>splits as they grow, three children per node; fig. <a href="#the-growth-sankey-of-two-start-activities-work-and-lunch">6.11</a> does the same for
+<span class="ec-lmss-10x-x-109">work </span>and <span class="ec-lmss-10x-x-109">lunch</span>.
+</p>
+<!-- l. 94 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x8-81001r20"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_growth_sankey</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">start_items=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">wake</span></span><span style="color:#008662"> <span class="ec-lmtt-9">up"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_length=5, top=3)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 96 --><p class="noindent" id="the-growth-sankey-of-the-frequent-sequences-that-start-with-wake-up-columns-are-lengths-ribbons-carry-supports-stop-collects-the-support-not-continued-by-a-drawn-child"><img alt="Figure 6.10" class="exfig" src="figures/04_flows/plot_04_growth_sankey_1.png"/> <a id="x8-81004r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.10. </span></span><span class="content"><span class="ec-lmr-10">The growth Sankey of the frequent sequences that start with </span><span class="ec-lmss-10">wake up</span><span class="ec-lmr-10">:
+columns are lengths, ribbons carry supports, </span><span class="ec-lmss-10">stop </span><span class="ec-lmr-10">collects the support not continued
+by a drawn child.</span> </span></figcaption><!-- tex4ht:label?: x8-81004r10  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/04_flows/plot_04_growth_sankey.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_flows/plot_04_growth_sankey.html" target="_blank" rel="noopener">Example <code>plot_04_growth_sankey.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 98 --><p class="noindent" id="the-growth-sankey-of-two-start-activities-work-and-lunch"><img alt="Figure 6.11" class="exfig" src="figures/04_flows/plot_04_growth_sankey_2.png"/> <a id="x8-81005r11"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.11. </span></span><span class="content"><span class="ec-lmr-10">The growth Sankey of two start activities, </span><span class="ec-lmss-10">work </span><span class="ec-lmr-10">and </span><span class="ec-lmss-10">lunch</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x8-81005r11  -->
+</figure>
+<!-- l. 100 --><p class="noindent"><span class="paragraphHead" id="when-history-matters"> <a id="x8-82000"></a><span class="ec-lmbx-10x-x-109">When history matters.</span></span>
+   In the daily routines the next activity after <span class="ec-lmss-10x-x-109">work </span>depends on how work was
+reached. After the morning commute, 43% of the transitions go to lunch and 43%
+to a meeting; after lunch, 80% go to the commute home. The higher-order
+network of fig. <a href="#the-patterninduced-higherorder-network-of-the-daily-routines-activities-and-memory-nodes-ringed-such-as-workcommute">6.12</a> keeps 30 memory nodes, among them <span class="ec-lmss-10x-x-109">work|commute </span>and
+<span class="ec-lmss-10x-x-109">work|lunch</span>. The web-shop journeys are generated from first-order transition
+probabilities (one set for mobile and one for desktop visitors), and no memory
+node survives the test (fig. <a href="#the-higherorder-network-of-the-webshop-journeys-the-firstorder-generator-leaves-no-memory-node">6.13</a>). The threshold of eq. (<a href="#x8-75003r1">6.1</a>) adapts to the
+support; fixed thresholds of 0.1, 0.5 and 1 bit keep 52, 30 and 18 memory nodes
+in the daily routines.
+</p>
+<!-- l. 102 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x8-82001r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= higher_order_network(db, max_order=3, min_support=10)</span> 
+</span><span class="label"><a id="x8-82002r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">memory</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v, d</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H.nodes(data=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 1]</span> 
+</span><span class="label"><a id="x8-82003r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">memory</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">memory</span></span><span style="color:#008662"> <span class="ec-lmtt-9">nodes:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">memory[:8])</span> 
+</span><span class="label"><a id="x8-82004r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">work</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"><span class="ec-lmtt-9">commute</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">work</span></span><span style="color:#008662"><span class="ec-lmtt-9">|</span></span><span style="color:#008662"><span class="ec-lmtt-9">lunch</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-82005r27"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H:</span> 
+</span><span class="label"><a id="x8-82006r28"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{w:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">probability</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_, w, d</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H.out_edges(v, data=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x8-82007r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plot_hon</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 104 --><p class="noindent" id="the-patterninduced-higherorder-network-of-the-daily-routines-activities-and-memory-nodes-ringed-such-as-workcommute"><img alt="Figure 6.12" class="exfig" src="figures/04_flows/plot_05_higher_order_network_1.png"/> <a id="x8-82010r12"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.12. </span></span><span class="content"><span class="ec-lmr-10">The pattern-induced higher-order network of the daily routines: 19
+activities and 30 memory nodes (ringed), such as </span><span class="ec-lmss-10">work|commute</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x8-82010r12  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/spmviz/blob/gh-pages/notebooks/auto_examples/04_flows/plot_05_higher_order_network.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_flows/plot_05_higher_order_network.html" target="_blank" rel="noopener">Example <code>plot_05_higher_order_network.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 106 --><p class="noindent" id="the-higherorder-network-of-the-webshop-journeys-the-firstorder-generator-leaves-no-memory-node"><img alt="Figure 6.13" class="exfig" src="figures/04_flows/plot_05_higher_order_network_2.png"/> <a id="x8-82011r13"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.13. </span></span><span class="content"><span class="ec-lmr-10">The higher-order network of the web-shop journeys: the first-order
+generator leaves no memory node.</span> </span></figcaption><!-- tex4ht:label?: x8-82011r13  -->
+</figure>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-trees-of-prefixes-and-patterns.html'><small>Previous</small>Trees of prefixes and patterns</a><a class='next' href='07-matrices-maps-and-sets.html'><small>Next</small>Matrices, maps and sets</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-700006.1'>6.1 Problem and idea</a></li><li><a href='#x8-710006.2'>6.2 Theory</a></li><li><a href='#x8-760006.3'>6.3 Using it in spmviz</a></li><li><a href='#x8-770006.4'>6.4 Examples</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

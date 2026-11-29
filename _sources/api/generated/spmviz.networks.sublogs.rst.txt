@@ -1,0 +1,12 @@
+﻿spmviz.networks.sublogs
+=======================
+
+.. currentmodule:: spmviz.networks
+
+.. autofunction:: sublogs
+
+.. include:: spmviz.networks.sublogs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿spmviz.datasets.get\_data\_home
+===============================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: get_data_home
+
+.. include:: spmviz.datasets.get_data_home.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

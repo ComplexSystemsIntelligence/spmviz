@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; spmviz</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=04887b7a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=292eb321"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">spmviz</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="migration.html">
+    From the NbVFS scripts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/spmviz" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="migration.html">
+    From the NbVFS scripts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/spmviz" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#F"><strong>F</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
+ | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#N"><strong>N</strong></a>
+ | <a href="#O"><strong>O</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.added_items">added_items() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.ALGORITHMS.html#spmviz.mining.ALGORITHMS">ALGORITHMS (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.embedding.align.html#spmviz.embedding.align">align() (in module spmviz.embedding)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.alphabet">alphabet (spmviz.data.SequenceDatabase property)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.as_pattern.html#spmviz.data.as_pattern">as_pattern() (in module spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.backends.available.html#spmviz.backends.available">available() (in module spmviz.backends)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.datasets.benchmark_table.html#spmviz.datasets.benchmark_table">benchmark_table() (in module spmviz.datasets)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.viz.BRAND.html#spmviz.viz.BRAND">BRAND (in module spmviz.viz)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.viz.CATEGORICAL.html#spmviz.viz.CATEGORICAL">CATEGORICAL (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.children">children() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.embedding.classical_mds.html#spmviz.embedding.classical_mds">classical_mds() (in module spmviz.embedding)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.closed">closed() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.closed_mask.html#spmviz.mining.closed_mask">closed_mask() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.cmspam.html#spmviz.mining.cmspam">cmspam() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.summary.MDLSummary.html#spmviz.summary.MDLSummary.compression">compression (spmviz.summary.MDLSummary property)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.confidence">confidence() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.confidence_matrix.html#spmviz.networks.confidence_matrix">confidence_matrix() (in module spmviz.networks)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.data.Constraints.html#spmviz.data.Constraints">Constraints (class in spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.contains.html#spmviz.data.contains">contains() (in module spmviz.data)</a>
+
+      <ul>
+        <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.contains">(spmviz.data.SequenceDatabase method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/spmviz.measures.content_similarity.html#spmviz.measures.content_similarity">content_similarity() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.continuation.html#spmviz.measures.continuation">continuation() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.continuation_entropy.html#spmviz.measures.continuation_entropy">continuation_entropy() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.continuation_table.html#spmviz.measures.continuation_table">continuation_table() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.contrast.html#spmviz.measures.contrast">contrast() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.cum_confidence">cum_confidence() (spmviz.patterns.PatternSet method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.viz.db_colors.html#spmviz.viz.db_colors">db_colors() (in module spmviz.viz)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.describe">describe() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.double_tree.html#spmviz.networks.double_tree">double_tree() (in module spmviz.networks)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.viz.embed_patterns.html#spmviz.viz.embed_patterns">embed_patterns() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.interactive.embedding_figure.html#spmviz.interactive.embedding_figure">embedding_figure() (in module spmviz.interactive)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.END.html#spmviz.measures.END">END (in module spmviz.measures)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.measures.entropy.html#spmviz.measures.entropy">entropy() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.EpisodeSet.html#spmviz.mining.EpisodeSet">EpisodeSet (class in spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.extension_network.html#spmviz.networks.extension_network">extension_network() (in module spmviz.networks)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="F">F</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.datasets.fetch_spmf.html#spmviz.datasets.fetch_spmf">fetch_spmf() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.filter">filter() (spmviz.data.SequenceDatabase method)</a>
+
+      <ul>
+        <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.filter">(spmviz.patterns.PatternSet method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/spmviz.data.find_occurrence.html#spmviz.data.find_occurrence">find_occurrence() (in module spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.nbvfs.NBVFS.html#spmviz.nbvfs.NBVFS.fit">fit() (spmviz.nbvfs.NBVFS method)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.format_pattern.html#spmviz.data.format_pattern">format_pattern() (in module spmviz.data)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.from_event_log">from_event_log() (spmviz.data.SequenceDatabase class method)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.from_igraph.html#spmviz.io.from_igraph">from_igraph() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.from_pm4py">from_pm4py() (spmviz.data.SequenceDatabase class method)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.from_spmf">from_spmf() (spmviz.data.SequenceDatabase class method)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.from_strings">from_strings() (spmviz.data.SequenceDatabase class method)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.from_wide">from_wide() (spmviz.data.SequenceDatabase class method)</a>
+</li>
+      <li><a href="api/generated/spmviz.embedding.fuse_similarities.html#spmviz.embedding.fuse_similarities">fuse_similarities() (in module spmviz.embedding)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.mining.generator_mask.html#spmviz.mining.generator_mask">generator_mask() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.generators">generators() (spmviz.patterns.PatternSet method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.datasets.get_data_home.html#spmviz.datasets.get_data_home">get_data_home() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.gsp.html#spmviz.mining.gsp">gsp() (in module spmviz.mining)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.networks.higher_order_network.html#spmviz.networks.higher_order_network">higher_order_network() (in module spmviz.networks)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="I">I</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.interactive.icicle_figure.html#spmviz.interactive.icicle_figure">icicle_figure() (in module spmviz.interactive)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.incidence">incidence() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.index_of">index_of() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.is_simple">is_simple (spmviz.data.SequenceDatabase property)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.is_subpattern.html#spmviz.data.is_subpattern">is_subpattern() (in module spmviz.data)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.viz.item_colors.html#spmviz.viz.item_colors">item_colors() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.item_frequency">item_frequency() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.item_graph.html#spmviz.networks.item_graph">item_graph() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.item_key.html#spmviz.data.item_key">item_key() (in module spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.item_support">item_support() (spmviz.data.SequenceDatabase method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.label">label() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.labels">labels() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.embedding.landscape.html#spmviz.embedding.landscape">landscape() (in module spmviz.embedding)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.last_items">last_items() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.layout.layered_layout.html#spmviz.layout.layered_layout">layered_layout() (in module spmviz.layout)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.lengths">lengths (spmviz.data.SequenceDatabase property)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.datasets.load_agrawal_srikant.html#spmviz.datasets.load_agrawal_srikant">load_agrawal_srikant() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.load_alarm_log.html#spmviz.datasets.load_alarm_log">load_alarm_log() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.load_chess_openings.html#spmviz.datasets.load_chess_openings">load_chess_openings() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.load_clickstream.html#spmviz.datasets.load_clickstream">load_clickstream() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.load_melodies.html#spmviz.datasets.load_melodies">load_melodies() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.load_prefixspan_example.html#spmviz.datasets.load_prefixspan_example">load_prefixspan_example() (in module spmviz.datasets)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.datasets.make_alarm_cascades.html#spmviz.datasets.make_alarm_cascades">make_alarm_cascades() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.make_customer_journeys.html#spmviz.datasets.make_customer_journeys">make_customer_journeys() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.make_daily_routines.html#spmviz.datasets.make_daily_routines">make_daily_routines() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.make_planted_patterns.html#spmviz.datasets.make_planted_patterns">make_planted_patterns() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.make_quest.html#spmviz.datasets.make_quest">make_quest() (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.map_items">map_items() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.predict.match_context.html#spmviz.predict.match_context">match_context() (in module spmviz.predict)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.maximal">maximal() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.maximal_mask.html#spmviz.mining.maximal_mask">maximal_mask() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.summary.mdl_summary.html#spmviz.summary.mdl_summary">mdl_summary() (in module spmviz.summary)</a>
+</li>
+      <li><a href="api/generated/spmviz.summary.MDLSummary.html#spmviz.summary.MDLSummary">MDLSummary (class in spmviz.summary)</a>
+</li>
+      <li><a href="api/generated/spmviz.embedding.mds.html#spmviz.embedding.mds">mds() (in module spmviz.embedding)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.measures">measures() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.mine.html#spmviz.mining.mine">mine() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.mine_episodes.html#spmviz.mining.mine_episodes">mine_episodes() (in module spmviz.mining)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    module
+
+      <ul>
+        <li><a href="api/backends.html#module-spmviz.backends">spmviz.backends</a>
+</li>
+        <li><a href="api/data.html#module-spmviz.data">spmviz.data</a>
+</li>
+        <li><a href="api/datasets.html#module-spmviz.datasets">spmviz.datasets</a>
+</li>
+        <li><a href="api/embedding.html#module-spmviz.embedding">spmviz.embedding</a>
+</li>
+        <li><a href="api/interactive.html#module-spmviz.interactive">spmviz.interactive</a>
+</li>
+        <li><a href="api/io.html#module-spmviz.io">spmviz.io</a>
+</li>
+        <li><a href="api/layout.html#module-spmviz.layout">spmviz.layout</a>
+</li>
+        <li><a href="api/measures.html#module-spmviz.measures">spmviz.measures</a>
+</li>
+        <li><a href="api/mining.html#module-spmviz.mining">spmviz.mining</a>
+</li>
+        <li><a href="api/nbvfs.html#module-spmviz.nbvfs">spmviz.nbvfs</a>
+</li>
+        <li><a href="api/networks.html#module-spmviz.networks">spmviz.networks</a>
+</li>
+        <li><a href="api/patterns.html#module-spmviz.patterns">spmviz.patterns</a>
+</li>
+        <li><a href="api/predict.html#module-spmviz.predict">spmviz.predict</a>
+</li>
+        <li><a href="api/summary.html#module-spmviz.summary">spmviz.summary</a>
+</li>
+        <li><a href="api/viz.html#module-spmviz.viz">spmviz.viz</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="N">N</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.nbvfs.NBVFS.html#spmviz.nbvfs.NBVFS">NBVFS (class in spmviz.nbvfs)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.interactive.nbvfs_figure.html#spmviz.interactive.nbvfs_figure">nbvfs_figure() (in module spmviz.interactive)</a>
+</li>
+      <li><a href="api/generated/spmviz.interactive.network_figure.html#spmviz.interactive.network_figure">network_figure() (in module spmviz.interactive)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="O">O</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.viz.OKABE_ITO.html#spmviz.viz.OKABE_ITO">OKABE_ITO (in module spmviz.viz)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.data.parent_pattern.html#spmviz.data.parent_pattern">parent_pattern() (in module spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.parents">parents() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.pattern">pattern() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.pattern_communities.html#spmviz.networks.pattern_communities">pattern_communities() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.pattern_counts.html#spmviz.measures.pattern_counts">pattern_counts() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.pattern_items.html#spmviz.data.pattern_items">pattern_items() (in module spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.pattern_lattice.html#spmviz.networks.pattern_lattice">pattern_lattice() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.pattern_length.html#spmviz.data.pattern_length">pattern_length() (in module spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.pattern_measures.html#spmviz.measures.pattern_measures">pattern_measures() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet">PatternSet (class in spmviz.patterns)</a>
+</li>
+      <li><a href="api/generated/spmviz.nbvfs.NBVFS.html#spmviz.nbvfs.NBVFS.plot">plot() (spmviz.nbvfs.NBVFS method)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_arc_diagram.html#spmviz.viz.plot_arc_diagram">plot_arc_diagram() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_chord.html#spmviz.viz.plot_chord">plot_chord() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_communities.html#spmviz.viz.plot_communities">plot_communities() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_cover.html#spmviz.viz.plot_cover">plot_cover() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_dotted_chart.html#spmviz.viz.plot_dotted_chart">plot_dotted_chart() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_double_tree.html#spmviz.viz.plot_double_tree">plot_double_tree() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_embedding.html#spmviz.viz.plot_embedding">plot_embedding() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_episode_timeline.html#spmviz.viz.plot_episode_timeline">plot_episode_timeline() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_explosion.html#spmviz.viz.plot_explosion">plot_explosion() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_gap_distribution.html#spmviz.viz.plot_gap_distribution">plot_gap_distribution() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_growth_sankey.html#spmviz.viz.plot_growth_sankey">plot_growth_sankey() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_hon.html#spmviz.viz.plot_hon">plot_hon() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_icicle.html#spmviz.viz.plot_icicle">plot_icicle() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_incidence.html#spmviz.viz.plot_incidence">plot_incidence() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_landscape.html#spmviz.viz.plot_landscape">plot_landscape() (in module spmviz.viz)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.viz.plot_lattice.html#spmviz.viz.plot_lattice">plot_lattice() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_matrixwave.html#spmviz.viz.plot_matrixwave">plot_matrixwave() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_nbvfs.html#spmviz.viz.plot_nbvfs">plot_nbvfs() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_nbvfs_cm.html#spmviz.viz.plot_nbvfs_cm">plot_nbvfs_cm() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_nbvfs_tm.html#spmviz.viz.plot_nbvfs_tm">plot_nbvfs_tm() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_nbvfs_wn.html#spmviz.viz.plot_nbvfs_wn">plot_nbvfs_wn() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_overview.html#spmviz.viz.plot_overview">plot_overview() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_pattern_scatter.html#spmviz.viz.plot_pattern_scatter">plot_pattern_scatter() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_patterns.html#spmviz.viz.plot_patterns">plot_patterns() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_prediction.html#spmviz.viz.plot_prediction">plot_prediction() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_prefix_tree.html#spmviz.viz.plot_prefix_tree">plot_prefix_tree() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_rules_matrix.html#spmviz.viz.plot_rules_matrix">plot_rules_matrix() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_sankey.html#spmviz.viz.plot_sankey">plot_sankey() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_sequence_frequency.html#spmviz.viz.plot_sequence_frequency">plot_sequence_frequency() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_sequence_index.html#spmviz.viz.plot_sequence_index">plot_sequence_index() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_sequence_logo.html#spmviz.viz.plot_sequence_logo">plot_sequence_logo() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_similarity_matrix.html#spmviz.viz.plot_similarity_matrix">plot_similarity_matrix() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_state_distribution.html#spmviz.viz.plot_state_distribution">plot_state_distribution() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_sunburst.html#spmviz.viz.plot_sunburst">plot_sunburst() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_transition_graph.html#spmviz.viz.plot_transition_graph">plot_transition_graph() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_transition_matrix.html#spmviz.viz.plot_transition_matrix">plot_transition_matrix() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.plot_upset.html#spmviz.viz.plot_upset">plot_upset() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.nbvfs.NBVFS.html#spmviz.nbvfs.NBVFS.positions_">positions_ (spmviz.nbvfs.NBVFS property)</a>
+</li>
+      <li><a href="api/generated/spmviz.predict.predict_next.html#spmviz.predict.predict_next">predict_next() (in module spmviz.predict)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.prefix_closure">prefix_closure() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.prefix_tree.html#spmviz.networks.prefix_tree">prefix_tree() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.prefixspan.html#spmviz.mining.prefixspan">prefixspan() (in module spmviz.mining)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.layout.radial_tree_layout.html#spmviz.layout.radial_tree_layout">radial_tree_layout() (in module spmviz.layout)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.read_graph.html#spmviz.io.read_graph">read_graph() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.read_patterns.html#spmviz.io.read_patterns">read_patterns() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.read_spmf.html#spmviz.io.read_spmf">read_spmf() (in module spmviz.io)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.io.read_xes.html#spmviz.io.read_xes">read_xes() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.roots">roots() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.rules">rules() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.backends.run.html#spmviz.backends.run">run() (in module spmviz.backends)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.sample">sample() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.interactive.sankey_figure.html#spmviz.interactive.sankey_figure">sankey_figure() (in module spmviz.interactive)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase">SequenceDatabase (class in spmviz.data)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.sequences">sequences (spmviz.data.SequenceDatabase property)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.sequential_rules.html#spmviz.mining.sequential_rules">sequential_rules() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.seriate.html#spmviz.viz.seriate">seriate() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.EpisodeSet.html#spmviz.mining.EpisodeSet.sids">sids (spmviz.mining.EpisodeSet property)</a>
+
+      <ul>
+        <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.sids">(spmviz.patterns.PatternSet property)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/spmviz.networks.similarity_graph.html#spmviz.networks.similarity_graph">similarity_graph() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.similarity_matrix.html#spmviz.networks.similarity_matrix">similarity_matrix() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.embedding.smacof.html#spmviz.embedding.smacof">smacof() (in module spmviz.embedding)</a>
+</li>
+      <li><a href="api/generated/spmviz.embedding.snf.html#spmviz.embedding.snf">snf() (in module spmviz.embedding)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.sort">sort() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.spade.html#spmviz.mining.spade">spade() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.spam.html#spmviz.mining.spam">spam() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.split">split() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.datasets.SPMF_BENCHMARKS.html#spmviz.datasets.SPMF_BENCHMARKS">SPMF_BENCHMARKS (in module spmviz.datasets)</a>
+</li>
+      <li><a href="api/generated/spmviz.backends.spmf_command.html#spmviz.backends.spmf_command">spmf_command() (in module spmviz.backends)</a>
+</li>
+      <li>
+    spmviz.backends
+
+      <ul>
+        <li><a href="api/backends.html#module-spmviz.backends">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.data
+
+      <ul>
+        <li><a href="api/data.html#module-spmviz.data">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.datasets
+
+      <ul>
+        <li><a href="api/datasets.html#module-spmviz.datasets">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.embedding
+
+      <ul>
+        <li><a href="api/embedding.html#module-spmviz.embedding">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.interactive
+
+      <ul>
+        <li><a href="api/interactive.html#module-spmviz.interactive">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.io
+
+      <ul>
+        <li><a href="api/io.html#module-spmviz.io">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    spmviz.layout
+
+      <ul>
+        <li><a href="api/layout.html#module-spmviz.layout">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.measures
+
+      <ul>
+        <li><a href="api/measures.html#module-spmviz.measures">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.mining
+
+      <ul>
+        <li><a href="api/mining.html#module-spmviz.mining">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.nbvfs
+
+      <ul>
+        <li><a href="api/nbvfs.html#module-spmviz.nbvfs">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.networks
+
+      <ul>
+        <li><a href="api/networks.html#module-spmviz.networks">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.patterns
+
+      <ul>
+        <li><a href="api/patterns.html#module-spmviz.patterns">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.predict
+
+      <ul>
+        <li><a href="api/predict.html#module-spmviz.predict">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.summary
+
+      <ul>
+        <li><a href="api/summary.html#module-spmviz.summary">module</a>
+</li>
+      </ul></li>
+      <li>
+    spmviz.viz
+
+      <ul>
+        <li><a href="api/viz.html#module-spmviz.viz">module</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/spmviz.networks.START.html#spmviz.networks.START">START (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.start_items">start_items() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.stats">stats() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.sublogs.html#spmviz.networks.sublogs">sublogs() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.subset">subset() (spmviz.data.SequenceDatabase method)</a>
+
+      <ul>
+        <li><a href="api/generated/spmviz.mining.EpisodeSet.html#spmviz.mining.EpisodeSet.subset">(spmviz.mining.EpisodeSet method)</a>
+</li>
+        <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.subset">(spmviz.patterns.PatternSet method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/spmviz.interactive.sunburst_figure.html#spmviz.interactive.sunburst_figure">sunburst_figure() (in module spmviz.interactive)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.support">support() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.support_of">support_of() (spmviz.patterns.PatternSet method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.measures.time_statistics.html#spmviz.measures.time_statistics">time_statistics() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.to_cytoscape.html#spmviz.io.to_cytoscape">to_cytoscape() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.to_event_log">to_event_log() (spmviz.data.SequenceDatabase method)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.EpisodeSet.html#spmviz.mining.EpisodeSet.to_frame">to_frame() (spmviz.mining.EpisodeSet method)</a>
+
+      <ul>
+        <li><a href="api/generated/spmviz.nbvfs.NBVFS.html#spmviz.nbvfs.NBVFS.to_frame">(spmviz.nbvfs.NBVFS method)</a>
+</li>
+        <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.to_frame">(spmviz.patterns.PatternSet method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/spmviz.nbvfs.NBVFS.html#spmviz.nbvfs.NBVFS.to_html">to_html() (spmviz.nbvfs.NBVFS method)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.to_igraph.html#spmviz.io.to_igraph">to_igraph() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.data.SequenceDatabase.html#spmviz.data.SequenceDatabase.to_lists">to_lists() (spmviz.data.SequenceDatabase method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.to_networkx">to_networkx() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.interactive.to_pyvis.html#spmviz.interactive.to_pyvis">to_pyvis() (in module spmviz.interactive)</a>
+</li>
+      <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.top">top() (spmviz.patterns.PatternSet method)</a>
+</li>
+      <li><a href="api/generated/spmviz.mining.topk.html#spmviz.mining.topk">topk() (in module spmviz.mining)</a>
+</li>
+      <li><a href="api/generated/spmviz.measures.transaction_similarity.html#spmviz.measures.transaction_similarity">transaction_similarity() (in module spmviz.measures)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.transition_graph.html#spmviz.networks.transition_graph">transition_graph() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.networks.transitive_confidence.html#spmviz.networks.transitive_confidence">transitive_confidence() (in module spmviz.networks)</a>
+</li>
+      <li><a href="api/generated/spmviz.viz.tree_data.html#spmviz.viz.tree_data">tree_data() (in module spmviz.viz)</a>
+</li>
+      <li><a href="api/generated/spmviz.layout.tree_layout.html#spmviz.layout.tree_layout">tree_layout() (in module spmviz.layout)</a>
+</li>
+      <li><a href="api/generated/spmviz.interactive.treemap_figure.html#spmviz.interactive.treemap_figure">treemap_figure() (in module spmviz.interactive)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.nbvfs.NBVFS.html#spmviz.nbvfs.NBVFS.write">write() (spmviz.nbvfs.NBVFS method)</a>
+
+      <ul>
+        <li><a href="api/generated/spmviz.patterns.PatternSet.html#spmviz.patterns.PatternSet.write">(spmviz.patterns.PatternSet method)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/spmviz.io.write_graph.html#spmviz.io.write_graph">write_graph() (in module spmviz.io)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/spmviz.io.write_patterns.html#spmviz.io.write_patterns">write_patterns() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.write_spmf.html#spmviz.io.write_spmf">write_spmf() (in module spmviz.io)</a>
+</li>
+      <li><a href="api/generated/spmviz.io.write_xes.html#spmviz.io.write_xes">write_xes() (in module spmviz.io)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, László Bántay.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

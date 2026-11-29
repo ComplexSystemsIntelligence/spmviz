@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_sequence\_frequency
+====================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_sequence_frequency
+
+.. include:: spmviz.viz.plot_sequence_frequency.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

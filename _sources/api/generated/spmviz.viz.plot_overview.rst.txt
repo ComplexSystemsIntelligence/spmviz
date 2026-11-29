@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_overview
+=========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_overview
+
+.. include:: spmviz.viz.plot_overview.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

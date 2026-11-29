@@ -1,0 +1,12 @@
+﻿spmviz.io.write\_patterns
+=========================
+
+.. currentmodule:: spmviz.io
+
+.. autofunction:: write_patterns
+
+.. include:: spmviz.io.write_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

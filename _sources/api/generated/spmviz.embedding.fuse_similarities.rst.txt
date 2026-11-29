@@ -1,0 +1,12 @@
+﻿spmviz.embedding.fuse\_similarities
+===================================
+
+.. currentmodule:: spmviz.embedding
+
+.. autofunction:: fuse_similarities
+
+.. include:: spmviz.embedding.fuse_similarities.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

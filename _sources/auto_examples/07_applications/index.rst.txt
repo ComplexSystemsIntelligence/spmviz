@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_07_applications:
+
+Applications and benchmarks
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The databases distributed with SPMF (Fournier-Viger et al., 2016) are the common yardstick of the literature: SIGN (sign language), LEVIATHAN and BIBLE (text), BMS1/BMS2, FIFA and KOSARAK (click streams), BIKE (bike stations), MSNBC (page categories). fetch_spmf downloads and caches them. Here SIGN is mined and drawn; the book reports run times on all of them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_01_benchmarks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_01_benchmarks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Benchmark databases of sequential pattern mining</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The clickstream of the paper, read as a story. Where do applicants start, which service sequences are typical, where do they hesitate, and which steps are predictable?">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_02_clickstream_story_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_02_clickstream_story`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Case study: the UWV unemployment-benefit application</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Operators of a chemical plant face alarm floods. Frequent sequences of alarms and operator actions (Bántay et al., 2023; Bántay &amp; Abonyi, 2024) give two aids: a map of the typical scenarios, and an online prediction of the next event from the longest frequent sequence that matches the alarms seen so far.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_03_alarm_early_warning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_03_alarm_early_warning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Case study: early warning in alarm management</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every tree, flow and map has an interactive twin (plotly): zoomable sunbursts and icicles, Sankey diagrams, hoverable NBVFS maps. to_html writes a standalone page; engine=&quot;pyvis&quot; reproduces the draggable physics view of the original NbVFS implementation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_04_interactive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_04_interactive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interactive figures</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_applications/plot_01_benchmarks
+   /auto_examples/07_applications/plot_02_clickstream_story
+   /auto_examples/07_applications/plot_03_alarm_early_warning
+   /auto_examples/07_applications/plot_04_interactive
+

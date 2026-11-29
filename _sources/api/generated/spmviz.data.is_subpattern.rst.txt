@@ -1,0 +1,12 @@
+﻿spmviz.data.is\_subpattern
+==========================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: is_subpattern
+
+.. include:: spmviz.data.is_subpattern.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

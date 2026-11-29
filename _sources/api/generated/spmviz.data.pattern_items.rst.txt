@@ -1,0 +1,12 @@
+﻿spmviz.data.pattern\_items
+==========================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: pattern_items
+
+.. include:: spmviz.data.pattern_items.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

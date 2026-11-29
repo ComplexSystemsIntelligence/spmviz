@@ -1,0 +1,6 @@
+﻿spmviz.networks.START
+=====================
+
+.. currentmodule:: spmviz.networks
+
+.. autodata:: START

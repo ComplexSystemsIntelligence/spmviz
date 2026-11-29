@@ -1,0 +1,12 @@
+﻿spmviz.embedding.snf
+====================
+
+.. currentmodule:: spmviz.embedding
+
+.. autofunction:: snf
+
+.. include:: spmviz.embedding.snf.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

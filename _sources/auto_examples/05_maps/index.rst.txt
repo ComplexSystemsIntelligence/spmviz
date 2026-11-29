@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_05_maps:
+
+Maps and matrices of pattern sets
+---------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The pattern–sequence incidence matrix \mathbf{T} (patterns in rows, supporting sequences in columns) is the data behind the transaction map. Seriated by hierarchical clustering, its blocks are groups of patterns supported by the same traces. The seriated similarity matrix with its dendrogram shows the same groups as a square heatmap.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_01_incidence_similarity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_01_incidence_similarity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Matrices of a pattern set</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Splitting a pattern between two itemsets gives a rule antecedent ⇒ consequent with confidence \sigma(\varphi)/\sigma(\alpha) and lift. The grouped matrix (Hahsler &amp; Karpienko, 2017) puts antecedents in columns and consequents in rows; balloon area is the support, color the lift.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_02_rules_matrix_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_02_rules_matrix`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequential rules as a grouped matrix</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every pattern is a point; the axes are two interestingness measures and grey lines join each pattern to its parent (Stolper, Perer &amp; Gotz, 2014). Frequent but unsurprising patterns sit at the right, rare but confident ones at the top left; lift separates real dependencies from coincidences.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_03_measure_scatter_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_03_measure_scatter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Patterns in the plane of two measures</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A new view: the transaction map turned into a terrain. The support-weighted kernel density of the pattern coordinates is drawn as contour levels, and every peak is named after its most supported long pattern. Families of frequent patterns become mountains; isolated combinations stay in the plains.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_04_landscape_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_04_landscape`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Pattern landscapes</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The frequent patterns are ordered by containment: the Hasse diagram draws an edge from every pattern to its one-item super-patterns, one row per length, closed patterns ringed. The UpSet plot (Lex et al., 2014) answers a different question: which of the top patterns occur together in the same sequences?">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_maps/images/thumb/sphx_glr_plot_05_lattice_upset_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_maps/plot_05_lattice_upset`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lattices and UpSet plots</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_maps/plot_01_incidence_similarity
+   /auto_examples/05_maps/plot_02_rules_matrix
+   /auto_examples/05_maps/plot_03_measure_scatter
+   /auto_examples/05_maps/plot_04_landscape
+   /auto_examples/05_maps/plot_05_lattice_upset
+

@@ -1,0 +1,12 @@
+﻿spmviz.layout.layered\_layout
+=============================
+
+.. currentmodule:: spmviz.layout
+
+.. autofunction:: layered_layout
+
+.. include:: spmviz.layout.layered_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

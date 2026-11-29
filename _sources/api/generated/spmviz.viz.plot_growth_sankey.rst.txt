@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_growth\_sankey
+===============================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_growth_sankey
+
+.. include:: spmviz.viz.plot_growth_sankey.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

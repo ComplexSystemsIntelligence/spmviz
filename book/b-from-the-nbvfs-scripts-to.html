@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B From the NbVFS scripts to spmviz · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/b-from-the-nbvfs-scripts-to.html" />
+<meta property="og:title" content="B From the NbVFS scripts to spmviz · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/b-from-the-nbvfs-scripts-to.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="from-the-nbvfs-scripts-to-spmviz"><span class="titlemark">Appendix B</span><br/> <a id="x14-145000B"></a>From the NbVFS scripts to spmviz</h2>
+<!-- l. 2 --><p class="noindent">The scripts published with the NBVFS paper [<a id="x14-145001"></a><a id="page.401"></a><a href="#X0-nbvfs_code">5</a>] run as a chain of programs that
+exchange CSV files: <span class="ec-lmtt-10x-x-109">Data_prep.py </span>converts the log to the SPMF format,
+runs CM-SPAM with the SPMF Java library and computes parents,
+confidences and cumulative confidences; <span class="ec-lmtt-10x-x-109">NbVFS-WG.py</span>, <span class="ec-lmtt-10x-x-109">NbVFS-CM.py </span>and
+<span class="ec-lmtt-10x-x-109">NbVFS-TM.py </span>draw the three views with pyvis, scikit-learn and Matplotlib.
+Every step has a counterpart in <span class="ec-lmtt-10x-x-109">spmviz</span>, listed below; no intermediate
+file is needed, and every intermediate result is an object that can be
+inspected.
+   
+</p>
+<h3 class="likesectionHead" id="data-preparation-and-mining"> <a id="x14-146000"></a>Data preparation and mining</h3>
+<p id="data-preparation-and-mining1"><a id="Q1-14-278"></a>
+<!-- l. 6 --></p><p class="noindent">
+<a id="x14-146001r1"></a></p> <!-- l. 7 --><div class="longtable"> <table class="longtable" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/></colgroup>
+<tr id="TBL-30-1-"><td class="td01" colspan="2" id="TBL-30-1-1" style="text-align:left;"></td></tr><tr id="TBL-30-2-"><td class="td01" id="TBL-30-2-1" style="text-align:left;">
+<!-- l. 7 --><p class="noindent">NbVFS
+scripts                                   </p></td><td class="td10" id="TBL-30-2-2" style="text-align:left;">
+<!-- l. 7 --><p class="noindent"><span class="ec-lmtt-10x-x-109">spmviz</span> </p></td>
+</tr><tr id="TBL-30-3-"><td class="td01" colspan="2" id="TBL-30-3-1" style="text-align:left;"></td></tr><tr id="TBL-30-5-"><td class="td01" id="TBL-30-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-30-5-2" style="text-align:left;"></td></tr>
+<tr id="TBL-30-6-"><td class="td01" id="TBL-30-6-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent">reading
+<span class="ec-lmtt-10x-x-109">ind_log.csv</span>
+or
+<span class="ec-lmtt-10x-x-109">Transactional_database.csv</span> </p></td><td class="td10" id="TBL-30-6-2" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmtt-10x-x-109">SequenceDatabase.from_event_log</span>;
+  bundled
+  as
+  <span class="ec-lmtt-10x-x-109">datasets.load_alarm_log</span>,
+  <span class="ec-lmtt-10x-x-109">load_clickstream</span> </p></td>
+</tr><tr id="TBL-30-7-"><td class="td01" id="TBL-30-7-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent">SPMF
+<span class="ec-lmtt-10x-x-109">Convert_a_sequence_database_to_SPMF_format</span> </p> </td><td class="td10" id="TBL-30-7-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent">not
+  needed;
+  <span class="ec-lmtt-10x-x-109">io.write_spmf</span>
+ if
+  SPMF
+  is
+  used                                               </p></td>
+</tr><tr id="TBL-30-8-"><td class="td01" id="TBL-30-8-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent">SPMF
+<span class="ec-lmtt-10x-x-109">CM-SPAM</span>
+with
+minimum
+support,
+lengths,
+maximum
+gap                                      </p></td><td class="td10" id="TBL-30-8-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10x-x-109">sv.mine(db,
+ min_support,
+ algorithm="cmspam",
+ max_gap=...,
+ max_length=...)</span>,
+  or
+  <span class="ec-lmtt-10x-x-109">algorithm="spmf"</span> </p></td>
+</tr><tr id="TBL-30-9-"><td class="td01" id="TBL-30-9-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent">parsing
+<span class="ec-lmtt-10x-x-109">Freqseqs.csv</span>
+(<span class="ec-lmtt-10x-x-109">#SUP</span>,
+<span class="ec-lmtt-10x-x-109">#SID</span>)                                    </p></td><td class="td10" id="TBL-30-9-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmtt-10x-x-109">io.read_patterns</span> </p></td>
+</tr><tr id="TBL-30-10-"><td class="td01" id="TBL-30-10-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmtt-10x-x-109">Sequences.csv</span>:
+patterns,
+supports,
+lengths                                  </p></td><td class="td10" id="TBL-30-10-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmtt-10x-x-109">ps.to_frame()</span> </p></td>
+</tr><tr id="TBL-30-11-"><td class="td01" id="TBL-30-11-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10x-x-109">Sequence_attributes.csv</span>:
+parent,
+confidence,
+<span class="ec-lmtt-10x-x-109">P_conf</span>,
+<span class="ec-lmtt-10x-x-109">C_conf</span>,
+added
+event                                    </p></td><td class="td10" id="TBL-30-11-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10x-x-109">ps.parents()</span>,
+  <span class="ec-lmtt-10x-x-109">ps.confidence()</span>,
+  <span class="ec-lmtt-10x-x-109">ps.cum_confidence()</span>,
+  <span class="ec-lmtt-10x-x-109">ps.to_frame()</span>
+ columns
+  <span class="ec-lmtt-10x-x-109">confidence</span>,
+  <span class="ec-lmtt-10x-x-109">cum_confidence</span>,
+  <span class="ec-lmtt-10x-x-109">added</span> </p></td>
+</tr><tr id="TBL-30-12-"><td class="td01" id="TBL-30-12-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent">filter
+by
+first
+event
+(<span class="ec-lmtt-10x-x-109">filt</span>,
+<span class="ec-lmtt-10x-x-109">filt_ev</span>)                               </p></td><td class="td10" id="TBL-30-12-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10x-x-109">ps.filter(starts_with=...)</span>
+ or
+  <span class="ec-lmtt-10x-x-109">NBVFS(...,
+ start_items=[...])</span> </p></td>
+</tr><tr id="TBL-30-13-"><td class="td01" colspan="2" id="TBL-30-13-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="likesectionHead" id="the-three-views"> <a id="x14-147000"></a>The three views</h3>
+<p id="the-three-views1"><a id="Q1-14-280"></a>
+<!-- l. 19 --></p><p class="noindent">
+<a id="x14-147001r2"></a></p> <!-- l. 20 --><div class="longtable"> <table class="longtable" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/></colgroup>
+<tr id="TBL-31-1-"><td class="td01" colspan="2" id="TBL-31-1-1" style="text-align:left;"></td></tr><tr id="TBL-31-2-"><td class="td01" id="TBL-31-2-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent">NbVFS
+scripts                                   </p></td><td class="td10" id="TBL-31-2-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-10x-x-109">spmviz</span> </p></td>
+</tr><tr id="TBL-31-3-"><td class="td01" colspan="2" id="TBL-31-3-1" style="text-align:left;"></td></tr><tr id="TBL-31-5-"><td class="td01" id="TBL-31-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-31-5-2" style="text-align:left;"></td></tr>
+<tr id="TBL-31-6-"><td class="td01" id="TBL-31-6-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10x-x-109">NbVFS-WG.py</span>:
+NetworkX
+graph
+of
+parents
+and
+children,
+pyvis
+rendering                               </p></td><td class="td10" id="TBL-31-6-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10x-x-109">NBVFS("wn").fit(ps)</span>;
+  <span class="ec-lmtt-10x-x-109">.graph_</span>
+ is
+  the
+  NetworkX
+  graph,
+  <span class="ec-lmtt-10x-x-109">.plot()</span>
+ draws
+  it,
+  <span class="ec-lmtt-10x-x-109">interactive.to_pyvis</span>
+ gives
+  the
+  pyvis
+  view                                               </p></td>
+</tr><tr id="TBL-31-7-"><td class="td01" id="TBL-31-7-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent">random
+node
+colors
+per
+length                                   </p></td><td class="td10" id="TBL-31-7-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent">a
+  fixed,
+  color-blind-safe
+  palette
+  by
+  length
+  [<a id="x14-147002"></a><a id="page.403"></a><a href="#X0-wong_2011_color">84</a>]                                                 </p></td>
+</tr><tr id="TBL-31-8-"><td class="td01" id="TBL-31-8-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent">edge
+value
+from
+the
+child’s
+confidence                              </p></td><td class="td10" id="TBL-31-8-2" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-10x-x-109">weight="confidence"</span>
+ (extension
+  confidence,
+  the
+  definition
+  of
+  the
+  paper)
+  or
+  <span class="ec-lmtt-10x-x-109">weight="cumulative"</span> </p></td>
+</tr><tr id="TBL-31-9-"><td class="td01" id="TBL-31-9-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-10x-x-109">NbVFS-CM.py</span>:
+<span class="ec-lmtt-10x-x-109">Adj_matrix_C.csv</span>,
+<!-- l. 24 --><math display="inline"><mrow>max(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle>,<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup>)</mrow></math>,
+max-product
+closure
+by
+repeated
+matrix
+products                                </p></td><td class="td10" id="TBL-31-9-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-10x-x-109">networks.confidence_matrix</span>,
+  <span class="ec-lmtt-10x-x-109">networks.transitive_confidence</span>
+ (one
+  Floyd–Warshall
+  pass)                                               </p></td>
+</tr><tr id="TBL-31-10-"><td class="td01" id="TBL-31-10-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10x-x-109">NbVFS-TM.py</span>:
+<span class="ec-lmtt-10x-x-109">Adj_matrix_T.csv</span>,
+Jaccard
+similarity                               </p></td><td class="td10" id="TBL-31-10-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10x-x-109">ps.incidence()</span>,
+  <span class="ec-lmtt-10x-x-109">measures.transaction_similarity(ps,
+ "jaccard")</span> </p></td>
+</tr><tr id="TBL-31-11-"><td class="td01" id="TBL-31-11-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10x-x-109">sklearn.manifold.MDS</span>
+on
+<!-- l. 26 --><math display="inline"><mrow>1 −<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐒</mtext></mstyle></mrow></math> </p></td><td class="td10" id="TBL-31-11-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10x-x-109">embedding.mds(1
+ -
+ S,
+ "sklearn")</span>,
+  or
+  the
+  deterministic
+  default
+  <span class="ec-lmtt-10x-x-109">"smacof"</span>
+ started
+  from
+  classical
+  scaling                                            </p></td>
+</tr><tr id="TBL-31-12-"><td class="td01" id="TBL-31-12-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent">Matplotlib
+scatter
+with
+parent
+edges,
+highlighted
+start
+events                                   </p></td><td class="td10" id="TBL-31-12-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10x-x-109">NBVFS("cm").fit(ps).plot(start_items=[...])</span>,
+  <span class="ec-lmtt-10x-x-109">NBVFS("tm")</span> </p></td>
+</tr><tr id="TBL-31-13-"><td class="td01" id="TBL-31-13-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent">—                                        </p></td><td class="td10" id="TBL-31-13-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10x-x-109">NBVFS("fused")</span>,
+  <span class="ec-lmtt-10x-x-109">pattern_communities</span>,
+  <span class="ec-lmtt-10x-x-109">sublogs</span>
+ (new)                                              </p></td>
+</tr><tr id="TBL-31-14-"><td class="td01" colspan="2" id="TBL-31-14-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="likesectionHead" id="a-complete-translation"> <a id="x14-148000"></a>A complete translation</h3>
+<p id="a-complete-translation1"><a id="Q1-14-282"></a>
+<!-- l. 33 --></p><p class="noindent">The whole analysis of the paper for the click-stream, from the raw log to the
+three views and their files for Gephi, is </p><!-- l. 34 -->
+<pre class="lstlisting" id="listing-45"><span class="label"><a id="x14-148001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">spmviz</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">as</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sv</span> 
+</span><span class="label"><a id="x14-148002r2"></a></span> 
+<span class="label"><a id="x14-148003r3"></a></span><span style="color:#000000"><span class="ec-lmtt-9">db</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.datasets.load_clickstream()</span> 
+</span><span class="label"><a id="x14-148004r4"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sv.mine(db, min_support=0.01, algorithm=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cmspam</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_gap=1, max_length=10)</span> 
+</span><span class="label"><a id="x14-148005r5"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">view</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">wn</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x14-148006r6"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model = sv.NBVFS(view, start_items=[2]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">view ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">wn</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ps</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x14-148007r7"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model.plot()</span> 
+</span><span class="label"><a id="x14-148008r8"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model.write(f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">clickstream_</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">view</span></span><span style="color:#008662"><span class="ec-lmtt-9">}.</span></span><span style="color:#008662"><span class="ec-lmtt-9">gexf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">positions, colors, sizes for Gephi</span></span></pre>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-146000'>Data preparation and mining</a></li><li><a href='#x14-147000'>The three views</a></li><li><a href='#x14-148000'>A complete translation</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

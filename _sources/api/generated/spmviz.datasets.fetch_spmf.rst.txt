@@ -1,0 +1,12 @@
+﻿spmviz.datasets.fetch\_spmf
+===========================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: fetch_spmf
+
+.. include:: spmviz.datasets.fetch_spmf.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

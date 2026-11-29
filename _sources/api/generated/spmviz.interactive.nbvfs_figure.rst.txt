@@ -1,0 +1,12 @@
+﻿spmviz.interactive.nbvfs\_figure
+================================
+
+.. currentmodule:: spmviz.interactive
+
+.. autofunction:: nbvfs_figure
+
+.. include:: spmviz.interactive.nbvfs_figure.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

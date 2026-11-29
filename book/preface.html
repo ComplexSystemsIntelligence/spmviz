@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/preface.html" />
+<meta property="og:title" content="Preface · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="x2-1000doc"></a>
+<a id="Q1-2-2"></a>
+<!-- l. 4 --></p><p class="noindent">Event logs are everywhere: the clicks of a web session, the alarms and operator
+actions of a chemical plant, the moves of a chess game, the activities of a working
+day. Sequential pattern mining condenses such logs into the sequences of events
+that many of them share. The condensation, however, comes at a price. A
+mining run easily returns hundreds or thousands of frequent sequences,
+most of them variations of each other, and a table of them tells little
+about the process that produced the data. The patterns have to be <span class="ec-lmri-10x-x-109">seen</span>:
+which sequences grow out of which, where a process branches, which
+patterns belong to the same sub-process, how a group of users differs from
+another.
+   
+</p>
+<!-- l. 6 --><p class="noindent"><span class="paragraphHead" id="the-origin-of-the-book"> <a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">The origin of the book.</span></span>
+   In 2024 László Bántay and János Abonyi proposed three network-based
+views of frequent sequences [<a id="x2-2001"></a><a id="page.6"></a><a href="#X0-bantay_2024_nbvfs">1</a>]: a weighted network that links every sequence
+with its one-event extensions, and two maps obtained by multidimensional
+scaling, one from the confidences along the extension tree and one from the
+co-occurrence of the sequences in the same traces. The method grew out of
+the alarm-management research of the group [<a id="x2-2002"></a><a href="#X0-dorgo_2018_suppression">2</a>, <a id="x2-2003"></a><a href="#X0-bantay_2023_alarm">3</a>, <a id="x2-2004"></a><a href="#X0-bantay_2024_hmi">4</a>], where operators
+have to understand alarm floods in minutes. The scripts of the paper [<a id="x2-2005"></a><a href="#X0-nbvfs_code">5</a>]
+combined the SPMF library, pandas, NetworkX and pyvis. This book and its
+companion package, <span class="ec-lmtt-10x-x-109">spmviz</span>, turn them into a general toolbox and place the
+network-based views among the other visualizations of frequent sequences
+                                                                     
+
+                                                                     
+proposed in data mining, visual analytics, process mining and the social
+sciences.
+   
+</p>
+<!-- l. 8 --><p class="noindent"><span class="paragraphHead" id="what-the-package-offers"> <a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">What the package offers.</span></span>
+<span class="ec-lmtt-10x-x-109">spmviz </span>contains five sequential pattern miners written in pure
+Python (PrefixSpan, SPAM, CM-SPAM, SPADE and GSP, all with gap,
+span and time constraints), closed, maximal and generator patterns,
+top-<!-- l. 8 --><math display="inline"><mi>k</mi></math>
+mining, sequential rules and episodes, and adapters to the miners available in
+Python and Java. On top of the mined patterns it offers nearly forty static views,
+most of them with an interactive twin: the three network-based views
+of the paper and a fused fourth one, trees (sunburst, icicle, LifeFlow,
+word tree), flows (Sankey, directly-follows graph, MatrixWave, chord),
+matrices and maps (incidence, similarity, grouped rule matrix, measure
+scatter, lattice, UpSet), and the sequence views of social-science sequence
+analysis and process mining (index plot, chronogram, dotted chart, sequence
+logo). Several views are new: the continuation-entropy tree, the contrast
+sunburst, the growth Sankey, pattern-induced higher-order networks, pattern
+landscapes, and community-based segmentation of the pattern set into sub-logs.
+Every graph is a NetworkX object, every table a pandas data frame, and
+every result can be written to SPMF, GraphML, GEXF, Cytoscape or
+JSON files, so that the analysis can continue in Gephi, Cytoscape, R or a
+spreadsheet.
+   
+</p>
+<!-- l. 10 --><p class="noindent"><span class="paragraphHead" id="who-the-book-is-for"> <a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">Who the book is for.</span></span>
+   The book is written for data scientists, process engineers, web and
+business analysts, and graduate students who analyse event data. It assumes
+elementary probability and graph theory and some Python. Every method is
+stated in a box and summarized in a few bullets, and every chapter ends
+with examples that run on bundled data: two real logs of the original
+paper, small textbook databases, synthetic data whose structure is known,
+and the public benchmark databases of the sequential pattern mining
+literature.
+   
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 12 --><p class="noindent"><span class="paragraphHead" id="how-to-run-the-examples"> <a id="x2-5000"></a><span class="ec-lmbx-10x-x-109">How to run the examples.</span></span>
+   The package is installed with <span class="ec-lmtt-10x-x-109">pip install spmviz</span>. The scripts that produce
+the figures are in the <span class="ec-lmtt-10x-x-109">examples/ </span>directory of the repository, grouped by chapter,
+and are listed in chapter <a href="c-the-example-gallery.html#the-example-gallery">C</a>. The online documentation renders them as a gallery
+and as Jupyter notebooks. The code printed in the chapters is extracted from the
+same scripts, so it runs with the version of the package that the book
+describes.
+   
+</p>
+<!-- l. 14 --><p class="noindent"><span class="paragraphHead" id="acknowledgments"> <a id="x2-6000"></a><span class="ec-lmbx-10x-x-109">Acknowledgments.</span></span>
+   The network-based views and the industrial alarm log come from the doctoral
+research of László Bántay at the University of Pannonia. We thank the
+authors of SPMF, NetworkX, pm4py and the other open-source libraries on
+which the package builds. The research summarized in this book was supported
+by the National Research, Development and Innovation Office of Hungary
+(NKFIH) through the OTKA 143482 project.
+</p><!-- l. 17 --><p class="noindent">Veszprém, November 2026                                                         The
+authors
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-introduction.html'><small>Next</small>Introduction</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

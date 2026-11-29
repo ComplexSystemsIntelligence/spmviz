@@ -1,0 +1,12 @@
+﻿spmviz.data.item\_key
+=====================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: item_key
+
+.. include:: spmviz.data.item_key.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

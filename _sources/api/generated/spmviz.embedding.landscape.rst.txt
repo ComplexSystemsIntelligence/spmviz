@@ -1,0 +1,12 @@
+﻿spmviz.embedding.landscape
+==========================
+
+.. currentmodule:: spmviz.embedding
+
+.. autofunction:: landscape
+
+.. include:: spmviz.embedding.landscape.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

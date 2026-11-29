@@ -1,0 +1,12 @@
+﻿spmviz.io.from\_igraph
+======================
+
+.. currentmodule:: spmviz.io
+
+.. autofunction:: from_igraph
+
+.. include:: spmviz.io.from_igraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
