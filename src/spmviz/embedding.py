@@ -71,27 +71,38 @@ def smacof(D: np.ndarray, n_components: int = 2, init: np.ndarray | None = None,
     Y = classical_mds(D, n_components) if init is None else np.asarray(init, dtype=float).copy()
     if not np.any(Y):
         Y = np.random.default_rng(0).normal(size=(N, n_components)) * 1e-3
-    V = -W.copy()
-    np.fill_diagonal(V, W.sum(1))
-    Vp = np.linalg.pinv(V)
+    if weights is None:
+        # closed form of the Moore-Penrose inverse of V = N I - 1 1^T (no SVD: robust on every BLAS)
+        Vp = (np.eye(N) - np.ones((N, N)) / N) / N
+    else:
+        V = -W.copy()
+        np.fill_diagonal(V, W.sum(1))
+        ones = np.ones((N, N))
+        # V is singular along the 1 vector; inv(V + 1 1^T) - 1 1^T / N^2 is its pseudo-inverse
+        Vp = np.linalg.inv(V + ones) - ones / N**2
     denom = (W * D**2).sum() / 2
 
     def stress_of(Y):
         d = np.sqrt(((Y[:, None, :] - Y[None, :, :]) ** 2).sum(-1))
         return (W * (d - D) ** 2).sum() / 2, d
 
+    Y = Y - Y.mean(0)
     s_old, d = stress_of(Y)
     for _ in range(max_iter):
         with np.errstate(divide="ignore", invalid="ignore"):
-            R = np.where(d > 0, W * D / d, 0.0)
+            R = np.where(d > 1e-12, W * D / d, 0.0)
         B = -R
         np.fill_diagonal(B, R.sum(1))
-        Y = Vp @ B @ Y
-        s, d = stress_of(Y)
-        if s_old - s < eps * max(s_old, 1e-12):
-            s_old = s
-            break
+        Y_new = Vp @ B @ Y
+        Y_new -= Y_new.mean(0)
+        s, d_new = stress_of(Y_new)
+        if not np.isfinite(s) or s > s_old * (1 + 1e-9):
+            break  # majorization never increases the stress; keep the last good configuration
+        Y, d = Y_new, d_new
+        done = s_old - s < eps * max(s_old, 1e-12)
         s_old = s
+        if done:
+            break
     return Y, float(np.sqrt(s_old / denom)) if denom > 0 else 0.0
 
 
