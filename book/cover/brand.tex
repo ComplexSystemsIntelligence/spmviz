@@ -1,0 +1,43 @@
+% ---------------------------------------------------------------------------
+% spmviz visual identity (the house style of the group's toolboxes): colors, display font and the logo mark.
+% Shared by the book (preamble.tex), the cover, the banner and the software
+% documentation. Colors: Pannon blue for structure, the Okabe--Ito triple
+% (blue, vermilion, bluish green) of the logo and of every data figure.
+% ---------------------------------------------------------------------------
+\definecolor{fcnavy}{HTML}{14304A}   % cover and dark backgrounds
+\definecolor{fcbrand}{HTML}{285780}  % headings, rules, links
+\definecolor{fcink}{HTML}{1F2A36}    % running text in headings
+\definecolor{fcblue}{HTML}{0072B2}
+\definecolor{fcverm}{HTML}{D55E00}
+\definecolor{fcgreen}{HTML}{009E73}
+\definecolor{fcpurple}{HTML}{CC79A7}
+\definecolor{fcorange}{HTML}{E69F00}
+\definecolor{fcsky}{HTML}{56B4E9}
+\definecolor{fcgray}{HTML}{6B7785}
+\definecolor{fcpaper}{HTML}{F4F6F8}
+\definecolor{fclight}{HTML}{9CC3E6}  % light accent on dark backgrounds
+
+% display face: Raleway (Type 1 via the raleway package)
+\providecommand{\fcdisplay}{\fontfamily{Raleway-TLF}\selectfont}
+\providecommand{\fcblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
+\providecommand{\fcbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
+\providecommand{\fcsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
+\providecommand{\fcmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
+\providecommand{\fclightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+
+% logo mark of spmviz: a frequent sequence (blue start event) grows into an
+% extension tree; edge widths are the confidences of the extensions, as in the
+% weighted network view of the book. \fclogo[<scale>]; unit = 1cm at scale 1.
+\newcommand{\fclogo}[1][1]{\fclogoink[#1]{fcgray}}
+\newcommand{\fclogoinv}[1][1]{\fclogoink[#1]{fclight}}
+\newcommand{\fclogoink}[2][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}]
+    \coordinate (r) at (-1.5,0); \coordinate (m) at (-0.25,0);
+    \coordinate (u) at (0.95,0.72); \coordinate (d) at (0.95,-0.72); \coordinate (e) at (2.05,0.72);
+    \draw[#2, line width=3.0pt, line cap=round] (r) -- (m);
+    \draw[#2, line width=2.2pt, line cap=round] (m) -- (u);
+    \draw[#2, line width=1.2pt, line cap=round] (m) -- (d);
+    \draw[#2, line width=1.6pt, line cap=round] (u) -- (e);
+    \fill[fcblue] (r) circle (0.38); \fill[fcgray!75] (m) circle (0.32);
+    \fill[fcverm] (u) circle (0.3); \fill[fcgreen] (d) circle (0.24); \fill[fcorange] (e) circle (0.24);
+  \end{tikzpicture}}

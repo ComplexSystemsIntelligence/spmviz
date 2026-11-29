@@ -1,0 +1,235 @@
+\chapter{Sequences, patterns and their mining}\label{ch:found}
+\begin{roadmap}
+Every view of the book draws either a database of sequences or a set of frequent sequences mined from it, so this chapter fixes the vocabulary: sequences of itemsets, containment under gap, span and time constraints, support, the condensed representations of a pattern set, and the extension tree whose confidences the network-based views draw. It then explains the four mining strategies implemented in \code{spmviz} --- pattern growth, vertical bitmaps, vertical id-lists and level-wise search --- and closes with the data model of the package and examples on small and everyday data.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:found:problem}
+
+A customer buys several items at once, then returns a week later; an operator acknowledges two alarms in the same second. Such data are sequences of \emph{itemsets}: sets of events that happen together, ordered in time. A pattern is itself a sequence of itemsets, and the basic question of sequential pattern mining is in how many sequences of the database a pattern occurs, its elements in the right order, each element contained in a distinct element of the sequence \cite{agrawal:1995:spm}. The question has two refinements that matter in practice. Occurrences can be restricted, for instance to consecutive elements or to a time window, because a pattern that joins events hours apart may describe nothing real \cite{srikant:1996:gsp}. And the answer is wanted for all patterns at once that occur in enough sequences, which is a search problem over an exponentially large space, made tractable by the fact that a pattern cannot be more frequent than its prefixes.
+
+\section{Theory}\label{sec:found:theory}
+
+\subsection{Sequences and containment}\label{sec:found:containment}
+
+Let $\Is$ be a finite set of items (events, pages, alarms). An \emph{itemset} is a non-empty subset of $\Is$, a \emph{sequence} $s=\seq{s_1 s_2\cdots s_n}$ an ordered list of itemsets, its \emph{elements}; the \emph{length} of $s$ is the total number of items $\sum_j|s_j|$. When every element is a single item we write $\seq{a\,b\,c}$; parentheses group simultaneous items, as in $\seq{a\,(bc)\,d}$. A \emph{sequence database} $\Ds=(s^{(1)},\dots,s^{(N)})$ is a list of sequences, each with an identifier and possibly a timestamp $t_j$ for each element and attributes (device, group, outcome) for the whole sequence.
+
+A sequence $\varphi=\seq{\varphi_1\cdots\varphi_m}$ is \emph{contained} in $s$, written $\varphi\sub s$, if there are indices $j_1<j_2<\dots<j_m$ with $\varphi_k\subseteq s_{j_k}$ for every $k$; the indices form an \emph{occurrence} of $\varphi$. Constraints restrict the admissible occurrences \cite{srikant:1996:gsp,wang:2022:seq2pat}:
+
+\begin{itemize}
+\item a \emph{gap} constraint bounds the distance of consecutive matched elements, $g_{\min}\le j_{k+1}-j_k\le g_{\max}$; following the convention of SPMF \cite{fournier:2016:spmf}, $g_{\max}=1$ requires adjacent elements and $g_{\max}=2$ allows one element in between;
+\item a \emph{span} constraint bounds the whole occurrence, $j_m-j_1\le w$;
+\item with timestamps, both bounds can be applied to $t_{j_{k+1}}-t_{j_k}$ and $t_{j_m}-t_{j_1}$ instead of the indices.
+\end{itemize}
+
+\noindent The \emph{support} $\supp(\varphi)$ is the number of sequences of $\Ds$ that contain $\varphi$ under the constraints, and the \emph{relative support} is $\supp(\varphi)/N$. Given a threshold $\supp_{\min}$, the set of \emph{frequent sequences} or \emph{sequential patterns} is $\Fs=\{\varphi:\supp(\varphi)\ge\supp_{\min}\}$. \Cref{fig:found:db} shows the four-sequence database of the PrefixSpan paper \cite{pei:2001:prefixspan}, the running toy example of this chapter.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=8mm, y=5mm, itm/.append style={minimum width=5.4mm, minimum height=4.1mm, font=\tiny\sffamily\bfseries\color{white}}]
+  \node[note, font=\small, anchor=west] at (-1.3,2.4) {(a) the database};
+  \node[font=\scriptsize\sffamily, anchor=east] at (-0.55,0.00) {10};
+  \node[i1] (n100a) at (0,0.00) {a};
+  \node[i1] (n101a) at (1,0.92) {a};
+  \node[i2] (n101b) at (1,0.00) {b};
+  \node[i3] (n101c) at (1,-0.92) {c};
+  \node[i1] (n102a) at (2,0.46) {a};
+  \node[i3] (n102c) at (2,-0.46) {c};
+  \node[i4] (n103d) at (3,0.00) {d};
+  \node[i3] (n104c) at (4,0.46) {c};
+  \node[i5] (n104f) at (4,-0.46) {f};
+  \node[font=\scriptsize\sffamily, anchor=east] at (-0.55,-3.38) {20};
+  \node[i1] (n200a) at (0,-2.92) {a};
+  \node[i4] (n200d) at (0,-3.84) {d};
+  \node[i3] (n201c) at (1,-3.38) {c};
+  \node[i2] (n202b) at (2,-2.92) {b};
+  \node[i3] (n202c) at (2,-3.84) {c};
+  \node[i1] (n203a) at (3,-2.92) {a};
+  \node[i6] (n203e) at (3,-3.84) {e};
+  \node[font=\scriptsize\sffamily, anchor=east] at (-0.55,-6.30) {30};
+  \node[i6] (n300e) at (0,-5.84) {e};
+  \node[i5] (n300f) at (0,-6.76) {f};
+  \node[i1] (n301a) at (1,-5.84) {a};
+  \node[i2] (n301b) at (1,-6.76) {b};
+  \node[i4] (n302d) at (2,-5.84) {d};
+  \node[i5] (n302f) at (2,-6.76) {f};
+  \node[i3] (n303c) at (3,-6.30) {c};
+  \node[i2] (n304b) at (4,-6.30) {b};
+  \node[font=\scriptsize\sffamily, anchor=east] at (-0.55,-9.22) {40};
+  \node[i6] (n400e) at (0,-9.22) {e};
+  \node[i7] (n401g) at (1,-9.22) {g};
+  \node[i1] (n402a) at (2,-8.76) {a};
+  \node[i5] (n402f) at (2,-9.68) {f};
+  \node[i3] (n403c) at (3,-9.22) {c};
+  \node[i2] (n404b) at (4,-9.22) {b};
+  \node[i3] (n405c) at (5,-9.22) {c};
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n200a.south west) rectangle ([shift={(0.9mm,0.9mm)}]n200a.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n201c.south west) rectangle ([shift={(0.9mm,0.9mm)}]n201c.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n202b.south west) rectangle ([shift={(0.9mm,0.9mm)}]n202b.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n301a.south west) rectangle ([shift={(0.9mm,0.9mm)}]n301a.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n303c.south west) rectangle ([shift={(0.9mm,0.9mm)}]n303c.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n304b.south west) rectangle ([shift={(0.9mm,0.9mm)}]n304b.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n402a.south west) rectangle ([shift={(0.9mm,0.9mm)}]n402a.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n403c.south west) rectangle ([shift={(0.9mm,0.9mm)}]n403c.north east);
+  \draw[fcverm, line width=1.1pt, rounded corners=1.5pt] ([shift={(-0.9mm,-0.9mm)}]n404b.south west) rectangle ([shift={(0.9mm,0.9mm)}]n404b.north east);
+  \node[dimq, text width=5.6cm, anchor=north west, align=left] at (-1.3,-10.82) {the occurrences of $\seq{a\,c\,b}$ (outlined) in sequences 20, 30 and 40; with $g_{\max}=1$ sequence 30 drops out, because its $a$ and $c$ are two elements apart};
+  \begin{scope}[shift={(8.2,0)}, x=10mm, y=5mm]
+    \node[note, font=\small, anchor=west] at (-0.6,2.4) {(b) part of the extension tree};
+    \node[pn, fill=fcgray!60] (t0) at (0,-3.6) {$\emptyset$};
+    \node[pn, fill=fcblue] (t1) at (1.5,-3.6) {4};
+    \node[font=\scriptsize, above=0.6mm of t1] {$\seq{a}$};
+    \node[pn, fill=fcverm] (t2) at (3.3,-0.6) {4};
+    \node[font=\scriptsize, above=0.6mm of t2] {$\seq{a\,b}$};
+    \node[pn, fill=fcverm] (t3) at (3.3,-4.2) {4};
+    \node[font=\scriptsize, above=0.6mm of t3] {$\seq{a\,c}$};
+    \node[pn, fill=fcverm!55] (t4) at (3.3,-7.6) {2};
+    \node[font=\scriptsize, right=0.6mm of t4] {$\seq{(ab)}$};
+    \node[pn, fill=fcgreen] (t5) at (5.4,1.0) {2};
+    \node[font=\scriptsize, right=0.6mm of t5] {$\seq{a\,b\,c}$};
+    \node[pn, fill=fcgreen!55] (t6) at (5.4,-1.2) {2};
+    \node[font=\scriptsize, right=0.6mm of t6] {$\seq{a\,(bc)}$};
+    \node[pn, fill=fcgreen] (t7) at (5.4,-3.4) {3};
+    \node[font=\scriptsize, right=0.6mm of t7] {$\seq{a\,c\,b}$};
+    \node[pn, fill=fcgreen] (t8) at (5.4,-5.6) {3};
+    \node[font=\scriptsize, right=0.6mm of t8] {$\seq{a\,c\,c}$};
+    \draw[ed, densely dotted] (t0) -- (t1);
+    \draw[wed=2.6pt] (t1) -- node[font=\scriptsize, fill=white, inner sep=0.8pt, pos=0.42] {1} (t2);
+    \draw[wed=2.6pt] (t1) -- node[font=\scriptsize, fill=white, inner sep=0.8pt, pos=0.42] {1} (t3);
+    \draw[wed=1.3pt, densely dashed] (t1) -- node[font=\scriptsize, fill=white, inner sep=0.8pt, pos=0.42] {.5} (t4);
+    \draw[wed=1.3pt] (t2) -- node[font=\scriptsize, fill=white, inner sep=0.8pt, pos=0.42] {.5} (t5);
+    \draw[wed=1.3pt, densely dashed] (t2) -- node[font=\scriptsize, fill=white, inner sep=0.8pt, pos=0.42] {.5} (t6);
+    \draw[wed=2.0pt] (t3) -- node[font=\scriptsize, fill=white, inner sep=0.8pt, pos=0.42] {.75} (t7);
+    \draw[wed=2.0pt] (t3) -- node[font=\scriptsize, fill=white, inner sep=0.8pt, pos=0.42] {.75} (t8);
+    \node[dimq, text width=6.4cm, anchor=north west, align=left] at (-0.6,-9.0) {node labels: support; edge labels and widths: confidence $\conf(\varphi)=\supp(\varphi)/\supp(\pa(\varphi))$; solid edges are sequence extensions, dashed ones itemset extensions};
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The database of the PrefixSpan paper and part of its extension tree.]{The database of the PrefixSpan paper \cite{pei:2001:prefixspan} and part of its extension tree at $\supp_{\min}=2$. (a) Simultaneous items are stacked; each color is one item; the outlined tiles are occurrences of $\seq{a\,c\,b}$. (b) Every frequent sequence is the child of its prefix; the edge carries the confidence of the extension.}
+\label{fig:found:db}
+\end{figure}
+
+\subsection{Anti-monotonicity and the extension tree}\label{sec:found:tree}
+
+Without constraints, every subsequence of a sequence contained in $s$ is contained in $s$ as well, so $\varphi'\sub\varphi$ implies $\supp(\varphi')\ge\supp(\varphi)$: support is \emph{anti-monotone}, and $\Fs$ is closed under taking subsequences. This is the property that makes mining feasible. Gap constraints weaken it: deleting a middle element of an occurrence with $g_{\max}=1$ leaves a gap of two, so a subsequence of a frequent sequence need not be frequent. Prefixes survive, however, because truncating an occurrence after its $k$-th element keeps every gap and shortens the span. Under all constraints of \cref{sec:found:containment} the set $\Fs$ is therefore \emph{prefix-closed}.
+
+The \emph{parent} $\pa(\varphi)$ of a pattern is the pattern without its last item; conversely $\varphi$ is a one-item \emph{extension} of $\pa(\varphi)$, either a \emph{sequence extension} that appends a new element, $\seq{a\,c}\to\seq{a\,c\,b}$, or an \emph{itemset extension} that adds an item to the last element, $\seq{a\,b}\to\seq{a\,(bc)}$ \cite{ayres:2002:spam,pei:2004:prefixspan}. The parent relation turns a prefix-closed $\Fs$ into a forest whose roots are the frequent single items: the \emph{extension tree}. Its edges carry the \emph{confidence} of the extension, the share of the sequences containing the parent that also contain the child,
+\begin{equation}
+\conf(\varphi)=\frac{\supp(\varphi)}{\supp(\pa(\varphi))}\in(0,1],\qquad
+\cumconf(\varphi)=\frac{\supp(\varphi)}{\supp(\seq{y_1})}=\prod_{\psi}\conf(\psi),
+\label{eq:found:confidence}
+\end{equation}
+where $y_1$ is the first item of $\varphi$ and the product runs over the patterns on the path from $\seq{y_1}$ to $\varphi$. The \emph{cumulative confidence} $\cumconf(\varphi)$ is the share of the sequences starting the tree that reach $\varphi$. Bántay and Abonyi draw exactly this tree, with these weights, in their weighted network view (\cref{ch:nbvfs}) \cite{bantay:2024:nbvfs}. The confidence of the last extension is related to classical rule measures: if $y$ is the added item, the \emph{lift} $\conf(\varphi)\,N/\supp(\seq{y})$ compares it with the frequency of $y$ alone, and lifts well above one mark extensions that are more than coincidences.
+
+\subsection{Condensed representations}\label{sec:found:condensed}
+
+A frequent sequence of length $\ell$ without constraints implies that all its $2^\ell-1$ non-empty subsequences are frequent, so $\Fs$ explodes when long patterns exist. Three condensed sets are standard \cite{pasquier:1999:closed,yan:2003:clospan,wang:2004:bide,lo:2008:generators,fournier:2014:vmsp}:
+
+\begin{itemize}
+\item a pattern is \emph{closed} if no super-pattern has the same support; the closed patterns determine the support of every frequent pattern, so the representation is lossless;
+\item a pattern is \emph{maximal} if no super-pattern is frequent; the maximal patterns determine which patterns are frequent, but not their supports;
+\item a pattern is a \emph{generator} if no sub-pattern has the same support; generators are the minimal patterns of their support class.
+\end{itemize}
+
+\noindent When no sensible threshold is known, \emph{top-$k$} mining returns the $k$ most frequent patterns, raising the threshold internally as better patterns are found \cite{fournier:2013:tks}. Other generalizations of the pattern concept appear later in the book: sequential rules, which split a pattern into an antecedent and a consequent (\cref{ch:maps}) \cite{fournier:2012:rules}, and episodes, frequent patterns of one long event stream without case boundaries (\cref{ch:sequences}) \cite{mannila:1997:episodes}.
+
+\section{Mining algorithms}\label{sec:found:algorithms}
+
+All exact miners of the package enumerate the extension tree depth first or level by level and stop at infrequent nodes; prefix-closure guarantees that nothing frequent lies below them. They differ in how they compute the supports of the candidate extensions (\cref{alg:found:growth}).
+
+\begin{algobox}{Depth-first pattern growth}{found:growth}
+\begin{algorithm}[H]
+\KwIn{database $\Ds$, threshold $\supp_{\min}$, constraints, maximum length $L$}
+\KwOut{all frequent sequences $\Fs$ with supports and supporting sequences}
+$\Fs\leftarrow\emptyset$\;
+\ForEach{item $y$ with $\supp(\seq{y})\ge\supp_{\min}$}{\textsc{Grow}$(\seq{y})$}
+\SetKwProg{Fn}{procedure}{}{}
+\Fn{\textsc{Grow}$(\varphi)$}{
+  add $\varphi$ to $\Fs$\;
+  \lIf{length of $\varphi=L$}{\Return}
+  compute $\supp$ of every sequence extension $\varphi\diamond_s y$ and itemset extension $\varphi\diamond_i y$\;
+  \ForEach{extension $\psi$ with $\supp(\psi)\ge\supp_{\min}$}{\textsc{Grow}$(\psi)$}
+}
+\end{algorithm}
+\smallskip
+{\small\emph{PrefixSpan} scans the projected database of $\varphi$, the suffixes after the earliest occurrence of each sequence; with gap constraints it keeps all occurrence end points. \emph{SPAM} and \emph{CM-SPAM} keep a bitmap of the positions where $\varphi$ can end and obtain an extension by a shift and an AND; CM-SPAM prunes candidates whose two-item pattern is infrequent (co-occurrence map). \emph{SPADE} joins the id-lists of two patterns that share a prefix. \emph{GSP} generates the candidates of length $\ell+1$ from the frequent patterns of length $\ell$ and counts them in one scan.}
+\end{algobox}
+
+PrefixSpan \cite{pei:2001:prefixspan,pei:2004:prefixspan} grows patterns in projected databases: the sequences that contain $\varphi$, cut after the place where an occurrence of $\varphi$ ends, contain every frequent extension of $\varphi$ in their suffixes. The package uses pseudo-projection (pointers instead of copies) and, when a gap or span constraint is set, a map from each possible end point of an occurrence to its latest start, which is all a constrained extension needs. SPAM \cite{ayres:2002:spam} represents a pattern by one bit per element of every sequence, set where an occurrence of the pattern can end. A sequence extension by $y$ is the bitmap of $\varphi$ shifted to the right (all positions after the first set bit, or only the next $g_{\max}$ positions under a gap constraint) and intersected with the bitmap of $y$; an itemset extension is a plain intersection. In Python the bitmaps of all sequences are packed into one arbitrary-precision integer, so the shift and the intersection run as single machine-level operations. CM-SPAM \cite{fournier:2014:cmspam}, the algorithm used in the NBVFS paper, adds a co-occurrence map that discards extensions whose two-item pattern $\seq{y'\,y}$ (or $\seq{(y'y)}$) is infrequent. SPADE \cite{zaki:2001:spade} stores for every pattern the list of (sequence, end position) pairs and joins two lists to obtain the occurrences of an extension. GSP \cite{srikant:1996:gsp} is the level-wise, Apriori-style algorithm: it is the slowest of the five but the simplest to reason about, and it serves as an independent check.
+
+The five algorithms return identical pattern sets. The test suite of the package compares them with each other and with a brute-force enumeration on random databases with itemsets, gaps and timestamps, and \cref{sec:found:examples} compares them on synthetic click streams. Their speeds differ. On the benchmark databases of \cref{ch:apps} the bitmap algorithms, SPAM and CM-SPAM, are the fastest without constraints, because a Python integer operation processes all sequences at once; with a gap constraint PrefixSpan and CM-SPAM are comparable, and GSP is 30 to 370 times slower.
+
+\section{The data model of spmviz}\label{sec:found:model}
+
+Two classes carry the data of every analysis. A \code{SequenceDatabase} stores sequences of itemsets as tuples of tuples, with identifiers, optional timestamps per element, optional attributes per sequence (a pandas data frame) and optional display labels for the items. It is built from Python lists, strings, wide or long tables, event logs with case, activity and timestamp columns, SPMF files, XES files and pm4py logs (\cref{ch:interop}). A \code{PatternSet} stores the patterns in the same canonical form together with their supports, the identifiers of their supporting sequences, the database and the mining parameters. Because the supporting sequences are kept, every measure and view can be computed afterwards without mining again: confidences, closed and maximal subsets, incidence and similarity matrices, rules, contrasts between groups.
+
+Patterns can be written in several ways. \code{"a (b c) d"} separates items by spaces and groups simultaneous items in parentheses; the arrow notation \code{"wake up -> coffee -> (tv, read)"}, the default output of \code{format\_pattern}, allows items with spaces; \code{"1 -1 2 3 -1"} is the SPMF format. \code{db.pattern(...)} resolves a pattern written with the labels of a database to its items. \Cref{tab:found:notation} summarizes the notation of the book and its counterparts in the code.
+
+\begin{table}[htbp]\centering
+\caption{Notation of the book, the docstrings and the code.}\label{tab:found:notation}
+{\small\begin{tabularx}{\textwidth}{@{}lX>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}\toprule
+Symbol & Meaning & Code \\\midrule
+$\Is$ & item alphabet & \code{db.alphabet} \\
+$\Ds$, $N$ & sequence database and its number of sequences & \code{SequenceDatabase}, \code{len(db)} \\
+$s=\seq{s_1\cdots s_n}$ & sequence of itemsets & \code{db[i]} (tuple of tuples) \\
+$\varphi\sub s$ & $\varphi$ is contained in $s$ (under the constraints) & \code{db.contains(p)} \\
+$g_{\min},g_{\max},w$ & gap and span bounds (index or time units) & \code{min\_gap}, \code{max\_gap}, \code{max\_span}, \code{gap\_unit} \\
+$\supp(\varphi)$, $\supp(\varphi)/N$ & support and relative support & \code{ps.support}, \code{rel\_support} \\
+$\Fs$ & set of frequent sequences & \code{PatternSet} \\
+$\pa(\varphi)$ & parent: $\varphi$ without its last item & \code{parent\_pattern(p)} \\
+$\conf(\varphi)$, $\cumconf(\varphi)$ & confidence and cumulative confidence, \cref{eq:found:confidence} & \code{ps.confidence()}, \code{cum\_confidence()} \\
+$\mT$ & pattern--sequence incidence matrix & \code{ps.incidence()} \\
+$\mA$, $\mA^\ast$ & confidence matrix and its max-product closure (\cref{ch:nbvfs}) & \code{confidence\_matrix}, \code{transitive\_confidence} \\
+$\mS$, $\mD=\mathbf{1}-\mS$ & similarity and dissimilarity of patterns & \code{similarity\_matrix} \\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\begin{summarybox}{Sequences and patterns}
+\begin{itemize}[leftmargin=*]
+\item A pattern is contained in a sequence if its itemsets are subsets of distinct elements in the same order; gap, span and time constraints restrict the occurrences.
+\item Support is anti-monotone without constraints; with gap constraints the frequent sequences are still prefix-closed, so they form the \emph{extension tree}.
+\item Confidence $\conf(\varphi)=\supp(\varphi)/\supp(\pa(\varphi))$ weights the edges of the tree; the cumulative confidence is the product along the path.
+\item Closed patterns are a lossless summary, maximal patterns a compact one; top-$k$ mining avoids choosing a threshold.
+\item PrefixSpan, SPAM, CM-SPAM, SPADE and GSP return the same patterns and differ only in speed.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in spmviz}\label{sec:found:using}
+
+\code{sv.mine(db, min\_support, ...)} is the single entry point: \code{min\_support} is a share of the sequences (rounded up, as in SPMF) or an absolute count, \code{algorithm} is \code{"prefixspan"}, \code{"cmspam"}, \code{"spam"}, \code{"spade"}, \code{"gsp"} or an external back end, and \code{"auto"} picks CM-SPAM unless a span or time constraint or top-$k$ mining calls for PrefixSpan. \code{max\_gap}, \code{min\_gap}, \code{max\_span}, \code{gap\_unit}, \code{min\_length} and \code{max\_length} set the constraints, and \code{closed=True} or \code{maximal=True} condense the result. \code{sv.topk(db, k)} returns the $k$ most frequent patterns. The results compare like Python objects: two pattern sets are identical when their \code{patterns} and \code{support} attributes are equal.
+
+\pysnippet{examples/01_basics/plot_01_first_steps.py}{first}
+\pysnippet{examples/01_basics/plot_01_first_steps.py}{closed}
+
+\section{Examples}\label{sec:found:examples}
+
+\paragraph{A textbook database.} At $\supp_{\min}=2$ the four sequences of \cref{fig:found:db} contain 53 frequent sequences, 17 of them closed and 10 maximal. The glyph table of \cref{fig:found:ex1a} draws every pattern as a row of colored tiles, simultaneous items stacked, with bars for its support and confidence; it is the most compact faithful picture of a short pattern list. \Cref{fig:found:ex1b} shows how the set grows when the threshold falls: at a quarter of the sequences there are 812 frequent sequences, but only 21 closed and 4 maximal ones.
+
+\exfig[0.85\textwidth]{01_basics/plot_01_first_steps_1}[A glyph table of the longest frequent sequences of the PrefixSpan database.]{A glyph table of the longest frequent sequences of the PrefixSpan database: one row per pattern, items as tiles, simultaneous items stacked; the bars give the support and the confidence of the last extension.}{found:ex1a}
+
+\exfig[0.6\textwidth]{01_basics/plot_01_first_steps_2}{The pattern explosion: numbers of all, closed and maximal frequent sequences of the PrefixSpan database against the support threshold.}{found:ex1b}
+
+\paragraph{An everyday example.} The generator \code{make\_daily\_routines} produces days of three kinds of people --- early birds, commuters and remote workers --- as sequences of activities from waking up to going to sleep. Three hundred days have 19 activities and between 9 and 16 steps. The sunburst of \cref{fig:found:ex2a} summarizes how the days begin before anything is mined; \cref{fig:found:ex2b} draws the 96 frequent sequences found at 30\% support when one activity may be skipped ($g_{\max}=2$), as a tree that keeps the three most frequent continuations of every node.
+
+\pysnippet{examples/01_basics/plot_02_daily_routines.py}{routines}
+\pysnippet{examples/01_basics/plot_02_daily_routines.py}{mine}
+
+\exfig[0.62\textwidth]{01_basics/plot_02_daily_routines_1}{How three hundred days begin: the sunburst of the first four activities (rings are steps, angles numbers of days).}{found:ex2a}
+
+\exfig[\textwidth]{01_basics/plot_02_daily_routines_2}{The frequent sequences of the daily routines as a pattern tree: edges as wide as the support, three most frequent continuations per node.}{found:ex2b}
+
+\noindent The gap matters more than the threshold here: with $g_{\max}=1$ only 25 sequences are frequent, with $g_{\max}=2$ 96, with $g_{\max}=3$ 346, and without a gap constraint 1425, most of them joining activities hours apart. The glyph table of the ten most supported patterns of length at least three is \cref{fig:found:ex2c}.
+
+\exfig[0.8\textwidth]{01_basics/plot_02_daily_routines_3}{The ten most supported daily-routine patterns of length at least three.}{found:ex2c}
+
+\paragraph{Five algorithms, one answer.} On a thousand synthetic web-shop journeys (\code{make\_customer\_journeys}), the five built-in miners and the \code{prefixspan} package return the same 890 patterns at 3\% support; the run times are compared in \cref{fig:found:ex3}.
+
+\pysnippet{examples/01_basics/plot_03_algorithms.py}{algorithms}
+
+\exfig[0.55\textwidth]{01_basics/plot_03_algorithms_1}{Run times of the five built-in miners on a thousand web-shop journeys; all return the same 890 patterns.}{found:ex3}
+
+\paragraph{Constraints.} A pattern such as $\seq{\ev{wake up}\ \ev{coffee}}$ occurs in 276 of the 300 days, in 191 if the two activities must be adjacent, in 151 if coffee must follow within half an hour, and in 268 if the whole occurrence must fit in two hours:
+
+\pysnippet{examples/01_basics/plot_04_constraints.py}{constraints}
+
+\noindent The sequence index plot of \cref{fig:found:ex4} (\cref{ch:sequences}) shows where the occurrences are.
+
+\exfig[0.95\textwidth]{01_basics/plot_04_constraints_1}{Sixty days as rows of colored activities, sorted by the highlighted patterns $\seq{\ev{wake up}\ \ev{coffee}}$ and $\seq{\ev{commute}\ \ev{work}}$, whose earliest occurrences are marked.}{found:ex4}

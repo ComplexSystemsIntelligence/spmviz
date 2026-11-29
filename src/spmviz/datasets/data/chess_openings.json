@@ -1,0 +1,200 @@
+[
+ {
+  "name": "Ruy Lopez, Morphy Defence",
+  "family": "open game",
+  "weight": 10,
+  "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7"
+ },
+ {
+  "name": "Ruy Lopez, Berlin Defence",
+  "family": "open game",
+  "weight": 6,
+  "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4"
+ },
+ {
+  "name": "Italian Game, Giuoco Piano",
+  "family": "open game",
+  "weight": 8,
+  "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6"
+ },
+ {
+  "name": "Two Knights Defence",
+  "family": "open game",
+  "weight": 4,
+  "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5"
+ },
+ {
+  "name": "Scotch Game",
+  "family": "open game",
+  "weight": 4,
+  "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6"
+ },
+ {
+  "name": "Petrov Defence",
+  "family": "open game",
+  "weight": 3,
+  "moves": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4"
+ },
+ {
+  "name": "King's Gambit Accepted",
+  "family": "open game",
+  "weight": 2,
+  "moves": "e4 e5 f4 exf4 Nf3 g5"
+ },
+ {
+  "name": "Vienna Game",
+  "family": "open game",
+  "weight": 2,
+  "moves": "e4 e5 Nc3 Nf6 f4 d5"
+ },
+ {
+  "name": "Sicilian, Najdorf",
+  "family": "Sicilian",
+  "weight": 10,
+  "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6"
+ },
+ {
+  "name": "Sicilian, Dragon",
+  "family": "Sicilian",
+  "weight": 4,
+  "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6"
+ },
+ {
+  "name": "Sicilian, Sveshnikov",
+  "family": "Sicilian",
+  "weight": 4,
+  "moves": "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5"
+ },
+ {
+  "name": "Sicilian, Taimanov",
+  "family": "Sicilian",
+  "weight": 4,
+  "moves": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6"
+ },
+ {
+  "name": "Sicilian, Alapin",
+  "family": "Sicilian",
+  "weight": 3,
+  "moves": "e4 c5 c3 Nf6 e5 Nd5"
+ },
+ {
+  "name": "French, Winawer",
+  "family": "semi-open",
+  "weight": 4,
+  "moves": "e4 e6 d4 d5 Nc3 Bb4 e5 c5"
+ },
+ {
+  "name": "French, Advance",
+  "family": "semi-open",
+  "weight": 3,
+  "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6"
+ },
+ {
+  "name": "Caro-Kann, Classical",
+  "family": "semi-open",
+  "weight": 4,
+  "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5"
+ },
+ {
+  "name": "Caro-Kann, Advance",
+  "family": "semi-open",
+  "weight": 3,
+  "moves": "e4 c6 d4 d5 e5 Bf5"
+ },
+ {
+  "name": "Scandinavian Defence",
+  "family": "semi-open",
+  "weight": 2,
+  "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5"
+ },
+ {
+  "name": "Pirc Defence",
+  "family": "semi-open",
+  "weight": 2,
+  "moves": "e4 d6 d4 Nf6 Nc3 g6"
+ },
+ {
+  "name": "Alekhine Defence",
+  "family": "semi-open",
+  "weight": 1,
+  "moves": "e4 Nf6 e5 Nd5 d4 d6"
+ },
+ {
+  "name": "Queen's Gambit Declined",
+  "family": "closed",
+  "weight": 8,
+  "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7"
+ },
+ {
+  "name": "Queen's Gambit Accepted",
+  "family": "closed",
+  "weight": 3,
+  "moves": "d4 d5 c4 dxc4 Nf3 Nf6 e3 e6"
+ },
+ {
+  "name": "Slav Defence",
+  "family": "closed",
+  "weight": 5,
+  "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4"
+ },
+ {
+  "name": "King's Indian Defence",
+  "family": "Indian",
+  "weight": 7,
+  "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O"
+ },
+ {
+  "name": "Grünfeld Defence",
+  "family": "Indian",
+  "weight": 4,
+  "moves": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5"
+ },
+ {
+  "name": "Nimzo-Indian Defence",
+  "family": "Indian",
+  "weight": 6,
+  "moves": "d4 Nf6 c4 e6 Nc3 Bb4"
+ },
+ {
+  "name": "Queen's Indian Defence",
+  "family": "Indian",
+  "weight": 3,
+  "moves": "d4 Nf6 c4 e6 Nf3 b6"
+ },
+ {
+  "name": "Catalan Opening",
+  "family": "Indian",
+  "weight": 4,
+  "moves": "d4 Nf6 c4 e6 g3 d5 Bg2 Be7"
+ },
+ {
+  "name": "London System",
+  "family": "closed",
+  "weight": 4,
+  "moves": "d4 Nf6 Nf3 d5 Bf4 e6 e3 c5"
+ },
+ {
+  "name": "Dutch Defence",
+  "family": "closed",
+  "weight": 2,
+  "moves": "d4 f5 g3 Nf6 Bg2 g6"
+ },
+ {
+  "name": "English, Reversed Sicilian",
+  "family": "flank",
+  "weight": 4,
+  "moves": "c4 e5 Nc3 Nf6 g3 d5"
+ },
+ {
+  "name": "English, Symmetrical",
+  "family": "flank",
+  "weight": 2,
+  "moves": "c4 c5 Nf3 Nc6 Nc3 g6"
+ },
+ {
+  "name": "Réti Opening",
+  "family": "flank",
+  "weight": 3,
+  "moves": "Nf3 d5 c4 e6 g3 Nf6"
+ }
+]

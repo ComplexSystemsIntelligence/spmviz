@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use spmviz, please cite it as below, together with the original publications of the methods you use."
+type: software
+title: "spmviz: mining and visualizing frequent sequences in Python"
+version: "1.0"
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/spmviz"
+url: "https://complexsystemsintelligence.github.io/spmviz"
+authors:
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+  - family-names: Bántay
+    given-names: László
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+keywords:
+  - sequential pattern mining
+  - frequent sequences
+  - visualization
+  - network-based visualization
+  - event logs
+  - process mining
+references:
+  - type: article
+    title: "Network-based visualisation of frequent sequences"
+    authors:
+      - family-names: Bántay
+        given-names: László
+      - family-names: Abonyi
+        given-names: János
+    journal: "PLOS ONE"
+    volume: 19
+    issue: 5
+    start: e0301262
+    year: 2024
+    doi: 10.1371/journal.pone.0301262

@@ -1,0 +1,112 @@
+\chapter{Benchmarks and case studies}\label{ch:apps}
+\begin{roadmap}
+This chapter puts the methods to work. It first measures the built-in miners on the public benchmark databases of the sequential pattern mining literature, then follows two analyses from the raw log to an interpretation: the click-stream of an online benefit application and the alarm log of a chemical plant, the two logs of the NBVFS paper. It closes with a compact procedure for the analysis of a new log.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:apps:problem}
+
+A toolbox is useful if it is fast enough for real databases and if its views lead to conclusions that can be checked. The first question is answered by benchmarks: the databases distributed with SPMF \cite{fournier:2016:spmf} are the common yardstick of the field, and running the five miners of the package on them, together with an independent implementation, tests correctness and speed at once. The second question is answered by case studies in which several views of the same data are combined, each answering the question it answers best (\cref{tab:map:questions}), and in which the conclusions are confronted with the data.
+
+\section{Benchmark databases}\label{sec:apps:databases}
+
+\code{datasets.fetch\_spmf(name)} downloads and caches nine databases distributed with SPMF (\cref{tab:apps:databases}). They cover the main application areas of sequential pattern mining: click streams with short sequences over medium alphabets (BMS1, BMS2, KOSARAK, MSNBC) or long sequences (FIFA), text with very large alphabets (BIBLE, LEVIATHAN), sign language (SIGN) and spatial trips (BIKE). The package first tries the SPMF web site and then public mirrors of the same files; for this book the files were obtained from the mirrors. Utility annotations of mirror files are dropped. The statistics of \cref{tab:apps:databases} were computed from the files as read; they agree with those published by SPMF except for BMS1 (average length 2.5 against 2.4), BIKE (69 items against 67) and FIFA (average length 36.2 against 34.7), whose mirror is the sequential-utility version of the database. Pattern counts on these three databases are therefore not directly comparable with counts published for the SPMF files.
+
+\begin{table}[htbp]\centering
+\caption[Benchmark databases available through \code{fetch\_spmf}.]{Benchmark databases available through \code{fetch\_spmf}: number of sequences $N$, number of items $|\Is|$ and average length, computed from the files used in this book (--- for the two databases that were not benchmarked).}\label{tab:apps:databases}
+{\small\begin{tabularx}{\textwidth}{@{}lrrrX@{}}\toprule
+Name & $N$ & $|\Is|$ & length & Content \\\midrule
+BIBLE & 36{,}369 & 13{,}905 & 21.6 & the Bible, one sentence per sequence, words as items \\
+BMS1 & 59{,}601 & 497 & 2.5 & BMS-WebView-1 (Gazelle) click streams of the KDD Cup 2000 \cite{zheng:2001:bms} \\
+BMS2 & --- & --- & --- & BMS-WebView-2 (Gazelle) click streams of the KDD Cup 2000 \cite{zheng:2001:bms} \\
+FIFA & 20{,}450 & 2{,}990 & 36.2 & click streams of the FIFA World Cup 1998 web site \\
+KOSARAK10K & 10{,}000 & 10{,}094 & 8.1 & the first 10,000 click streams of a Hungarian news portal (FIMI repository) \\
+LEVIATHAN & 5{,}834 & 9{,}025 & 33.8 & T.~Hobbes, \emph{Leviathan} (1651), one sentence per sequence \\
+MSNBC & --- & --- & --- & page-category click streams of msnbc.com \cite{cadez:2003:msnbc}, short sequences removed \\
+SIGN & 730 & 267 & 52.0 & American Sign Language utterances \cite{papapetrou:2005:sign} \\
+BIKE & 21{,}078 & 69 & 7.3 & stations of shared-bike trips \\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\section{Run times}\label{sec:apps:runtimes}
+
+\Cref{tab:apps:bench} reports the run times of the four exact miners that need no candidate generation and of the \code{prefixspan} package \cite{prefixspan:py} as an external reference, at thresholds that give a few hundred to a few thousand patterns; \cref{tab:apps:benchgap} repeats the measurement with the gap constraint $g_{\max}=1$ and adds GSP. The measurements were taken with \code{tools/benchmark.py} under Python 3.13 on one core of an Intel Xeon processor at 2.1~GHz; they are single runs, so differences below about ten percent are not meaningful.
+
+\input{chapters/_benchmark_tables}
+
+Three observations hold across the databases. First, all algorithms return identical pattern sets, the external package included. Second, without constraints the bitmap algorithms are the fastest: SPAM in five of the seven cases and CM-SPAM in the other two, between about two and nine times faster than PrefixSpan and SPADE. A Python integer packs the bitmaps of all sequences, so one shift and one intersection process the whole database; PrefixSpan and SPADE loop over sequences and occurrences in the interpreter. The \code{prefixspan} package, also pure Python, is 60 to 185 times slower than SPAM on the four databases on which it ran. Third, with a gap constraint the search space is much smaller: PrefixSpan and CM-SPAM finish in at most 1.3 seconds, and the level-wise GSP is 30 to 370 times slower. Pure-Python miners cannot compete with the compiled implementations of SPMF on very large databases, but at the thresholds that produce readable pattern sets --- a few hundred patterns --- they run in seconds, which is what interactive visual analysis needs.
+
+\exfig[\textwidth]{07_applications/plot_01_benchmarks_1}{The SIGN benchmark: the CM map of its frequent sequences of length at least two (left) and the sunburst of the first three signs of its 730 utterances (right).}{apps:bench}
+
+\pysnippet{examples/07_applications/plot_01_benchmarks.py}{bench}
+
+\section{Case study: an online benefit application}\label{sec:apps:click}
+
+The click-stream of the NBVFS paper records 343 sessions of applicants for unemployment benefit on the portal of the Dutch Employee Insurance Agency, part of the BPI Challenge 2016 data \cite{bpic:2016}. Every click opens one of 14 services of the application, among them \ev{Your personal details}, \ev{Your last employer}, \ev{The dismissal}, \ev{Hours worked}, \ev{Your situation}, \ev{Your income} and \ev{The labor market}. Where do the applicants start, which paths are typical, where do they hesitate, and which next step can be predicted?
+
+The Sankey diagram of the first five steps (\cref{fig:apps:click1}) shows that half of the sessions start with \ev{Your personal details} (90 sessions) or \ev{Your last employer} (84), and that the paths diverge quickly. The directly-follows graph (\cref{fig:apps:click2}) shows the services that applicants revisit, and the continuation-entropy tree (\cref{fig:apps:click3}) where the next service is hard to predict. The 241 frequent sequences mined as in the paper (\cref{sec:nbvfs:reproduction}) were drawn as WN, CM and TM views in \cref{ch:nbvfs}; their measure scatter plot (\cref{fig:maps:ex3b}) singled out the repeated visits of \ev{Your situation}. Finally, the prediction view (\cref{fig:apps:click4}) answers the operational question: after $\seq{\ev{Your last employer}\ \ev{The dismissal}}$, the longest frequent sequence that matches the session so far, the most likely next services are \ev{The dismissal} again (confidence 0.45, 26 sessions) and \ev{Hours worked} (0.34, 20 sessions). Repeated visits of the same service are frequent in this log: 55\% of the sessions open the same service twice in a row. Whether this reflects multi-page forms or applicants going back to correct their entries cannot be told from the log alone, but it is the first question to ask the owners of the application.
+
+\pysnippet{examples/07_applications/plot_02_clickstream_story.py}{predict}
+
+\exfig[\textwidth]{07_applications/plot_02_clickstream_story_1}{The first five steps of the 343 sessions as a Sankey diagram.}{apps:click1}
+
+\exfig[0.75\textwidth]{07_applications/plot_02_clickstream_story_2}{The directly-follows graph of the 14 services.}{apps:click2}
+
+\exfig[0.85\textwidth]{07_applications/plot_02_clickstream_story_3}{The continuation-entropy tree of the first four steps.}{apps:click3}
+
+\exfig[0.75\textwidth]{07_applications/plot_02_clickstream_story_4}{What comes next after $\seq{\ev{Your last employer}\ \ev{The dismissal}}$: the extensions of the longest matching frequent sequence, with their confidences and supports.}{apps:click4}
+
+\section{Case study: early warning in alarm management}\label{sec:apps:alarm}
+
+The alarm log of the alkylation plant (\cref{sec:nbvfs:reproduction}) has 3,956 traces of alarms and operator actions. The research of the group used frequent sequences of such logs to suppress alarms that follow others predictably \cite{dorgo:2018:suppression}, to predict the next alarm by sequence compression and alignment \cite{bantay:2023:alarm}, and to design operator interfaces \cite{bantay:2024:hmi}. Two of the views of this book support an operator directly.
+
+The scenario tree of the most frequent start event, \ev{O1084} (\cref{fig:apps:alarm1}), is the pattern tree of the frequent sequences that start with it, reduced to the three most frequent continuations of every node; it lists the typical scenarios after this action, with their supports. The prediction view (\cref{fig:apps:alarm2}) works online: given the events seen so far, it finds the longest frequent sequence that matches their end and ranks its extensions by confidence. After $\seq{\ev{O1084}\ \ev{O1085}}$, the start of the most supported frequent sequence of length at least three, the action \ev{O1084} follows in 52\% of the cases, \ev{O1085} in 25\%, \ev{O1133} in 24\%. The confidences do not add up to one: with a maximum gap of two, a trace may continue the sequence in several ways. A first check of the predictions on the 421 traces that contain the observed pair gives a top-1 accuracy of 0.38. The check is in-sample, because the patterns were mined from the same traces, so it is optimistic; an honest evaluation would mine on one part of the log and predict on another, as in the alignment-based study of the alarm log \cite{bantay:2023:alarm}.
+
+\pysnippet{examples/07_applications/plot_03_alarm_early_warning.py}{warning}
+
+\exfig[0.9\textwidth]{07_applications/plot_03_alarm_early_warning_1}{Frequent scenarios starting with the operator action \ev{O1084}: the three most frequent continuations of every node, edge width proportional to the support.}{apps:alarm1}
+
+\exfig[0.75\textwidth]{07_applications/plot_03_alarm_early_warning_2}{Online prediction after $\seq{\ev{O1084}\ \ev{O1085}}$: the extensions of the longest matching frequent sequence ranked by confidence.}{apps:alarm2}
+
+\section{Analysing a new log}\label{sec:apps:procedure}
+
+The examples of the book suggest a procedure for a new log (\cref{fig:apps:procedure}). Its steps can be repeated in any order, and every step has a view that checks the previous one.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=5mm and 5mm, every node/.style={font=\small}]
+  \node[data, text width=27mm] (a) {1.~look at the data: \code{stats}, sunburst, index plot};
+  \node[block, right=of a, text width=27mm] (b) {2.~choose constraints: gap and span distributions};
+  \node[block, right=of b, text width=27mm] (c) {3.~choose the threshold: explosion curve, top-$k$};
+  \node[block, right=of c, text width=27mm] (d) {4.~condense: closed, maximal, MDL summary};
+  \node[result, below=9mm of d, text width=27mm] (e) {5.~structure: WN, CM, TM, communities};
+  \node[result, left=of e, text width=27mm] (f) {6.~questions: trees, flows, matrices, contrasts};
+  \node[block, left=of f, text width=27mm] (g) {7.~check in the data: index plot, dotted chart};
+  \node[data, left=of g, text width=27mm] (h) {8.~export and report: GEXF, CSV, HTML};
+  \draw[arrow] (a) -- (b); \draw[arrow] (b) -- (c); \draw[arrow] (c) -- (d); \draw[arrow] (d) -- (e);
+  \draw[arrow] (e) -- (f); \draw[arrow] (f) -- (g); \draw[arrow] (g) -- (h);
+  \draw[arrow, densely dashed] (g.north) to[out=110,in=-70] node[left, note, pos=0.5]{revise} (b.south);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[A procedure for the analysis of a new log.]{A procedure for the analysis of a new log. The dashed arrow is the most frequent iteration: a pattern seen in the data that does not match its picture usually means that a constraint was too loose or too tight.}
+\label{fig:apps:procedure}
+\end{figure}
+
+\begin{enumerate}
+\item \emph{Look at the data before mining.} The statistics of the database, a sunburst of the beginnings and an index plot of a sample show the lengths, the alphabet and the obvious regularities.
+\item \emph{Choose the constraints.} The distributions of the gaps and spans between events (\code{plot\_gap\_distribution}) tell which distances are meaningful; most logs need a gap constraint, and logs with timestamps often a time window.
+\item \emph{Choose the threshold.} The explosion curve (\code{measures.pattern\_counts}) shows how the number of patterns changes with the threshold; a few hundred patterns are readable, a few thousand need condensation. Top-$k$ mining avoids the choice.
+\item \emph{Condense.} Closed patterns lose nothing, maximal patterns lose the supports, an MDL summary keeps only the patterns that explain the data.
+\item \emph{Find the structure.} The WN shows how the sequences grow, the CM map which belong to the same scenario, the TM map and the communities which occur together.
+\item \emph{Answer the questions} with the views listed in \cref{tab:map:questions}.
+\item \emph{Check in the data.} Every pattern that leads to a conclusion should be found in the sequences, with an index plot or a dotted chart.
+\item \emph{Export and report.} Graphs go to Gephi or Cytoscape, tables to spreadsheets, interactive figures to HTML pages.
+\end{enumerate}
+
+\begin{summarybox}{Benchmarks and case studies}
+\begin{itemize}[leftmargin=*]
+\item On the SPMF benchmarks the five miners and the \code{prefixspan} package return identical pattern sets; SPAM and CM-SPAM are the fastest in pure Python.
+\item At thresholds that produce readable pattern sets, all databases are mined in seconds.
+\item In the click-stream, the views locate the typical starts, the revisited services and the hard-to-predict steps; in the alarm log, scenario trees and online prediction support the operators.
+\item Conclusions drawn from a picture should be checked in the sequences themselves.
+\end{itemize}
+\end{summarybox}

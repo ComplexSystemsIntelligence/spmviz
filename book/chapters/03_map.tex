@@ -1,0 +1,120 @@
+\chapter{A map of the visualizations of frequent sequences}\label{ch:map}
+\begin{roadmap}
+Visualizations of event sequences and of frequent sequences have been proposed in at least four communities: data mining, visual analytics, process mining, and social-science sequence analysis. This chapter surveys them and arranges them by the object they draw --- individual sequences, transitions, prefix structures, pattern sets, or the relation between patterns and sequences --- and by the question they answer. The arrangement is the plan of the following chapters, and its last table lists, for every technique, its origin and its implementation in \code{spmviz}.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:map:problem}
+
+The visual analysis of event sequences has been surveyed several times. Guo and co-authors organize more than a hundred systems by the analysis task (summarization, prediction, anomaly detection, comparison) and by the visual representation \cite{guo:2022:survey}; Yeshchenko and Mendling survey event-sequence analysis and visualization across process mining and visual analytics \cite{yeshchenko:2024:survey}; Jentner and Keim review the visualization of patterns, sequential ones included \cite{jentner:2019:patterns}. The surveys agree on a basic distinction. Some views draw the \emph{sequences} --- one row per case, or an aggregation of all cases into a tree or a flow --- and let the eye find the patterns. Others draw the \emph{patterns} that an algorithm has found, as a list, a network, a lattice or a map. A third group connects the two by laying patterns back onto the sequences that support them. For an analyst who has mined frequent sequences, a more useful organization starts from the relation the view makes visible, because the relation determines the questions that the view can answer.
+
+\section{Five objects, five families}\label{sec:map:families}
+
+\Cref{fig:map:families} arranges the techniques by the object they draw, from the individual sequence to the pattern set.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[every node/.style={font=\small}, fam/.style={draw=#1, fill=#1!7, rounded corners=3pt, thick, minimum width=28mm, minimum height=9mm, align=center, font=\small\fcsemi}, tech/.style={font=\scriptsize, align=center, text width=27mm}]
+  \node[fam=fcblue] (s) at (0,0) {sequences};
+  \node[fam=fcorange] (t) at (3.4,0) {transitions};
+  \node[fam=fcgreen] (p) at (6.8,0) {prefix\\ structures};
+  \node[fam=fcverm] (f) at (10.2,0) {pattern sets};
+  \node[fam=fcpurple] (r) at (13.6,0) {patterns $\times$\\ sequences};
+  \node[tech, below=2mm of s] {index plot, dotted chart,\\ chronogram, frequency plot,\\ sequence logo, arc diagram\\[2pt] \textit{Ch.~\ref{ch:sequences}}};
+  \node[tech, below=2mm of t] {directly-follows graph,\\ transition matrix, MatrixWave,\\ Sankey, chord,\\ higher-order network\\[2pt] \textit{Ch.~\ref{ch:flows}}};
+  \node[tech, below=2mm of p] {prefix tree, sunburst,\\ icicle, LifeFlow,\\ word and double tree,\\ entropy and contrast trees\\[2pt] \textit{Ch.~\ref{ch:trees}}};
+  \node[tech, below=2mm of f] {glyph table, extension\\ network (NBVFS-WN), CM and\\ fused maps, lattice, measure\\ scatter, rule matrix, landscape\\[2pt] \textit{Ch.~\ref{ch:nbvfs}, \ref{ch:maps}}};
+  \node[tech, below=2mm of r] {incidence matrix, TM map,\\ UpSet, communities and\\ sub-logs, occurrence overlays,\\ MDL cover\\[2pt] \textit{Ch.~\ref{ch:nbvfs}, \ref{ch:maps}, \ref{ch:sequences}}};
+  \draw[arrow] (-1.6,1.25) -- node[above, note]{aggregation of the cases: from every case visible to every case summarized} (8.4,1.25);
+  \draw[arrow] (15.2,1.25) -- node[above, note]{abstraction by mining} (8.6,1.25);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[Five families of visualizations of event sequences and frequent sequences.]{Five families of visualizations, arranged by the object they draw. From the left, the views aggregate the cases more and more; from the right, they abstract the data by mining. Pattern-centred views (red and purple) are the subject of most of the new methods of the book.}
+\label{fig:map:families}
+\end{figure}
+
+\paragraph{Sequences.} The \emph{sequence index plot} of social-science sequence analysis draws every case as a row of colored cells \cite{brzinsky:2014:graphical,gabadinho:2011:traminer}. It hides nothing, which is its strength for a few hundred cases and its weakness for more; sorting the rows (by a pattern, by length, by a clustering) decides what can be seen. The \emph{state distribution plot} or chronogram stacks the states seen at each position, the \emph{sequence frequency plot} the most frequent complete sequences \cite{gabadinho:2011:traminer}, and the relative frequency sequence plot of Fasang and Liao draws representative sequences of equal-sized groups \cite{fasang:2014:rfsp}. Process mining contributed the \emph{dotted chart}, which places every event at its time and case \cite{song:2007:dotted}, bioinformatics the \emph{sequence logo}, which stacks the symbols of aligned positions with heights proportional to their information content \cite{schneider:1990:logos}, and text visualization the \emph{arc diagram}, which joins repeated subsequences of one long string \cite{wattenberg:2002:arcs}.
+
+\paragraph{Transitions.} The simplest aggregation keeps consecutive pairs only. The \emph{directly-follows graph} of process mining \cite{vanderaalst:2016:pm} and the first-order Markov chain are the same object; drawn as a matrix it becomes the transition matrix, drawn step by step it becomes MatrixWave, a chain of transition matrices between consecutive positions \cite{zhao:2015:matrixwave}, and drawn on a circle it becomes a chord diagram \cite{krzywinski:2009:circos}. Sankey or alluvial diagrams follow the cases from step to step \cite{riehmann:2005:sankey}; Frequence used them to show frequent event sequences of patients \cite{perer:2014:frequence}, and DecisionFlow extended them to thousands of event types \cite{gotz:2014:decisionflow}. Sequence braiding draws the flows of sequences together with their attributes \cite{dibartolomeo:2021:braiding}. All first-order views forget where a case came from. Higher-order networks keep this memory where it matters: Rosvall and co-authors showed that second-order Markov dynamics change the communities found in flow networks \cite{rosvall:2014:memory}, and Xu, Wickramarathne and Chawla introduced variable-order networks in which a node may carry its recent history \cite{xu:2016:hon}.
+
+\paragraph{Prefix structures.} Merging the common prefixes of the sequences gives a tree, the oldest aggregation of event sequences. The \emph{sunburst} draws it as rings \cite{stasko:2000:sunburst}, the \emph{icicle} as stacked bars \cite{kruskal:1983:icicle}; Session Viewer applied such views to web sessions \cite{lam:2007:sessionviewer}, LifeFlow placed every node at the mean time since the start \cite{wongsuphasawat:2011:lifeflow}, EventFlow simplified the tree by merging rare branches \cite{monroe:2013:eventflow}, and CoreFlow extracted the branching patterns from it \cite{liu:2017:coreflow}. The \emph{word tree} of Wattenberg and Viégas grows the tree from a chosen word \cite{wattenberg:2008:wordtree}; the \emph{double tree} grows it in both directions \cite{culy:2010:doubletree}, and Krause and co-authors enriched double trees of event sequences with category-based comparison \cite{krause:2023:doubletrees}. ActiviTree explores activity sequences by graph similarity \cite{vrotsou:2009:activitree}.
+
+\paragraph{Pattern sets.} Systems that mine first and draw afterwards usually show the patterns as a list of glyphs, linked to other views: Frequence \cite{perer:2014:frequence}, the clinical event-pattern methodology of Gotz, Wang and Perer \cite{gotz:2014:clinical}, the clickstream explorer of Liu and co-authors \cite{liu:2017:clickstreams}, and the pattern-growth explorer of Vrotsou and Nordman, which lets the analyst steer the mining itself \cite{vrotsou:2019:patterngrowth}. Stolper, Perer and Gotz plotted the patterns as points in the plane of two measures while the mining was still running \cite{stolper:2014:progressive}. Association-rule visualization contributed the grouped matrix of Hahsler and Karpienko \cite{hahsler:2017:grouped,hahsler:2017:arulesviz}, and set visualization the UpSet plot \cite{lex:2014:upset}. Summaries by the minimum description length principle select a few patterns that compress the data \cite{vreeken:2011:krimp,tatti:2012:sqs,bhattacharyya:2017:squish}, and Sequence Synopsis draws such a summary as a set of representative paths \cite{chen:2018:synopsis}. The network-based views of Bántay and Abonyi draw the pattern set itself as a weighted network of extensions and as two maps \cite{bantay:2024:nbvfs}.
+
+\paragraph{Patterns and sequences.} The relation between a pattern set and the cases is a binary matrix, the pattern--sequence incidence matrix. Seriated, it shows blocks of patterns supported by the same cases \cite{behrisch:2016:reordering}; summarized as a similarity it becomes the transaction map of NBVFS; and laid onto an index plot or a dotted chart it shows where a pattern occurs. For dense relations, matrix views are more readable than node-link diagrams \cite{ghoniem:2004:matrix}.
+
+\section{Which view answers which question}\label{sec:map:questions}
+
+The questions of an analysis are more stable than the views. \Cref{tab:map:questions} arranges the views of the book by the questions they answer best; most questions have more than one good answer, and the examples of the following chapters show the same data in several views.
+
+\begin{table}[htbp]\centering
+\caption{Questions about event sequences and the views that answer them.}\label{tab:map:questions}
+{\small\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}X@{}}\toprule
+Question & Views (chapter) \\\midrule
+How do the cases begin, and how do they branch? & sunburst, icicle, prefix tree, Sankey (\ref{ch:trees}, \ref{ch:flows}) \\
+Where is the next step unpredictable? & continuation-entropy tree, prediction view (\ref{ch:trees}, \ref{ch:apps}) \\
+What happens before and after an event? & word tree, double tree, sequence logo, anchored Sankey (\ref{ch:trees}, \ref{ch:sequences}, \ref{ch:flows}) \\
+How long do the steps take? & LifeFlow icicle, dotted chart, span box plots (\ref{ch:trees}, \ref{ch:sequences}) \\
+Which event follows which? & directly-follows graph, transition matrix, MatrixWave, chord (\ref{ch:flows}) \\
+Does the next step depend on the history? & higher-order network (\ref{ch:flows}) \\
+Which frequent sequences grow out of which? & extension network NBVFS-WN, growth Sankey, lattice (\ref{ch:nbvfs}, \ref{ch:flows}, \ref{ch:maps}) \\
+Which patterns belong to the same scenario or sub-process? & NBVFS-CM and -TM maps, fused map, communities, incidence and similarity matrices, landscape (\ref{ch:nbvfs}, \ref{ch:maps}) \\
+Which patterns are interesting rather than merely frequent? & measure scatter, grouped rule matrix (\ref{ch:maps}) \\
+How do two groups of cases differ? & contrast sunburst, contrast table, per-group chords (\ref{ch:trees}, \ref{ch:flows}) \\
+Where in the cases does a pattern occur? & index plot and dotted chart with highlighted patterns, MDL cover (\ref{ch:sequences}) \\
+What is the shortest faithful summary? & closed and maximal sets, MDL summary, glyph table (\ref{ch:found}, \ref{ch:sequences}) \\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\section{The catalogue}\label{sec:map:catalogue}
+
+\Cref{tab:map:catalogue} lists the techniques implemented in \code{spmviz} with their origin. Views marked \emph{new} were developed for this book; their construction is explained in the chapter given in the last column.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}r@{}}
+\caption{Visualizations of frequent sequences and their implementation in \code{spmviz}.}\label{tab:map:catalogue}\\
+\toprule
+Technique & Origin & \code{spmviz} function & Ch. \\\midrule\endfirsthead
+\toprule Technique & Origin & \code{spmviz} function & Ch. \\\midrule\endhead
+\bottomrule\endfoot
+glyph table of patterns & \cite{perer:2014:frequence,liu:2017:clickstreams} & \code{plot\_patterns} & \ref{ch:found} \\
+pattern explosion curve & \cite{pasquier:1999:closed} & \code{plot\_explosion} & \ref{ch:found} \\
+weighted extension network (WN) & \cite{bantay:2024:nbvfs} & \code{NBVFS("wn")}, \code{plot\_nbvfs\_wn} & \ref{ch:nbvfs} \\
+confidence-based MDS map (CM) & \cite{bantay:2024:nbvfs} & \code{NBVFS("cm")}, \code{plot\_nbvfs\_cm} & \ref{ch:nbvfs} \\
+transaction-based MDS map (TM) & \cite{bantay:2024:nbvfs} & \code{NBVFS("tm")}, \code{plot\_nbvfs\_tm} & \ref{ch:nbvfs} \\
+fused similarity map & new, after \cite{wang:2014:snf} & \code{NBVFS("fused")} & \ref{ch:nbvfs} \\
+pattern communities and sub-logs & new, after \cite{blondel:2008:louvain} & \code{pattern\_communities}, \code{sublogs}, \code{plot\_communities} & \ref{ch:nbvfs} \\
+prefix (pattern) tree & \cite{lam:2007:sessionviewer,liu:2017:coreflow} & \code{plot\_prefix\_tree} & \ref{ch:trees} \\
+sunburst & \cite{stasko:2000:sunburst} & \code{plot\_sunburst} & \ref{ch:trees} \\
+icicle, LifeFlow & \cite{kruskal:1983:icicle,wongsuphasawat:2011:lifeflow} & \code{plot\_icicle} & \ref{ch:trees} \\
+word tree, double tree & \cite{wattenberg:2008:wordtree,culy:2010:doubletree,krause:2023:doubletrees} & \code{plot\_double\_tree} & \ref{ch:trees} \\
+continuation-entropy tree & new & \code{plot\_prefix\_tree(color\_by="entropy")} & \ref{ch:trees} \\
+contrast sunburst and table & new, after \cite{dong:1999:emerging} & \code{plot\_sunburst(color\_by="contrast")}, \code{measures.contrast} & \ref{ch:trees} \\
+Sankey (alluvial) diagram & \cite{riehmann:2005:sankey,perer:2014:frequence} & \code{plot\_sankey} & \ref{ch:flows} \\
+directly-follows graph & \cite{vanderaalst:2016:pm} & \code{plot\_transition\_graph} & \ref{ch:flows} \\
+transition matrix, MatrixWave & \cite{zhao:2015:matrixwave} & \code{plot\_transition\_matrix}, \code{plot\_matrixwave} & \ref{ch:flows} \\
+chord diagram & \cite{krzywinski:2009:circos} & \code{plot\_chord} & \ref{ch:flows} \\
+growth Sankey of the extension tree & new & \code{plot\_growth\_sankey} & \ref{ch:flows} \\
+pattern-induced higher-order network & new, after \cite{xu:2016:hon} & \code{higher\_order\_network}, \code{plot\_hon} & \ref{ch:flows} \\
+pattern--sequence incidence matrix & \cite{behrisch:2016:reordering} & \code{plot\_incidence} & \ref{ch:maps} \\
+seriated similarity matrix & \cite{ghoniem:2004:matrix,behrisch:2016:reordering} & \code{plot\_similarity\_matrix}, \code{seriate} & \ref{ch:maps} \\
+grouped matrix of sequential rules & \cite{hahsler:2017:grouped} & \code{plot\_rules\_matrix} & \ref{ch:maps} \\
+measure scatter plot & \cite{stolper:2014:progressive} & \code{plot\_pattern\_scatter} & \ref{ch:maps} \\
+pattern landscape & new & \code{plot\_landscape} & \ref{ch:maps} \\
+lattice (Hasse diagram) & \cite{pasquier:1999:closed} & \code{plot\_lattice} & \ref{ch:maps} \\
+UpSet plot & \cite{lex:2014:upset} & \code{plot\_upset} & \ref{ch:maps} \\
+sequence index plot & \cite{brzinsky:2014:graphical,gabadinho:2011:traminer} & \code{plot\_sequence\_index} & \ref{ch:sequences} \\
+state distribution plot (chronogram) & \cite{gabadinho:2011:traminer} & \code{plot\_state\_distribution} & \ref{ch:sequences} \\
+sequence frequency plot & \cite{gabadinho:2011:traminer} & \code{plot\_sequence\_frequency} & \ref{ch:sequences} \\
+dotted chart & \cite{song:2007:dotted} & \code{plot\_dotted\_chart} & \ref{ch:sequences} \\
+gap and span distributions & new & \code{plot\_gap\_distribution} & \ref{ch:sequences} \\
+sequence logo & \cite{schneider:1990:logos} & \code{plot\_sequence\_logo} & \ref{ch:sequences} \\
+arc diagram & \cite{wattenberg:2002:arcs} & \code{plot\_arc\_diagram} & \ref{ch:sequences} \\
+episode timeline & \cite{mannila:1997:episodes} & \code{plot\_episode\_timeline} & \ref{ch:sequences} \\
+MDL cover plot & \cite{tatti:2012:sqs,chen:2018:synopsis} & \code{plot\_cover} & \ref{ch:sequences} \\
+next-event prediction view & \cite{fournier:2012:rules,bantay:2023:alarm} & \code{plot\_prediction} & \ref{ch:apps} \\
+overview dashboard & new & \code{plot\_overview} & \ref{ch:apps} \\
+\end{longtable}}
+
+\section{Further reading}\label{sec:map:reading}
+
+Guo and co-authors \cite{guo:2022:survey} give the most systematic review of the visual analysis of event sequences, with a taxonomy of tasks; Yeshchenko and Mendling \cite{yeshchenko:2024:survey} connect it to process mining. Behrisch and co-authors \cite{behrisch:2016:reordering} review the seriation of matrices, which underlies several views of \cref{ch:maps}, and Borg and Groenen \cite{borg:2005:mds} the multidimensional scaling behind the maps of \cref{ch:nbvfs}.

@@ -1,0 +1,43 @@
+\chapter{From the NbVFS scripts to spmviz}\label{app:migration}
+The scripts published with the NBVFS paper \cite{nbvfs:code} run as a chain of programs that exchange CSV files: \code{Data\_prep.py} converts the log to the SPMF format, runs CM-SPAM with the SPMF Java library and computes parents, confidences and cumulative confidences; \code{NbVFS-WG.py}, \code{NbVFS-CM.py} and \code{NbVFS-TM.py} draw the three views with pyvis, scikit-learn and Matplotlib. Every step has a counterpart in \code{spmviz}, listed below; no intermediate file is needed, and every intermediate result is an object that can be inspected.
+
+\section*{Data preparation and mining}
+\addcontentsline{toc}{section}{Data preparation and mining}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\toprule NbVFS scripts & \code{spmviz} \\ \midrule\endhead
+reading \code{ind\_log.csv} or \code{Transactional\_database.csv} & \code{SequenceDatabase.from\_event\_log}; bundled as \code{datasets.load\_alarm\_log}, \code{load\_clickstream} \\
+SPMF \code{Convert\_a\_sequence\_database\_to\_SPMF\_format} & not needed; \code{io.write\_spmf} if SPMF is used \\
+SPMF \code{CM-SPAM} with minimum support, lengths, maximum gap & \code{sv.mine(db, min\_support, algorithm="cmspam", max\_gap=..., max\_length=...)}, or \code{algorithm="spmf"} \\
+parsing \code{Freqseqs.csv} (\code{\#SUP}, \code{\#SID}) & \code{io.read\_patterns} \\
+\code{Sequences.csv}: patterns, supports, lengths & \code{ps.to\_frame()} \\
+\code{Sequence\_attributes.csv}: parent, confidence, \code{P\_conf}, \code{C\_conf}, added event & \code{ps.parents()}, \code{ps.confidence()}, \code{ps.cum\_confidence()}, \code{ps.to\_frame()} columns \code{confidence}, \code{cum\_confidence}, \code{added} \\
+filter by first event (\code{filt}, \code{filt\_ev}) & \code{ps.filter(starts\_with=...)} or \code{NBVFS(..., start\_items=[...])} \\
+\bottomrule\end{longtable}
+
+\section*{The three views}
+\addcontentsline{toc}{section}{The three views}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\toprule NbVFS scripts & \code{spmviz} \\ \midrule\endhead
+\code{NbVFS-WG.py}: NetworkX graph of parents and children, pyvis rendering & \code{NBVFS("wn").fit(ps)}; \code{.graph\_} is the NetworkX graph, \code{.plot()} draws it, \code{interactive.to\_pyvis} gives the pyvis view \\
+random node colors per length & a fixed, color-blind-safe palette by length \cite{wong:2011:color} \\
+edge value from the child's confidence & \code{weight="confidence"} (extension confidence, the definition of the paper) or \code{weight="cumulative"} \\
+\code{NbVFS-CM.py}: \code{Adj\_matrix\_C.csv}, $\max(\mA,\mA\T)$, max-product closure by repeated matrix products & \code{networks.confidence\_matrix}, \code{networks.transitive\_confidence} (one Floyd--Warshall pass) \\
+\code{NbVFS-TM.py}: \code{Adj\_matrix\_T.csv}, Jaccard similarity & \code{ps.incidence()}, \code{measures.transaction\_similarity(ps, "jaccard")} \\
+\code{sklearn.manifold.MDS} on $1-\mS$ & \code{embedding.mds(1 - S, "sklearn")}, or the deterministic default \code{"smacof"} started from classical scaling \\
+Matplotlib scatter with parent edges, highlighted start events & \code{NBVFS("cm").fit(ps).plot(start\_items=[...])}, \code{NBVFS("tm")} \\
+--- & \code{NBVFS("fused")}, \code{pattern\_communities}, \code{sublogs} (new) \\
+\bottomrule\end{longtable}
+
+\section*{A complete translation}
+\addcontentsline{toc}{section}{A complete translation}
+The whole analysis of the paper for the click-stream, from the raw log to the three views and their files for Gephi, is
+\begin{lstlisting}
+import spmviz as sv
+
+db = sv.datasets.load_clickstream()
+ps = sv.mine(db, min_support=0.01, algorithm="cmspam", max_gap=1, max_length=10)
+for view in ("wn", "cm", "tm"):
+    model = sv.NBVFS(view, start_items=[2] if view == "wn" else None).fit(ps)
+    model.plot()
+    model.write(f"clickstream_{view}.gexf")      # positions, colors, sizes for Gephi
+\end{lstlisting}

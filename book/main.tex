@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{November 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Mining and Visualizing Frequent Sequences in Python},pdfauthor={J\'anos Abonyi, L\'aszl\'o B\'antay},pdfsubject={The spmviz toolbox},pdfkeywords={sequential pattern mining, frequent sequences, visualization, network-based visualization, event logs, process mining, Python}}
+\begin{document}
+\pagenumbering{alph}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\cleardoublepage
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_foundations}
+\input{chapters/03_map}
+\input{chapters/04_nbvfs}
+\input{chapters/05_trees}
+\input{chapters/06_flows}
+\input{chapters/07_maps}
+\input{chapters/08_sequences}
+\input{chapters/09_interop}
+\input{chapters/10_applications}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_migration}
+\input{chapters/C_examples}
+\backmatter
+\printbibliography[heading=bibintoc]
+% the back cover goes on a left-hand (even) page
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\end{document}

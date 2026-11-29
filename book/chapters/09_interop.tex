@@ -1,0 +1,89 @@
+\chapter{Interoperability}\label{ch:interop}
+\begin{roadmap}
+An analysis rarely starts and ends in one package. This chapter shows how event data enter \code{spmviz} --- from pandas tables, SPMF files, XES logs and pm4py --- how other miners can be used in place of the built-in ones, and how patterns, measures and graphs leave the package for pandas, spreadsheets, SPMF, NetworkX, Gephi, Cytoscape, igraph and the web.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:interop:problem}
+
+Sequential pattern mining has excellent tools: the SPMF library implements more than two hundred algorithms in Java \cite{fournier:2016:spmf}, pm4py is the process-mining library of Python \cite{berti:2023:pm4py}, Seq2Pat solves constraint-based mining with decision diagrams \cite{wang:2022:seq2pat}, and network analysis has NetworkX, igraph, Gephi and Cytoscape \cite{hagberg:2008:networkx,bastian:2009:gephi,shannon:2003:cytoscape}. The original NBVFS scripts already combined SPMF, pandas, NetworkX and pyvis through intermediate CSV files \cite{nbvfs:code}. \code{spmviz} replaces the files by two objects with a stable interface, \code{SequenceDatabase} and \code{PatternSet}, and by NetworkX graphs whose nodes carry every attribute a view uses. Whatever reads or writes these three kinds of objects can be combined with every view of the book (\cref{fig:interop:flow}).
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=4mm and 7mm, every node/.style={font=\small}]
+  \node[block, text width=30mm, minimum height=12mm] (db) {\code{SequenceDatabase}};
+  \node[block, right=16mm of db, text width=30mm, minimum height=12mm] (ps) {\code{PatternSet}};
+  \node[block, right=16mm of ps, text width=30mm, minimum height=12mm] (g) {\code{networkx} graphs};
+  \node[data, above=9mm of db, text width=30mm] (in) {pandas event table, wide table, strings, SPMF, XES, pm4py log};
+  \node[data, above=9mm of ps, text width=30mm] (be) {built-in miners; \code{prefixspan}, \code{seq2pat}, \code{gsppy}, SPMF};
+  \node[result, below=9mm of db, text width=30mm] (dbo) {event table, SPMF, XES};
+  \node[result, below=9mm of ps, text width=30mm] (pso) {pandas, CSV, Excel, JSON, SPMF output with \code{\#SUP} and \code{\#SID}};
+  \node[result, below=9mm of g, text width=30mm] (go) {GEXF (Gephi), GraphML, GML, Cytoscape JSON, node-link JSON, DOT, Pajek, igraph};
+  \node[result, above=9mm of g, text width=30mm] (vi) {Matplotlib figures, plotly figures, HTML, pyvis};
+  \draw[arrow] (in) -- (db); \draw[arrow] (db) -- node[above, note]{\code{mine}} (ps); \draw[arrow] (be) -- (ps);
+  \draw[arrow] (ps) -- node[above, note]{\code{to\_networkx}, \code{NBVFS}} (g);
+  \draw[arrow] (db) -- (dbo); \draw[arrow] (ps) -- (pso); \draw[arrow] (g) -- (go); \draw[arrow] (g) -- (vi);
+  \draw[arrow] (db.north east) to[out=40,in=180] (vi.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[How data enter and leave spmviz.]{How data enter and leave \code{spmviz}. Three kinds of objects carry an analysis: sequence databases, pattern sets and NetworkX graphs; every reader produces one of them and every view consumes them.}
+\label{fig:interop:flow}
+\end{figure}
+
+\section{Data in}\label{sec:interop:in}
+
+Most event data arrive as a long table with a case identifier, an activity and a timestamp. \code{SequenceDatabase.from\_event\_log(df, case, activity, timestamp)} groups the rows by case, orders them by time (or keeps the order of the table with \code{sort=False}), merges events with equal timestamps into itemsets if asked, keeps the timestamps in seconds and the other columns of the first row of every case as attributes. Timestamps may be strings, Python or pandas datetimes, time-zone aware or not; aware ones are converted to UTC. \code{from\_wide} reads one sequence per row, \code{from\_strings} one per string, \code{from\_spmf} the SPMF input format (with the \code{@CONVERTED\_FROM\_TEXT} header for text items), \code{io.read\_xes} the IEEE XES standard of process mining, and \code{from\_pm4py} a pm4py event log or data frame. \code{to\_event\_log}, \code{io.write\_spmf} and \code{io.write\_xes} write a database back.
+
+\pysnippet{examples/01_basics/plot_05_import_export.py}{eventlog}
+
+\section{Other miners}\label{sec:interop:miners}
+
+\code{sv.mine(db, ..., algorithm=name)} also runs external miners and returns their result as a \code{PatternSet}; the supporting sequences are computed when the miner does not report them, so every view works on the result. Four back ends are available (\code{spmviz.backends.available()} lists the installed ones):
+
+\begin{itemize}
+\item \code{"prefixspan-py"}: the \code{prefixspan} package \cite{prefixspan:py}, with closed, generator and top-$k$ variants; sequences of single items, no gap constraints;
+\item \code{"seq2pat"}: Seq2Pat \cite{wang:2022:seq2pat}, constraint-based mining of sequences of single items;
+\item \code{"gsppy"}: the GSP-Py package \cite{gsppy:py}; version 5.3 returned the same supports as the built-in miners but missed some patterns that repeat an item, such as $\seq{\ev{product}\ \ev{product}}$;
+\item \code{"spmf"}: the SPMF library \cite{fournier:2016:spmf}, called through Java with a user-supplied \code{spmf.jar} (CM-SPAM, PrefixSpan, or any algorithm with explicit arguments); \code{backends.spmf\_command} prints the command line, so that SPMF can also be run by hand and its output read with \code{io.read\_patterns}.
+\end{itemize}
+
+\noindent Comparing a back end with the built-in miners is a one-line check (\cref{sec:found:examples}): two pattern sets are identical when their patterns and supports are.
+
+\section{Results out}\label{sec:interop:out}
+
+\code{ps.to\_frame()} returns the patterns as a pandas data frame with every measure; \code{ps.write(path)} writes CSV, JSON, Excel or the SPMF output format with \code{\#SUP} and \code{\#SID} fields, chosen by the extension, and \code{io.read\_patterns} reads them back, with the supporting sequences when present. Text items are coded in SPMF files with \code{@ITEM} lines, so items with spaces survive the round trip.
+
+\pysnippet{examples/01_basics/plot_05_import_export.py}{files}
+
+Every network of the book is a NetworkX graph: the extension network, the lattice and the similarity graph of a pattern set (\code{ps.to\_networkx(kind)}), the fitted \code{NBVFS} views, prefix trees, transition graphs and higher-order networks. Their nodes carry the support, relative support, length, confidence, cumulative confidence, start event and added event of the patterns, and the layouts store coordinates \code{x} and \code{y}. \code{io.write\_graph} (and \code{NBVFS.write}) chooses the format by the extension (\cref{tab:interop:formats}); GEXF files carry Gephi's position, color and size attributes, so a map opens in Gephi as it was drawn. \code{io.to\_igraph} and \code{io.from\_igraph} convert to and from igraph.
+
+\pysnippet{examples/01_basics/plot_05_import_export.py}{graphs}
+
+\begin{table}[htbp]\centering
+\caption{Graph formats written by \code{io.write\_graph} and \code{NBVFS.write}.}\label{tab:interop:formats}
+{\small\begin{tabularx}{\textwidth}{@{}llX@{}}\toprule
+Extension & Format & Typical use \\\midrule
+\code{.gexf} & GEXF 1.2 with \code{viz} attributes & Gephi, with positions, colors and sizes \\
+\code{.graphml} & GraphML & yEd, Cytoscape, igraph, R \\
+\code{.gml} & GML & older network tools \\
+\code{.cyjs} & Cytoscape JSON with positions & Cytoscape and Cytoscape.js \\
+\code{.json} & NetworkX node-link JSON & web pages, D3 \\
+\code{.dot} & Graphviz & typeset drawings \\
+\code{.net} & Pajek & Pajek, older tools \\
+\code{.csv}, \code{.xlsx} & node and edge tables & spreadsheets, databases \\
+\bottomrule\end{tabularx}}
+\end{table}
+
+\section{Interactive figures}\label{sec:interop:interactive}
+
+The static views of the book are Matplotlib figures, which suit print and reports. For exploration, \code{spmviz.interactive} returns plotly figures: zoomable sunbursts, icicles and treemaps of the prefix tree, Sankey diagrams, and NBVFS maps and other networks with hover information on every node. \code{fig.write\_html(path)} writes a standalone page. \code{interactive.to\_pyvis} reproduces the draggable physics view of the original NBVFS scripts \cite{nbvfs:code}. In the online documentation every example runs as a Jupyter notebook, so the interactive figures can be explored there as well.
+
+\pysnippet{examples/07_applications/plot_04_interactive.py}{interactive}
+
+\begin{summarybox}{Interoperability}
+\begin{itemize}[leftmargin=*]
+\item Event tables, wide tables, strings, SPMF, XES and pm4py logs become a \code{SequenceDatabase}.
+\item The \code{prefixspan}, \code{seq2pat} and \code{gsppy} packages and SPMF can replace the built-in miners; their results are \code{PatternSet}s.
+\item Patterns go to pandas, CSV, Excel, JSON and SPMF; graphs to GEXF, GraphML, Cytoscape JSON and six other formats, with all attributes and positions.
+\item Interactive plotly and pyvis versions exist for trees, flows and maps.
+\end{itemize}
+\end{summarybox}

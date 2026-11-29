@@ -1,0 +1,88 @@
+\chapter{Introduction}\label{ch:intro}
+\begin{roadmap}
+This chapter explains why frequent sequences need visualization, which questions the different views answer, and how an analysis proceeds from an event log to a picture that can be interpreted and shared. It introduces the network-based visualization of frequent sequences that gave rise to the book, the \code{spmviz} package, and a first session with it. The theory starts in \cref{ch:found}.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:intro:problem}
+
+An event log records what happened, in which order, and to whom: the pages a visitor opened, the alarms a plant raised and the actions its operators took, the activities of a day. Grouping the events by case (a session, a trace, a day) gives a database of sequences. Sequential pattern mining, introduced by Agrawal and Srikant \cite{agrawal:1995:spm}, finds the sequences of events that occur, in this order but not necessarily consecutively, in at least a given share of the cases. Thirty years of research have made the mining fast \cite{srikant:1996:gsp,pei:2004:prefixspan,zaki:2001:spade,ayres:2002:spam,fournier:2014:cmspam} and have produced condensed representations, constraints and interestingness measures \cite{mooney:2013:survey,fournier:2017:survey}.
+
+The output of a mining run is a list of patterns with their supports, and the list is long. The four short sequences of the PrefixSpan paper already contain 53 frequent sequences at a support threshold of one half (\cref{sec:found:examples}), and a real log yields hundreds at the thresholds that analysts use. The list is also redundant: every subsequence of a frequent sequence is frequent, so a single long pattern appears together with all of its prefixes and many of its subsequences. A table of patterns answers the question \emph{is this sequence frequent?}, but not the questions an analyst actually has. Where does the process branch? Which sequences grow out of which? Which patterns describe the same sub-process? How do two groups of cases differ? What is likely to happen next?
+
+Visualization addresses these questions by exploiting the structure that the patterns share. Frequent sequences form a tree under extension, they inherit their supports from each other, they are supported by overlapping sets of cases, and they can be laid back onto the sequences they were mined from. Each of these relations suggests a family of views, and the literature of visual analytics \cite{guo:2022:survey,yeshchenko:2024:survey,jentner:2019:patterns}, process mining \cite{vanderaalst:2016:pm} and social-science sequence analysis \cite{gabadinho:2011:traminer,brzinsky:2014:graphical} has developed them largely independently of each other. The network-based visualization of frequent sequences (NBVFS) of Bántay and Abonyi \cite{bantay:2024:nbvfs} adds three views that make the relations between the frequent sequences themselves visible: a weighted network of extensions and two maps that place similar sequences close to each other. \Cref{fig:intro:workflow} shows how the pieces fit together.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=5mm and 6mm, every node/.style={font=\small}]
+  \node[data, text width=25mm] (log) {event log\\ case, activity, time};
+  \node[block, right=of log, text width=25mm] (db) {sequence\\ database $\Ds$};
+  \node[block, right=of db, text width=25mm] (mine) {mining with\\ constraints\\ (Ch.~\ref{ch:found})};
+  \node[block, right=of mine, text width=25mm] (ps) {pattern set $\Fs$:\\ closed, maximal,\\ top-$k$, rules};
+  \node[result, below=10mm of ps, text width=25mm] (net) {networks and maps\\ NBVFS (Ch.~\ref{ch:nbvfs})};
+  \node[result, left=of net, text width=25mm] (tree) {trees and flows\\ (Ch.~\ref{ch:trees}, \ref{ch:flows})};
+  \node[result, left=of tree, text width=25mm] (mat) {matrices, sets,\\ landscapes\\ (Ch.~\ref{ch:maps})};
+  \node[result, left=of mat, text width=25mm] (seqv) {sequence views,\\ summaries\\ (Ch.~\ref{ch:sequences})};
+  \node[data, below=10mm of seqv, text width=25mm] (exp) {export: NetworkX,\\ GEXF, GraphML,\\ SPMF, pandas};
+  \node[block, right=of exp, text width=25mm] (int) {interpretation:\\ sub-processes,\\ branching points};
+  \node[block, right=of int, text width=25mm] (act) {action: prediction,\\ alarm suppression,\\ redesign};
+  \draw[arrow] (log) -- (db);
+  \draw[arrow] (db) -- (mine);
+  \draw[arrow] (mine) -- (ps);
+  \draw[arrow] (ps) -- (net);
+  \draw[arrow] (db.south) to[out=-90,in=90] (seqv.north);
+  \draw[arrow] (db.south) to[out=-90,in=90] (tree.north);
+  \draw[arrow] (net) -- (tree); \draw[arrow] (tree) -- (mat); \draw[arrow] (mat) -- (seqv);
+  \draw[arrow] (seqv) -- (exp);
+  \draw[arrow] (exp) -- (int);
+  \draw[arrow] (int) -- (act);
+  \node[note, above=1mm of db] {Chapter~\ref{ch:interop}};
+  \node[note, above=1mm of ps] {Chapter~\ref{ch:found}};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[From an event log to an interpretable picture.]{From an event log to an interpretable picture. The log becomes a sequence database; mining with constraints gives a pattern set, which can be condensed further. Some views summarize the raw sequences directly (sunbursts, Sankey diagrams, index plots), others draw the pattern set (networks, maps, lattices), and several do both (sequence index plots with pattern occurrences). Every view exports its data, so the analysis can continue in other tools.}
+\label{fig:intro:workflow}
+\end{figure}
+
+\section{What visualization can and cannot tell}\label{sec:intro:scope}
+
+The views of this book are descriptive. They show which sequences are frequent and how the frequent sequences relate to each other, but frequency is not causality, and a frequent sequence of two alarms does not prove that the first causes the second. Three further limits should be kept in mind.
+
+First, every view depends on the mining parameters. The support threshold, the gap and span constraints and the maximum length decide which patterns exist at all, and a pattern absent from a picture may only be absent from the pattern set. \Cref{ch:found} shows how quickly the number of patterns changes with the threshold and the gap, and each example of the book ends with such a parameter study. Second, many views aggregate. A Sankey diagram or a directly-follows graph keeps only consecutive pairs and forgets the history; a sunburst keeps the history but only from the start of the sequence. The higher-order networks of \cref{ch:flows} and the word trees of \cref{ch:trees} relax these limitations, and the network-based maps of \cref{ch:nbvfs} keep the patterns themselves as the objects of the picture. Third, maps obtained by multidimensional scaling distort distances. Their stress, reported by the package with every map, tells how much \cite{borg:2005:mds}.
+
+\section{The toolbox}\label{sec:intro:toolbox}
+
+\code{spmviz} is a pure Python package built on NumPy, SciPy, pandas, NetworkX and Matplotlib \cite{harris:2020:numpy,virtanen:2020:scipy,hagberg:2008:networkx,hunter:2007:matplotlib}. Its modules follow the workflow of \cref{fig:intro:workflow}:
+
+\begin{itemize}
+\item \emph{data}: \code{SequenceDatabase} reads event tables, SPMF files, XES logs and pm4py objects, and \code{PatternSet} holds patterns with their supports and supporting sequences (\code{spmviz.data}, \code{spmviz.patterns}, \code{spmviz.io});
+\item \emph{mining}: PrefixSpan, SPAM, CM-SPAM, SPADE and GSP with gap, span and time constraints, closed, maximal and generator patterns, top-$k$ mining, sequential rules, episodes, and adapters to the \code{prefixspan}, \code{seq2pat} and \code{gsppy} packages and to SPMF \cite{prefixspan:py,wang:2022:seq2pat,gsppy:py,fournier:2016:spmf} (\code{spmviz.mining}, \code{spmviz.backends});
+\item \emph{structure}: measures, similarities, extension networks, prefix trees, transition graphs, higher-order networks, communities, embeddings, MDL summaries and next-event prediction (\code{spmviz.measures}, \code{spmviz.networks}, \code{spmviz.embedding}, \code{spmviz.summary}, \code{spmviz.predict});
+\item \emph{views}: the \code{NBVFS} estimator, nearly forty static views in \code{spmviz.viz} and interactive twins in \code{spmviz.interactive}.
+\end{itemize}
+
+\noindent The package bundles the two real logs of the NBVFS paper, the anonymized alarm log of an alkylation plant and a click-stream excerpt of the BPI Challenge 2016 \cite{bpic:2016}, small textbook databases, a public-domain melody collection and a chess-opening book, generators of synthetic data with known structure, and a downloader for the benchmark databases distributed with SPMF.
+
+\section{A first session}\label{sec:intro:session}
+
+The click-stream of the NBVFS paper serves as the running example of the book: 343 sessions of applicants for unemployment benefit on the portal of the Dutch Employee Insurance Agency, over 14 services coded 0--13. Mining it as in the paper and drawing the extension network of the sessions that start with service 2 (\ev{Hours worked}) takes four lines:
+
+\begin{lstlisting}
+import spmviz as sv
+
+db = sv.datasets.load_clickstream()                       # 343 sessions, 14 services
+ps = sv.mine(db, min_support=0.01, max_gap=1, max_length=10)
+print(ps)                     # PatternSet(n_patterns=241, algorithm='cmspam', ...)
+wn = sv.NBVFS("wn", start_items=[2]).fit(ps)               # weighted extension network
+wn.plot()                                                  # wn.graph_ is a networkx.DiGraph
+sv.predict_next(ps, [0, 1])   # after "Your last employer -> The dismissal": The dismissal (0.45), ...
+\end{lstlisting}
+
+\noindent The pattern set keeps every pattern with its support and the identifiers of its supporting sequences; it can be filtered, condensed (\code{ps.closed()} leaves 219 of the 241 patterns, \code{ps.maximal()} 53), turned into a table (\code{ps.to\_frame()}) or a graph (\code{ps.to\_networkx()}), and drawn by every view of the book.
+
+\section{How the book is organized}\label{sec:intro:organization}
+
+\Cref{ch:found} defines sequences, containment, support and constraints, the condensed representations of a pattern set, the extension tree and its confidences, and the five mining algorithms of the package. \Cref{ch:map} surveys the visualizations of frequent sequences proposed in the literature and arranges them by the relation they draw and the question they answer. \Cref{ch:nbvfs} develops the network-based views of Bántay and Abonyi and extends them with fused similarities and community-based segmentation. \Cref{ch:trees} presents trees of prefixes and patterns, among them two new views, the continuation-entropy tree and the contrast sunburst. \Cref{ch:flows} covers flows and transitions, from Sankey diagrams to pattern-induced higher-order networks. \Cref{ch:maps} treats matrices, maps and set views, including pattern landscapes. \Cref{ch:sequences} returns to the sequences themselves: index plots, chronograms, dotted charts, sequence logos, arc diagrams, episodes and summaries by the minimum description length principle. \Cref{ch:interop} shows how data enter and results leave the package, and \cref{ch:apps} reports benchmarks and two case studies. \Cref{app:api} lists the application programming interface, \cref{app:migration} maps the scripts of the original paper to the package, and \cref{app:examples} catalogues the example scripts.
+
+\section{Further reading}\label{sec:intro:reading}
+
+The surveys of Mooney and Roddick \cite{mooney:2013:survey} and of Fournier-Viger and co-authors \cite{fournier:2017:survey} cover the algorithms of sequential pattern mining. Guo and co-authors \cite{guo:2022:survey} and Yeshchenko and Mendling \cite{yeshchenko:2024:survey} survey the visual analysis of event sequences, and Jentner and Keim \cite{jentner:2019:patterns} the visualization of patterns. Van der Aalst's textbook \cite{vanderaalst:2016:pm} is the standard reference of process mining, and Gabadinho and co-authors \cite{gabadinho:2011:traminer} describe the sequence-analysis tradition of the social sciences and its R package TraMineR.

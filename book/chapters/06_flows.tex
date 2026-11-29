@@ -1,0 +1,106 @@
+\chapter{Flows and transitions}\label{ch:flows}
+\begin{roadmap}
+Flow views follow the cases from step to step. This chapter covers the Sankey diagram, the directly-follows graph and its matrix forms, MatrixWave and the chord diagram, all of which aggregate consecutive steps. It then introduces two views that connect flows with frequent sequences: the growth Sankey, which shows how support splits when frequent sequences grow, and the pattern-induced higher-order network, which keeps the history of a step only where frequent sequences show that the history matters.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:flows:problem}
+
+Trees keep the whole history of every prefix, and their size grows with it. Flow views make the opposite choice: they keep only what happens between two consecutive steps, at a given position (Sankey diagrams, MatrixWave) or anywhere in the sequences (directly-follows graphs, chord diagrams). The aggregation makes them compact and familiar --- the directly-follows graph is the standard first view of process mining \cite{vanderaalst:2016:pm} --- but it also makes them forget: a directly-follows graph cannot tell whether visitors who reach checkout came from the cart or from a saved basket, because both paths share the same edges. Frequent sequences carry exactly this missing information, and the two new views of the chapter use them to put the history back where it matters.
+
+\section{Theory}\label{sec:flows:theory}
+
+\subsection{Sankey diagrams}\label{sec:flows:sankey}
+
+A Sankey or alluvial diagram has one column per step $t=1,\dots,T$. Column $t$ stacks the events found at position $t$ of the sequences, with heights proportional to their counts; a ribbon from event $a$ in column $t$ to event $b$ in column $t+1$ carries the sequences that have $a$ at position $t$ and $b$ at position $t+1$, and a terminal box collects the sequences that end at step $t$ \cite{riehmann:2005:sankey}. Frequence used the diagram for frequent event sequences of patients \cite{perer:2014:frequence}, and DecisionFlow made it scale to thousands of event types by merging \cite{gotz:2014:decisionflow}. To stay readable, each column keeps its $k$ most frequent events and merges the others into \ev{other}. With an \emph{anchor} pattern $\alpha$, the positions are counted from the end of the first occurrence of $\alpha$, so the diagram shows what happens after $\alpha$.
+
+\subsection{Directly-follows graphs and transition matrices}\label{sec:flows:dfg}
+
+The \emph{directly-follows graph} (DFG) has the events as nodes and an edge $a\to b$ weighted by the number of times $b$ directly follows $a$ anywhere in the sequences; artificial start and end nodes mark the first and last events. Normalizing every row gives the transition probabilities $P(b\mid a)$ of a first-order Markov chain, and the same numbers drawn as a heat map form the \emph{transition matrix}. Node-link drawings of dense DFGs become unreadable; filtering the edges by frequency is the usual remedy, and matrices are the better choice when many events are connected \cite{ghoniem:2004:matrix}. MatrixWave \cite{zhao:2015:matrixwave} splits the transition matrix by position: one matrix for the transitions from step 1 to step 2, one from step 2 to step 3, and so on, arranged in a chain. A \emph{chord diagram} arranges the events on a circle and draws a ribbon from the arc of $a$ to the arc of $b$ for every transition \cite{krzywinski:2009:circos}; it shows loops and reciprocal flows well.
+
+\subsection{The growth Sankey}\label{sec:flows:growth}
+
+The extension tree of \cref{sec:found:tree} can be drawn as a flow as well. In the \emph{growth Sankey}, column $k$ holds frequent sequences of length $k$, a ribbon from $\pa(\varphi)$ to $\varphi$ carries $\supp(\varphi)$, and the rest of the support of a parent, $\supp(\pa(\varphi))-\sum\supp(\varphi)$ over its drawn children, flows to a \ev{stop} box. Each column keeps the $k$ most supported children of every drawn parent. The diagram reads like a funnel of frequent sequences: it shows at a glance which continuations keep most of the support and how quickly the support of a start event thins out with length. The flow is exact when the children exclude each other, as in a prefix tree. When gaps are allowed, a case can continue a pattern in several ways and support several children, and the ribbons leaving a node can then carry more than the node itself --- a visible reminder that frequent sequences, unlike prefixes, overlap.
+
+\subsection{Pattern-induced higher-order networks}\label{sec:flows:hon}
+
+A first-order network assumes that the next step depends on the current step only. Rosvall and co-authors showed that this assumption distorts the flows and communities of many real networks, and that second-order models correct them \cite{rosvall:2014:memory}. Xu, Wickramarathne and Chawla went further and let each node keep as much history as the data justify \cite{xu:2016:hon}. Their BuildHON algorithm compares, for every context $h=\seq{e_{i-k+1}\cdots e_i}$ of order $k$, the distribution of the next event $P(\cdot\mid h)$ with the distribution $P(\cdot\mid h')$ of the shorter context $h'$ that drops the oldest event, and keeps $h$ as a separate node when the Kullback--Leibler divergence exceeds a threshold that falls with the support of the context,
+\begin{equation}
+D_{\mathrm{KL}}\bigl(P(\cdot\mid h)\,\|\,P(\cdot\mid h')\bigr)=\sum_{e}P(e\mid h)\log_2\frac{P(e\mid h)}{P(e\mid h')}\;>\;\frac{k}{\log_2\bigl(1+\supp(h)\bigr)}.
+\label{eq:flows:hon}
+\end{equation}
+A context is examined only if its support reaches a minimum, which makes the contexts contiguous frequent sequences; the kept contexts are those frequent sequences whose continuation cannot be told from their last event alone. They become \emph{memory nodes}: \ev{work|commute} is the event \ev{work} reached after \ev{commute}. Every edge of the network leads to the node of the longest kept context of its target, so a walk on the network remembers exactly as much history as the frequent sequences require. We call the result a \emph{pattern-induced} higher-order network. It is the flow-view counterpart of the continuation-entropy tree of \cref{sec:trees:entropy}: the entropy tree marks where the next step is uncertain, the higher-order network where the history changes it.
+
+\begin{algobox}{Pattern-induced higher-order network}{flows:hon}
+\begin{algorithm}[H]
+\KwIn{database $\Ds$, maximum order $K$, minimum context support $\supp_{\min}$}
+\KwOut{a directed graph with first-order and memory nodes}
+count, for every contiguous context $h$ of order $\le K$, the events that follow it\;
+keep every single event as a first-order node\;
+\ForEach{kept context $h'$ and every one-event-older context $h$ that ends with $h'$}{
+  \If{$\supp(h)\ge\supp_{\min}$ and \cref{eq:flows:hon} holds}{keep $h$ as a memory node and examine its own older contexts against $h$}
+  \lElse{examine the older contexts of $h$ against $h'$}
+}
+\ForEach{kept context $h$ and event $e$ that follows it}{add an edge from the node of $h$ to the node of the longest kept suffix of $h\,e$}
+\end{algorithm}
+\end{algobox}
+
+\begin{summarybox}{Flows and transitions}
+\begin{itemize}[leftmargin=*]
+\item Sankey diagrams follow the cases step by step; an anchor shows what happens after a pattern.
+\item The directly-follows graph, the transition matrix, MatrixWave and the chord diagram aggregate consecutive pairs; they are compact but forget the history.
+\item The growth Sankey draws how the support of frequent sequences splits as they grow.
+\item The pattern-induced higher-order network keeps memory nodes exactly where frequent sequences change the next step significantly.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in spmviz}\label{sec:flows:using}
+
+\code{plot\_sankey(db, max\_steps, top, anchor)} draws the Sankey diagram, \code{plot\_transition\_graph}, \code{plot\_transition\_matrix} and \code{plot\_matrixwave} the first-order views, \code{plot\_chord} the chord diagram and \code{plot\_growth\_sankey(ps)} the growth Sankey. \code{networks.transition\_graph(db)} returns the DFG as a NetworkX \code{DiGraph} with \code{count}, \code{probability} and \code{n\_sequences} on the edges; \code{networks.higher\_order\_network(db, max\_order, min\_support, threshold)} returns the higher-order network with the attributes \code{item}, \code{history}, \code{order}, \code{count} and \code{entropy} on the nodes, and \code{plot\_hon} draws it. \code{interactive.sankey\_figure} gives an interactive Sankey diagram.
+
+\section{Examples}\label{sec:flows:examples}
+
+\paragraph{Sankey diagrams of a web shop.} \Cref{fig:flows:ex1a} follows the thousand synthetic journeys of \cref{ch:trees} through five steps; \cref{fig:flows:ex1b} anchors the diagram at the first visit to the cart and shows the four steps after it, and \cref{fig:flows:ex1c} compares three and eight pages per column.
+
+\pysnippet{examples/04_flows/plot_01_sankey.py}{sankey}
+
+\exfig[\textwidth]{04_flows/plot_01_sankey_1}{Sankey diagram of a thousand web-shop journeys, six pages per step; white boxes collect the visitors who leave.}{flows:ex1a}
+
+\exfig[0.85\textwidth]{04_flows/plot_01_sankey_2}{The four steps after the first visit to the cart (anchored Sankey diagram).}{flows:ex1b}
+
+\exfig[\textwidth]{04_flows/plot_01_sankey_3}{Three and eight pages per step: the merged \ev{other} band shrinks, the diagram grows busier.}{flows:ex1c}
+
+\paragraph{Directly-follows graph, matrix and MatrixWave.} \Cref{fig:flows:ex2a} is the DFG of the shop with its 24 strongest transitions; the edge from \ev{product} to \ev{cart} counts 273 transitions in 254 journeys, 29\% of all transitions out of product pages. \Cref{fig:flows:ex2b} shows the full transition matrix, \cref{fig:flows:ex2c} the MatrixWave of the first three steps, and \cref{fig:flows:ex2d} the effect of the frequency filter.
+
+\pysnippet{examples/04_flows/plot_02_transition_graph.py}{dfg}
+
+\exfig[0.8\textwidth]{04_flows/plot_02_transition_graph_1}{The directly-follows graph of the web shop with its 24 strongest transitions; the two white nodes mark the start and the end of the journeys.}{flows:ex2a}
+
+\exfig[0.62\textwidth]{04_flows/plot_02_transition_graph_2}{The row-normalized transition matrix of the web shop.}{flows:ex2b}
+
+\exfig[\textwidth]{04_flows/plot_02_transition_graph_3}{MatrixWave: one transition matrix per step, for the first three steps.}{flows:ex2c}
+
+\exfig[\textwidth]{04_flows/plot_02_transition_graph_4}{The ten and the forty strongest transitions.}{flows:ex2d}
+
+\paragraph{Chord diagrams of a day.} The chord diagram of the daily routines (\cref{fig:flows:ex3a}) shows the loops of a day at a glance; one chord per persona (\cref{fig:flows:ex3b}) shows how differently the three kinds of people move between their activities.
+
+\pysnippet{examples/04_flows/plot_03_chord.py}{chord}
+
+\exfig[0.6\textwidth]{04_flows/plot_03_chord_1}{The chord diagram of the transitions of three hundred days, ribbons colored by their source activity.}{flows:ex3a}
+
+\exfig[\textwidth]{04_flows/plot_03_chord_2}{One chord diagram per persona: commuters, remote workers and early birds.}{flows:ex3b}
+
+\paragraph{Growth Sankey.} \Cref{fig:flows:ex4a} draws how the support of the frequent sequences that start with \ev{wake up} splits as they grow, three children per node; \cref{fig:flows:ex4b} does the same for \ev{work} and \ev{lunch}.
+
+\pysnippet{examples/04_flows/plot_04_growth_sankey.py}{growth}
+
+\exfig[0.85\textwidth]{04_flows/plot_04_growth_sankey_1}{The growth Sankey of the frequent sequences that start with \ev{wake up}: columns are lengths, ribbons carry supports, \ev{stop} collects the support not continued by a drawn child.}{flows:ex4a}
+
+\exfig[0.85\textwidth]{04_flows/plot_04_growth_sankey_2}{The growth Sankey of two start activities, \ev{work} and \ev{lunch}.}{flows:ex4b}
+
+\paragraph{When history matters.} In the daily routines the next activity after \ev{work} depends on how work was reached. After the morning commute, 43\% of the transitions go to lunch and 43\% to a meeting; after lunch, 80\% go to the commute home. The higher-order network of \cref{fig:flows:ex5a} keeps 30 memory nodes, among them \ev{work|commute} and \ev{work|lunch}. The web-shop journeys are generated from first-order transition probabilities (one set for mobile and one for desktop visitors), and no memory node survives the test (\cref{fig:flows:ex5b}). The threshold of \cref{eq:flows:hon} adapts to the support; fixed thresholds of 0.1, 0.5 and 1 bit keep 52, 30 and 18 memory nodes in the daily routines.
+
+\pysnippet{examples/04_flows/plot_05_higher_order_network.py}{hon}
+
+\exfig[0.85\textwidth]{04_flows/plot_05_higher_order_network_1}{The pattern-induced higher-order network of the daily routines: 19 activities and 30 memory nodes (ringed), such as \ev{work|commute}.}{flows:ex5a}
+
+\exfig[0.62\textwidth]{04_flows/plot_05_higher_order_network_2}{The higher-order network of the web-shop journeys: the first-order generator leaves no memory node.}{flows:ex5b}

@@ -1,0 +1,39 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Mining and\\Visualizing Frequent\\Sequences in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}The {\usefont{T1}{IBMPlexMono-TLF}{m}{n}spmviz} toolbox\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}J\'anos Abonyi\\L\'aszl\'o B\'antay\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Mining and Visualizing Frequent Sequences in Python. The \texttt{spmviz} toolbox}\\
+J\'anos Abonyi, L\'aszl\'o B\'antay\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 J\'anos Abonyi, L\'aszl\'o B\'antay. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{spmviz} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/spmviz}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/spmviz}\\
+Installation: \texttt{pip install spmviz}
+
+\bigskip
+\noindent The package extends the network-based visualization of frequent sequences of Bántay and Abonyi (PLOS ONE 19(5): e0301262, 2024). The bundled click-stream is an excerpt of the BPI Challenge 2016 data of the Dutch Employee Insurance Agency (UWV), the alarm log an anonymized log of an industrial alkylation plant published with the paper. The research summarized in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows the opening book of the chess example as a radial extension tree computed with \texttt{spmviz}: each ring is a ply, each branch a frequent move sequence, line widths proportional to the number of games.
+\par}

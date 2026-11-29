@@ -1,0 +1,101 @@
+\chapter{Matrices, maps and sets}\label{ch:maps}
+\begin{roadmap}
+A pattern set has more structure than its extension tree: patterns are supported by overlapping sets of cases, they can be split into rules, they are ordered by containment, and they can be scored by interestingness measures. This chapter draws these structures as matrices (incidence, similarity, grouped rules), as points in the plane of two measures, as a terrain of pattern families, as a lattice, and as intersections of supporting sets. The pattern landscape is new.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:maps:problem}
+
+The network-based maps of \cref{ch:nbvfs} compress the similarities of the patterns into two coordinates, and the compression costs accuracy. The matrices behind them can be drawn directly: the pattern--sequence incidence matrix, a pattern--pattern similarity matrix, or a matrix of rules. Matrix views do not overlap and scale to dense relations \cite{ghoniem:2004:matrix}, but their message depends entirely on the order of the rows and columns, the problem of \emph{seriation} \cite{behrisch:2016:reordering}. Other questions call for other pictures. Which patterns are interesting rather than merely frequent is a question about measures, best answered by a scatter plot \cite{stolper:2014:progressive}; which patterns contain which is a question about an order, answered by a Hasse diagram; which patterns occur in the same cases is a question about sets, answered by an UpSet plot \cite{lex:2014:upset}.
+
+\section{Theory}\label{sec:maps:theory}
+
+\subsection{Incidence and similarity matrices}\label{sec:maps:matrices}
+
+The incidence matrix $\mT\in\{0,1\}^{P\times N}$ of \cref{sec:nbvfs:tm} has a row per pattern and a column per sequence. Its rows are ordered by the leaf order of a hierarchical clustering of the patterns (average linkage on $\mathbf{1}-\mS$ with the Jaccard similarity $\mS$, with optimal leaf ordering), its columns by the first pattern that each sequence supports. Blocks of the seriated matrix are groups of patterns supported by the same sequences; a row that spans several blocks is a pattern shared by several groups. The square similarity matrix $\mS$, seriated in the same way and shown with its dendrogram, displays the same groups without the sequences. Any similarity of the book can be used: transaction (Jaccard of supports), confidence (\cref{eq:nbvfs:closure}), content (longest common subsequence) or a fused one.
+
+\subsection{Sequential rules and the grouped matrix}\label{sec:maps:rules}
+
+Splitting a pattern $\varphi=\seq{\varphi_1\cdots\varphi_m}$ between two of its elements gives a \emph{sequential rule} $\alpha\Rightarrow\beta$ with antecedent $\alpha=\seq{\varphi_1\cdots\varphi_q}$ and consequent $\beta=\seq{\varphi_{q+1}\cdots\varphi_m}$. Its confidence and lift are
+\begin{equation}
+\conf(\alpha\Rightarrow\beta)=\frac{\supp(\varphi)}{\supp(\alpha)},\qquad
+\operatorname{lift}(\alpha\Rightarrow\beta)=\frac{\conf(\alpha\Rightarrow\beta)\,N}{\supp(\beta)}:
+\label{eq:maps:rules}
+\end{equation}
+the share of the cases containing $\alpha$ in which $\beta$ follows, and the ratio of this share to the frequency of $\beta$ alone. Rules of this kind, read from frequent sequences, have been used for sequence prediction \cite{fournier:2012:rules} and for alarm suppression \cite{dorgo:2018:suppression}. The grouped matrix of Hahsler and Karpienko puts antecedents in the columns and consequents in the rows of a balloon plot, balloon area proportional to the support and color to a measure \cite{hahsler:2017:grouped,hahsler:2017:arulesviz}; \code{spmviz} orders both axes by the total support of their rules, so that the strongest rules gather in the upper left corner.
+
+\subsection{Measure scatter plots}\label{sec:maps:scatter}
+
+Every pattern is a point in the plane of two measures --- relative support and confidence, confidence and lift, support and length --- and a thin line joins each pattern to its parent, so that the extension tree is still visible \cite{stolper:2014:progressive}. Frequent but unsurprising patterns sit at the right, rare but confident ones at the top left; lift separates real dependencies from coincidences of frequent events. Color can show the start event, the length or a group contrast.
+
+\subsection{Pattern landscapes}\label{sec:maps:landscape}
+
+Maps of several hundred patterns are crowded, and the eye looks for regions rather than points. The \emph{pattern landscape} turns a map into a terrain. Given coordinates $\mathbf{y}_i$ of the patterns, from the transaction map for instance, it draws the support-weighted Gaussian kernel density
+\begin{equation}
+f(\mathbf{y})=\frac{\sum_i\supp(\varphi_i)\,K_h(\mathbf{y}-\mathbf{y}_i)}{\sum_i\supp(\varphi_i)},
+\label{eq:maps:landscape}
+\end{equation}
+as contour levels, with the bandwidth $h$ chosen by Scott's rule or by the analyst. Families of frequent patterns that occur in the same cases become mountains, isolated combinations remain in the plains, and every peak is named after the most supported long pattern near it. The landscape inherits the distortions of the map below it but makes its clusters and their weight visible at once.
+
+\subsection{Lattices and set views}\label{sec:maps:sets}
+
+Containment orders the frequent sequences. Their \emph{Hasse diagram} has an edge $\varphi\to\psi$ whenever $\psi$ has one item more than $\varphi$ and contains it, wherever the item is inserted; drawn with one row per length and the closed patterns ringed, it shows how the pattern set is built from short patterns and where the support stops changing. The lattice is denser than the extension tree, in which every pattern has a single parent, so it is drawn for a few levels and the most supported patterns of each.
+
+The supporting sets $T_i$ of the patterns can also be compared as sets. The \emph{UpSet} plot \cite{lex:2014:upset} lists the intersections of the supporting sets of a few patterns as rows of a dot matrix, with a bar for the number of sequences in each exact intersection and a bar for the support of each pattern. It answers a question that no map answers exactly: in how many cases do these patterns occur \emph{together}, and in how many alone?
+
+\begin{summarybox}{Matrices, maps and sets}
+\begin{itemize}[leftmargin=*]
+\item Seriated incidence and similarity matrices show groups of patterns supported by the same cases.
+\item The grouped rule matrix draws antecedents against consequents, with support and lift or confidence.
+\item Measure scatter plots separate interesting patterns from merely frequent ones.
+\item Pattern landscapes turn a map into a terrain of pattern families.
+\item The lattice shows the containment order, the UpSet plot the overlaps of the supporting sets.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in spmviz}\label{sec:maps:using}
+
+\code{plot\_incidence(ps)} and \code{plot\_similarity\_matrix(ps, similarity)} draw the seriated matrices, \code{seriate(S)} returns the order; \code{ps.incidence()} is the sparse matrix $\mT$ and \code{networks.similarity\_matrix(ps, name)} any of the similarities. \code{ps.rules(min\_confidence)} (or \code{sequential\_rules}) returns the rules as a data frame with confidence and lift, and \code{plot\_rules\_matrix(rules)} draws the grouped matrix. \code{measures.pattern\_measures(ps)} computes support, confidence, cumulative confidence, lift, leverage, number of children and, optionally, entropy and timing for every pattern, and \code{plot\_pattern\_scatter(ps, x, y)} draws any two of them. \code{plot\_landscape(ps, similarity)} draws the landscape (\code{embedding.landscape} returns the density grid); \code{plot\_lattice} and \code{plot\_upset} draw the set views, and \code{networks.pattern\_lattice} returns the Hasse diagram as a graph.
+
+\section{Examples}\label{sec:maps:examples}
+
+\paragraph{Matrices of the alarm floods.} \Cref{fig:maps:ex1a} is the seriated incidence matrix of the 40 most supported frequent sequences of the synthetic alarm floods of \cref{sec:nbvfs:examples}: the four cascades appear as four blocks of rows supported by largely disjoint sets of floods; the floods with two cascades link the blocks. The seriated transaction similarity (\cref{fig:maps:ex1b}) shows the same blocks; the content similarity (\cref{fig:maps:ex1c}) groups patterns by their events rather than by their cases.
+
+\pysnippet{examples/05_maps/plot_01_incidence_similarity.py}{incidence}
+
+\exfig[0.85\textwidth]{05_maps/plot_01_incidence_similarity_1}{Seriated pattern--sequence incidence matrix of the synthetic alarm floods: four blocks, four cascades.}{maps:ex1a}
+
+\exfig[0.75\textwidth]{05_maps/plot_01_incidence_similarity_2}{The seriated transaction similarity of the 40 patterns with its dendrogram.}{maps:ex1b}
+
+\exfig[0.75\textwidth]{05_maps/plot_01_incidence_similarity_3}{The seriated content similarity (longest common subsequence) of the same patterns.}{maps:ex1c}
+
+\paragraph{Rules.} The rules of confidence at least 0.6 of the alarm floods (\cref{fig:maps:ex2a}) pair every alarm with the operator action that ends its cascade: $\ev{P-LOWFLOW}\Rightarrow\ev{OP-PUMPSTART}$ has confidence 1 and lift 2.99, $\ev{K-SURGE}\Rightarrow\ev{OP-LOADDOWN}$ confidence 1 and lift 3.0. \Cref{fig:maps:ex2b} colors the same balloons by confidence.
+
+\pysnippet{examples/05_maps/plot_02_rules_matrix.py}{rules}
+
+\exfig[0.85\textwidth]{05_maps/plot_02_rules_matrix_1}{Grouped matrix of the sequential rules of the alarm floods: antecedents in columns, consequents in rows, balloon area = support, color = lift.}{maps:ex2a}
+
+\exfig[0.85\textwidth]{05_maps/plot_02_rules_matrix_2}{The same rules colored by confidence.}{maps:ex2b}
+
+\paragraph{Interesting patterns of the click-stream.} \Cref{fig:maps:ex3a} places the 241 frequent sequences of the click-stream in the plane of relative support and confidence; \cref{fig:maps:ex3b} in the plane of confidence and lift. The patterns with the highest lift are repetitions of \ev{Your situation} and the pair $\seq{\ev{The labor market}\ \ev{Other information}}$: rare services that, once visited, are visited again or followed by a specific next one.
+
+\pysnippet{examples/05_maps/plot_03_measure_scatter.py}{scatter}
+
+\exfig[0.75\textwidth]{05_maps/plot_03_measure_scatter_1}{The click-stream patterns by relative support and confidence; grey lines join every pattern to its parent.}{maps:ex3a}
+
+\exfig[0.75\textwidth]{05_maps/plot_03_measure_scatter_2}{The click-stream patterns of length at least two by confidence and lift, colored by start event.}{maps:ex3b}
+
+\paragraph{A landscape.} The transaction map of the alarm floods becomes the landscape of \cref{fig:maps:ex4a}: four mountains named after their longest patterns, one per cascade. \Cref{fig:maps:ex4b} varies the bandwidth.
+
+\pysnippet{examples/05_maps/plot_04_landscape.py}{landscape}
+
+\exfig[0.62\textwidth]{05_maps/plot_04_landscape_1}{The pattern landscape of the synthetic alarm floods: support-weighted density of the transaction map, peaks named after their most supported long patterns.}{maps:ex4a}
+
+\exfig[\textwidth]{05_maps/plot_04_landscape_2}{Landscapes with bandwidths 0.15, 0.3 and 0.6.}{maps:ex4b}
+
+\paragraph{Lattice and UpSet.} \Cref{fig:maps:ex5a} is the containment lattice of the daily-routine patterns up to length four, nine patterns per level, closed patterns ringed. The UpSet plot of the seven most supported patterns of length at least two (\cref{fig:maps:ex5b}) shows how often they occur together in the same day.
+
+\pysnippet{examples/05_maps/plot_05_lattice_upset.py}{lattice}
+
+\exfig[\textwidth]{05_maps/plot_05_lattice_upset_1}{The containment lattice of the daily-routine patterns: one row per length, edges to one-item super-patterns, closed patterns ringed.}{maps:ex5a}
+
+\exfig[0.8\textwidth]{05_maps/plot_05_lattice_upset_2}{UpSet plot of the supporting days of the seven most supported patterns of length at least two.}{maps:ex5b}

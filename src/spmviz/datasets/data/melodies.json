@@ -1,0 +1,139 @@
+{
+ "Twinkle, Twinkle, Little Star": {
+  "origin": "French melody 'Ah! vous dirai-je, maman' (1761)",
+  "phrases": [
+   "C C G G A A G",
+   "F F E E D D C",
+   "G G F F E E D",
+   "G G F F E E D",
+   "C C G G A A G",
+   "F F E E D D C"
+  ]
+ },
+ "Ode to Joy": {
+  "origin": "L. van Beethoven, Symphony No. 9 (1824)",
+  "phrases": [
+   "E E F G G F E D",
+   "C C D E E D D",
+   "E E F G G F E D",
+   "C C D E D C C",
+   "D D E C D E F E C",
+   "D E F E D C D G3",
+   "E E F G G F E D",
+   "C C D E D C C"
+  ]
+ },
+ "Frère Jacques": {
+  "origin": "French traditional (18th century)",
+  "phrases": [
+   "C D E C",
+   "C D E C",
+   "E F G",
+   "E F G",
+   "G A G F E C",
+   "G A G F E C",
+   "C G3 C",
+   "C G3 C"
+  ]
+ },
+ "Mary Had a Little Lamb": {
+  "origin": "American traditional (1830s)",
+  "phrases": [
+   "E D C D E E E",
+   "D D D",
+   "E G G",
+   "E D C D E E E",
+   "E D D E D C"
+  ]
+ },
+ "Row, Row, Row Your Boat": {
+  "origin": "American traditional (1852)",
+  "phrases": [
+   "C C C D E",
+   "E D E F G",
+   "C5 C5 C5 G G G E E E C C C",
+   "G F E D C"
+  ]
+ },
+ "Jingle Bells": {
+  "origin": "J. L. Pierpont (1857), chorus",
+  "phrases": [
+   "E E E",
+   "E E E",
+   "E G C D E",
+   "F F F F F E E E E D D E D G",
+   "E E E",
+   "E E E",
+   "E G C D E",
+   "F F F F F E E E G G F D C"
+  ]
+ },
+ "London Bridge Is Falling Down": {
+  "origin": "English traditional",
+  "phrases": [
+   "G A G F E F G",
+   "D E F",
+   "E F G",
+   "G A G F E F G",
+   "D G E C"
+  ]
+ },
+ "Old MacDonald Had a Farm": {
+  "origin": "American traditional (printed 1917)",
+  "phrases": [
+   "G G G D E E D",
+   "B B A A G",
+   "D G G G D E E D",
+   "B B A A G"
+  ]
+ },
+ "Yankee Doodle": {
+  "origin": "American traditional (18th century)",
+  "phrases": [
+   "C C D E C E D G3",
+   "C C D E C B3",
+   "C C D E F E D C",
+   "B3 G3 A3 B3 C C"
+  ]
+ },
+ "Amazing Grace": {
+  "origin": "tune 'New Britain' (1829)",
+  "phrases": [
+   "G3 C E C E D C A3 G3",
+   "G3 C E C E D G",
+   "E G E G E C G3 A3 C A3 G3",
+   "G3 C E C E D C"
+  ]
+ },
+ "Brahms' Lullaby": {
+  "origin": "J. Brahms, Wiegenlied Op. 49 No. 4 (1868)",
+  "phrases": [
+   "E E G",
+   "E E G",
+   "E G C5 B A A G",
+   "D E F D",
+   "D E F",
+   "D F B A G B C5"
+  ]
+ },
+ "Hot Cross Buns": {
+  "origin": "English traditional",
+  "phrases": [
+   "E D C",
+   "E D C",
+   "C C C C D D D D",
+   "E D C"
+  ]
+ },
+ "Für Elise": {
+  "origin": "L. van Beethoven, Bagatelle WoO 59 (1810), opening",
+  "phrases": [
+   "E5 D#5 E5 D#5 E5 B D5 C5 A",
+   "C E A B",
+   "E G# B C5",
+   "E E5 D#5 E5 D#5 E5 B D5 C5 A",
+   "C E A B",
+   "E C5 B A"
+  ]
+ }
+}

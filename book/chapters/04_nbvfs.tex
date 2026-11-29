@@ -1,0 +1,142 @@
+\chapter{Network-based visualization of frequent sequences}\label{ch:nbvfs}
+\begin{roadmap}
+This chapter develops the three network-based views of frequent sequences proposed by Bántay and Abonyi \cite{bantay:2024:nbvfs}: the weighted extension network (NBVFS-WN), which shows how frequent sequences grow out of each other; the confidence-based map (NBVFS-CM), which places the sequences of the same scenario close together; and the transaction-based map (NBVFS-TM), which groups the sequences that occur in the same cases. It then answers two questions left open by the paper, how to combine the similarities and how to segment the pattern set, with a fused map and with communities that cut the log into sub-logs. The chapter closes with the reproduction of the paper on its two logs.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:nbvfs:problem}
+
+The operators of a chemical plant face alarm floods: dozens of alarms in minutes, some caused by others, interleaved with their own actions. Frequent sequences of alarms and actions can support them, by suppressing alarms that predictably follow others \cite{dorgo:2018:suppression}, by predicting the next alarm \cite{bantay:2023:alarm}, or by redesigning the operator interface \cite{bantay:2024:hmi}. But the mined sequences have to be understood first, and a list of several hundred overlapping sequences is no help in that. Bántay and Abonyi observed that the frequent sequences are related to each other in two ways that can be drawn as networks. They form a tree under extension, whose edges carry the confidence of the extension (\cref{sec:found:tree}). And they are supported by overlapping sets of traces, so their co-occurrence defines a similarity. The first relation gives a weighted network and, through a transitive closure, a similarity; the second gives a similarity directly. Multidimensional scaling turns each similarity into a map \cite{bantay:2024:nbvfs}.
+
+\section{Theory}\label{sec:nbvfs:theory}
+
+\subsection{The weighted extension network (WN)}\label{sec:nbvfs:wn}
+
+Let $\Fs=\{\varphi_1,\dots,\varphi_P\}$ be a prefix-closed set of frequent sequences, for instance one mined with a gap constraint. The \emph{weighted extension network} has a node for every $\varphi_i$ and an edge $\varphi_i\to\varphi_j$ whenever $\varphi_i=\pa(\varphi_j)$, weighted by the confidence $\conf(\varphi_j)=\supp(\varphi_j)/\supp(\varphi_i)$. The network is a forest; each tree is rooted at a frequent single event, the \emph{start event} of its sequences. In the drawing of the paper the color of a node encodes the length of the sequence, its size the cumulative confidence $\cumconf(\varphi_j)$, the share of the sequences of the start event that reach it, and the width of an edge the confidence \cite{bantay:2024:nbvfs}. Two layouts suit a forest: a \emph{radial} layout that puts one start event in the centre and the longer sequences on concentric rings, and a \emph{hierarchical} layout with one row per length. A tree can be pruned at a minimum confidence, which removes the weak continuations and everything below them.
+
+The WN answers questions of the form \emph{how does a process continue after this sequence, and how decisively?} A node with one thick outgoing edge is followed by a predictable step; a node with many thin edges is a branching point. Its limitation is that sequences of different trees, or far apart in the same tree, are not related in the picture at all.
+
+\subsection{The confidence-based map (CM)}\label{sec:nbvfs:cm}
+
+The CM view extends the confidences of the extension tree to all pairs of sequences. Let $\mA\in[0,1]^{P\times P}$ be the \emph{confidence matrix}, $a_{ij}=\conf(\varphi_j)$ if $\varphi_i=\pa(\varphi_j)$ and $a_{ij}=0$ otherwise, and let $\mS^{(0)}=\max(\mA,\mA\T)$ be its symmetrization. Two sequences of the same tree are connected by a unique path, and the paper defines their similarity as the product of the confidences along it; sequences of different trees are not similar at all. The definition is the \emph{max-product transitive closure} of $\mS^{(0)}$,
+\begin{equation}
+a^\ast_{ij}=\max_{\text{paths } i=k_0,k_1,\dots,k_r=j}\ \prod_{q=1}^{r} s^{(0)}_{k_{q-1}k_q},\qquad a^\ast_{ii}=1,
+\label{eq:nbvfs:closure}
+\end{equation}
+which in a forest reduces to the product along the unique path. Because all weights lie in $[0,1]$, a product can only shrink along a path, and one pass of the Floyd--Warshall recursion $a^\ast_{ij}\leftarrow\max(a^\ast_{ij},\,a^\ast_{ik}a^\ast_{kj})$ over all intermediate nodes $k$ in the $(\max,\times)$ semiring computes the closure exactly. The dissimilarity $\mD=\mathbf{1}-\mA^\ast$ is then embedded in the plane by metric multidimensional scaling (MDS) \cite{borg:2005:mds}: coordinates $\mathbf{y}_i\in\R^2$ are sought that minimize the \emph{stress}
+\begin{equation}
+\sigma_1(\mathbf{Y})=\sqrt{\frac{\sum_{i<j}\bigl(\norm{\mathbf{y}_i-\mathbf{y}_j}-d_{ij}\bigr)^2}{\sum_{i<j}d_{ij}^2}},
+\label{eq:nbvfs:stress}
+\end{equation}
+the normalized stress-1 of Kruskal \cite{kruskal:1964:mds}. \code{spmviz} minimizes it by majorization (SMACOF), started from the deterministic classical (Torgerson) solution, and reports $\sigma_1$ with every map; values around 0.1 are good, values above 0.3 warn that the plane cannot hold the dissimilarities faithfully \cite{borg:2005:mds}.
+
+In the CM map the sequences of one tree form a cloud around their start event; a long, confident chain of extensions becomes a ridge reaching away from it, and trees with similar structure lie side by side. The view answers \emph{which frequent sequences belong to the same scenario?}
+
+\subsection{The transaction-based map (TM)}\label{sec:nbvfs:tm}
+
+The TM view ignores the extension tree and compares the \emph{supports}. Let $\mT\in\{0,1\}^{P\times N}$ be the pattern--sequence incidence matrix, $t_{ik}=1$ if sequence $k$ supports $\varphi_i$. The similarity of two patterns is the Jaccard index of their supporting sets,
+\begin{equation}
+s_{ij}=\frac{\abs{T_i\cap T_j}}{\abs{T_i\cup T_j}}=\frac{(\mT\mT\T)_{ij}}{\supp(\varphi_i)+\supp(\varphi_j)-(\mT\mT\T)_{ij}},
+\label{eq:nbvfs:jaccard}
+\end{equation}
+where $T_i$ is the set of sequences supporting $\varphi_i$; $\mD=\mathbf{1}-\mS$ is embedded by MDS as before \cite{bantay:2024:nbvfs}. Patterns that occur in the same traces --- the events of a sub-process that runs interleaved with others --- form clusters, whatever their start events. The view answers \emph{which frequent sequences occur together?}, the question behind the segmentation of a log into sub-processes. The Dice, overlap and cosine coefficients are available as alternatives to the Jaccard index.
+
+\begin{algobox}{NBVFS: weighted network and maps}{nbvfs:all}
+\begin{algorithm}[H]
+\KwIn{prefix-closed pattern set $\Fs$ with supports and supporting sequences; view $\in\{$WN, CM, TM$\}$}
+\KwOut{a graph with node coordinates}
+build the extension network: an edge $\pa(\varphi_j)\to\varphi_j$ with weight $\conf(\varphi_j)$\;
+\uIf{view $=$ WN}{lay out the forest radially (one start event in the centre) or by length; prune edges below $\conf_{\min}$\;}
+\Else{
+  \uIf{view $=$ CM}{$\mS\leftarrow$ max-product closure of $\max(\mA,\mA\T)$, \cref{eq:nbvfs:closure}\;}
+  \Else{$\mS\leftarrow$ Jaccard similarity of the supporting sets, \cref{eq:nbvfs:jaccard}\;}
+  $\mathbf{Y}\leftarrow$ SMACOF on $\mD=\mathbf{1}-\mS$ from the classical solution; report the stress \cref{eq:nbvfs:stress}\;
+}
+attach support, length, confidence, cumulative confidence and start event to every node\;
+\end{algorithm}
+\end{algobox}
+
+\subsection{Fused similarities}\label{sec:nbvfs:fused}
+
+The paper closes by asking how the similarities could be combined \cite{bantay:2024:nbvfs}. The CM and TM similarities see different things, and a third one is natural: the similarity of the patterns as strings, the length of their longest common subsequence divided by the longer length (\code{content\_similarity}). \code{spmviz} combines them in two ways. A weighted mean is transparent but sensitive to the different scales of the similarities. \emph{Similarity network fusion} (SNF), developed for combining patient similarities from several genomic data types \cite{wang:2014:snf}, avoids the scale problem: each similarity is turned into a row-normalized matrix $\mathbf{P}^{(v)}$ and a sparse local kernel $\mathbf{K}^{(v)}$ that keeps the $k$ nearest neighbours of every pattern, and the matrices are diffused through each other,
+\begin{equation}
+\mathbf{P}^{(v)}\leftarrow\mathbf{K}^{(v)}\Bigl(\frac{1}{V-1}\sum_{u\neq v}\mathbf{P}^{(u)}\Bigr)\mathbf{K}^{(v)\mathsf{T}},\qquad v=1,\dots,V,
+\label{eq:nbvfs:snf}
+\end{equation}
+for a fixed number of iterations; the fused similarity is the average of the $\mathbf{P}^{(v)}$, rescaled to $[0,1]$. Strong local agreements between the similarities are reinforced, weak disagreements fade. \code{NBVFS("fused")} uses SNF of the confidence, transaction and content similarities by default and a weighted mean when weights are given.
+
+\subsection{Communities and sub-logs}\label{sec:nbvfs:communities}
+
+The second open question of the paper is how to segment the network \cite{bantay:2024:nbvfs}. A map invites the eye to find clusters, and an algorithm can find them as well: \code{pattern\_communities} builds the $k$-nearest-neighbour graph of a similarity matrix and partitions it by Louvain modularity maximization \cite{blondel:2008:louvain}. With the transaction similarity, a community gathers patterns supported by the same traces, a candidate sub-process. The traces that support the patterns of a community form a \emph{sub-log}, which can be mined, drawn as a process map or compared with the other sub-logs; \code{sublogs} returns one \code{SequenceDatabase} per community. The resolution parameter of the modularity sets the granularity.
+
+\begin{summarybox}{Network-based visualization of frequent sequences}
+\begin{itemize}[leftmargin=*]
+\item \textbf{WN}: the extension forest of the frequent sequences, edges weighted by confidence, nodes sized by cumulative confidence --- how sequences grow and where they branch.
+\item \textbf{CM}: max-product closure of the confidences, embedded by MDS --- which sequences belong to the same scenario.
+\item \textbf{TM}: Jaccard similarity of the supporting traces, embedded by MDS --- which sequences occur together.
+\item \textbf{Fused map}: similarity network fusion of the confidence, transaction and content similarities.
+\item \textbf{Communities}: Louvain communities of a similarity graph segment the pattern set and the log into sub-processes.
+\item Every map comes with its stress; every network is a NetworkX graph with all attributes.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in spmviz}\label{sec:nbvfs:using}
+
+The \code{NBVFS} class follows the estimator convention of scikit-learn: the constructor takes the options, \code{fit(ps)} computes the network and the coordinates, and the fitted object exposes \code{graph\_} (a NetworkX \code{DiGraph} with coordinates \code{x}, \code{y} and all pattern attributes on the nodes), \code{positions\_}, \code{similarity\_}, \code{stress\_} and \code{patterns\_}. \code{plot()} draws the view, \code{to\_frame()} returns the node table and \code{write(path)} writes the graph to GEXF, GraphML, Cytoscape JSON or node-link JSON with positions and colors, ready for Gephi \cite{bastian:2009:gephi} or Cytoscape \cite{shannon:2003:cytoscape}. The options are the view (\code{"wn"}, \code{"cm"}, \code{"tm"}, \code{"fused"}), \code{start\_items} (the filter of the paper), \code{min\_confidence}, \code{layout} of the WN, \code{mds} (\code{"smacof"}, \code{"classical"}, \code{"sklearn"}, or neighbourhood embeddings for very large sets), \code{weight} (\code{"confidence"} as defined in the paper, or \code{"cumulative"}, the edge value of the reference scripts \cite{nbvfs:code}) and \code{similarity\_weights} of the fused map. The building blocks are public: \code{extension\_network}, \code{confidence\_matrix}, \code{transitive\_confidence}, \code{transaction\_similarity}, \code{content\_similarity}, \code{fuse\_similarities}, \code{snf}, \code{mds}, \code{pattern\_communities} and \code{sublogs}.
+
+\pysnippet{examples/02_nbvfs/plot_01_weighted_network.py}{mine}
+\pysnippet{examples/02_nbvfs/plot_02_confidence_mds.py}{closure}
+
+\section{Reproducing the paper}\label{sec:nbvfs:reproduction}
+
+The paper analyses two logs, both bundled with the package. The \emph{click-stream} contains 343 sessions over 14 services of the unemployment-benefit application of the Dutch Employee Insurance Agency, part of the BPI Challenge 2016 data \cite{bpic:2016}; the services are coded 0--13 in order of first appearance, as in the paper. The \emph{alarm log} of a hydrofluoric-acid alkylation plant contains 28,536 alarms (codes 100--499, printed \ev{A\ldots}) and operator actions (codes above 1000, printed \ev{O\ldots}) in 3,956 traces recorded between September and December 2020. As in the paper, CM-SPAM mines the click-stream with 1\% minimum support, maximum gap 1 and maximum length 10, and the alarm log with 1\% minimum support and maximum gap 2.
+
+\code{spmviz} finds 241 frequent sequences of length 1--8 in the click-stream and 421 of length 1--6 in the alarm log; the paper reports 242 and 420 with the same length ranges \cite{bantay:2024:nbvfs}. The five algorithms of the package agree with each other and with brute-force counting on both logs, so the differences of one pattern must come from the preparation of the data. The reference scripts convert the logs to the SPMF format with a Java converter and concatenate the item codes into strings before computing the parents \cite{nbvfs:code}; the click-stream records some clicks with minute resolution only, so the order of simultaneous clicks depends on how the file is read. The bundled click-stream keeps the order of the original file. Such details shift the support of a sequence at the threshold by one and are immaterial for the maps, but they illustrate a general point: a reproducible analysis needs the exact data preparation as much as the mining parameters.
+
+\section{Examples}\label{sec:nbvfs:examples}
+
+\paragraph{The weighted network of the click-stream.} The paper filters the network by the starting service; \cref{fig:nbvfs:ex1a} shows the sessions that start with service 2, \ev{Hours worked}, in the radial layout. The hierarchical layout of \cref{fig:nbvfs:ex1b} draws the trees of four start events side by side, and \cref{fig:nbvfs:ex1c} prunes the weak extensions: at a minimum confidence of 0.4 only the decisive continuations remain.
+
+\pysnippet{examples/02_nbvfs/plot_01_weighted_network.py}{wn}
+
+\exfig[0.72\textwidth]{02_nbvfs/plot_01_weighted_network_1}{NBVFS-WN of the click-stream sessions starting with \ev{Hours worked}: radial layout, node color = length, node size = cumulative confidence, edge width = confidence.}{nbvfs:ex1a}
+
+\exfig[\textwidth]{02_nbvfs/plot_01_weighted_network_2}{The extension trees of the first four services in the hierarchical layout, one row per length.}{nbvfs:ex1b}
+
+\exfig[\textwidth]{02_nbvfs/plot_01_weighted_network_3}{Pruning weak extensions of the \ev{Hours worked} tree at minimum confidences 0, 0.2 and 0.4.}{nbvfs:ex1c}
+
+\paragraph{The confidence map.} The closure turns the 227 non-zero confidences of the 241 click-stream sequences into 7,372 non-zero similarities. \Cref{fig:nbvfs:ex2a} highlights three start events; the normalized stress of 0.41 is high, as expected when 241 points are forced into a plane while sequences of different trees are all at distance one. \Cref{fig:nbvfs:ex2b} compares classical scaling with SMACOF.
+
+\pysnippet{examples/02_nbvfs/plot_02_confidence_mds.py}{cm}
+
+\exfig[0.75\textwidth]{02_nbvfs/plot_02_confidence_mds_1}{NBVFS-CM of the click-stream with three start events highlighted; edges join every sequence to its parent, node size is the support.}{nbvfs:ex2a}
+
+\exfig[\textwidth]{02_nbvfs/plot_02_confidence_mds_2}{The CM map by classical scaling (left) and by SMACOF (right) with their stress values.}{nbvfs:ex2b}
+
+\paragraph{The transaction map finds sub-processes.} The synthetic alarm floods of \code{make\_alarm\_cascades} interleave cascades of four sub-processes --- pump, cooling, compressor and separator --- with nuisance alarms; some floods contain two cascades. The TM map of the frequent sequences (\cref{fig:nbvfs:ex3a}) separates the four cascades without knowing them; \cref{fig:nbvfs:ex3b} highlights the cooling cascade, and \cref{fig:nbvfs:ex3c} shows how lower thresholds fill the space between the clusters with mixed combinations.
+
+\pysnippet{examples/02_nbvfs/plot_03_transaction_mds.py}{tm}
+
+\exfig[0.75\textwidth]{02_nbvfs/plot_03_transaction_mds_1}{NBVFS-TM of synthetic alarm floods: the frequent sequences of the four interleaved sub-processes form four clusters.}{nbvfs:ex3a}
+
+\exfig[0.75\textwidth]{02_nbvfs/plot_03_transaction_mds_2}{The same map with the sequences of the cooling sub-process highlighted.}{nbvfs:ex3b}
+
+\exfig[\textwidth]{02_nbvfs/plot_03_transaction_mds_3}{TM maps at minimum supports of 0.03, 0.06 and 0.12: rare combinations of cascades and nuisance alarms fill the space between the cores.}{nbvfs:ex3c}
+
+\paragraph{The industrial alarm log.} The most frequent events of the alkylation plant are operator actions (\ev{O1084}, \ev{O1085}, \ev{O1080}, \ev{O1081}) followed by the alarms \ev{A309} and \ev{A330}. \Cref{fig:nbvfs:ex4a} draws the extension tree of the most frequent start event; \cref{fig:nbvfs:ex4b} puts the CM and TM maps side by side. The repetitive sequences of operator actions, such as $\seq{\ev{O1084}\ \ev{O1085}\ \ev{O1084}\ \ev{O1085}\cdots}$, are long and confident chains, and the CM map stretches them along one dominant direction. The TM map shows no sharp clusters: the frequent operator actions occur in traces of many kinds, so the sequences of the three most frequent start events spread over the whole map.
+
+\pysnippet{examples/02_nbvfs/plot_04_alarm_log.py}{alarm}
+
+\exfig[0.72\textwidth]{02_nbvfs/plot_04_alarm_log_1}{NBVFS-WN of the industrial alarm log: the extension tree of the most frequent start event, \ev{O1084}.}{nbvfs:ex4a}
+
+\exfig[\textwidth]{02_nbvfs/plot_04_alarm_log_2}{NBVFS-CM (left) and NBVFS-TM (right) of the 421 frequent sequences of the alarm log, the three most frequent start events highlighted.}{nbvfs:ex4b}
+
+\paragraph{Beyond the paper.} The fused map of the synthetic alarm floods (\cref{fig:nbvfs:ex5a}) combines the three similarities. Louvain communities of the transaction similarity graph find five groups with modularity 0.78 (\cref{fig:nbvfs:ex5b}): four of them coincide with the four sub-processes, the fifth gathers the floods in which the pump and the compressor cascades occur together. Each community defines a sub-log of 42 to 209 traces; \cref{fig:nbvfs:ex5c} draws one of them as a process map.
+
+\pysnippet{examples/02_nbvfs/plot_05_fused_similarity.py}{fused}
+\pysnippet{examples/02_nbvfs/plot_05_fused_similarity.py}{communities}
+
+\exfig[0.75\textwidth]{02_nbvfs/plot_05_fused_similarity_1}{The fused map: similarity network fusion of the confidence, transaction and content similarities of the synthetic alarm floods.}{nbvfs:ex5a}
+
+\exfig[0.75\textwidth]{02_nbvfs/plot_05_fused_similarity_2}{Louvain communities of the transaction similarity graph: candidate sub-processes.}{nbvfs:ex5b}
+
+\exfig[0.7\textwidth]{02_nbvfs/plot_05_fused_similarity_3}{The sub-log of the first community, the floods in which the pump and the compressor cascades occur together, drawn as a directly-follows graph (\cref{ch:flows}).}{nbvfs:ex5c}

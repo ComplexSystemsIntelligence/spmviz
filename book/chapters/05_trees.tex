@@ -1,0 +1,158 @@
+\chapter{Trees of prefixes and patterns}\label{ch:trees}
+\begin{roadmap}
+Merging the common beginnings of the sequences gives a tree that every analyst of event data knows in some form. This chapter defines the prefix tree and the pattern tree, the anchored trees behind word trees, and the drawings of a tree as a node-link diagram, a sunburst, an icicle and a time-aware LifeFlow. It introduces two new colorings of the tree: by the entropy of the next step, which marks the points where a process branches, and by the contrast between two groups of cases.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:trees:problem}
+
+How do the cases begin? Which second step follows a given first step, and how often does a case end there? A tree answers these questions without any mining: every prefix that occurs in the data is a node, the number of cases passing through it is its weight, and the children of a node are the steps that follow it. The tree is the aggregation behind the earliest visual tools for web sessions \cite{lam:2007:sessionviewer}, behind LifeFlow \cite{wongsuphasawat:2011:lifeflow}, EventFlow \cite{monroe:2013:eventflow} and CoreFlow \cite{liu:2017:coreflow}, and, grown from a chosen word, behind the word tree of text visualization \cite{wattenberg:2008:wordtree}. Its weakness is that it only sees prefixes: the same three steps in the middle of two cases fall into different branches. Two remedies exist. The tree can be grown from an \emph{anchor}, a pattern chosen by the analyst, in both directions (the double tree \cite{culy:2010:doubletree,krause:2023:doubletrees}). Or the tree can be built from the frequent sequences instead of the raw prefixes: the extension tree of \cref{sec:found:tree} is a tree of patterns that may start anywhere in a case.
+
+\section{Theory}\label{sec:trees:theory}
+
+\subsection{Prefix trees and pattern trees}\label{sec:trees:prefix}
+
+The \emph{prefix tree} (trie) of a database $\Ds$ has a root $\emptyset$ and a node $v$ for every prefix $\seq{s_1\cdots s_d}$ that occurs at the start of at least one sequence; $v$ is a child of the node of $\seq{s_1\cdots s_{d-1}}$. Its weight $n(v)$ is the number of sequences that start with the prefix, and $n_\$(v)$ the number of those that end there. The weights satisfy $n(v)=n_\$(v)+\sum_{u\in\text{children}(v)}n(u)$, the conservation law that makes the tree drawable as a space-filling diagram. A depth limit and a minimum weight keep the tree readable; \code{spmviz} also offers to keep only the $k$ heaviest children of every node.
+
+The \emph{pattern tree} of a prefix-closed pattern set is the extension tree with the supports as weights. It differs from the prefix tree in two ways: a pattern may start anywhere in a sequence and skip events, and the weights do not satisfy the conservation law, because a sequence can support several children of the same node. Both trees are drawn by the same functions; which of the two is drawn depends on whether a database or a pattern set is passed.
+
+An \emph{anchored} tree starts every sequence at the first occurrence of an anchor pattern $\alpha$. The \emph{forward} tree is the prefix tree of the suffixes after the occurrence, the \emph{backward} tree the prefix tree of the reversed prefixes before it; together they form the double tree of $\alpha$ \cite{culy:2010:doubletree}. Sequences that do not contain $\alpha$ are left out.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=10mm, y=8mm]
+  \node[note, font=\small, anchor=west] at (-0.6,2.2) {(a) five sequences};
+  \foreach \s/\y in {{a b c}/1.2, {a b d}/0.5, {a b}/-0.2, {a c}/-0.9, {b c}/-1.6} {\node[font=\small\sffamily, anchor=west] at (-0.4,\y) {$\seq{\s}$};}
+  \begin{scope}[shift={(3.6,0)}]
+    \node[note, font=\small, anchor=west] at (-0.6,2.2) {(b) prefix tree, $n(v)$ and entropy $H(v)$};
+    \node[pn, fill=fcgray!60] (r) at (0,0) {5};
+    \node[pn, fill=fcblue] (a) at (1.6,0.8) {4};
+    \node[pn, fill=fcverm] (b0) at (1.6,-1.2) {1};
+    \node[pn, fill=fcverm] (ab) at (3.2,1.5) {3};
+    \node[pn, fill=fcgreen] (ac) at (3.2,0.1) {1};
+    \node[pn, fill=fcgreen] (bc) at (3.2,-1.2) {1};
+    \node[pn, fill=fcgreen] (abc) at (4.8,2.2) {1};
+    \node[pn, fill=fcorange] (abd) at (4.8,1.2) {1};
+    \draw[wed=3.6pt] (r) -- (a); \draw[wed=1.2pt] (r) -- (b0);
+    \draw[wed=2.8pt] (a) -- (ab); \draw[wed=1.2pt] (a) -- (ac); \draw[wed=1.2pt] (b0) -- (bc);
+    \draw[wed=1.2pt] (ab) -- (abc); \draw[wed=1.2pt] (ab) -- (abd);
+    \node[font=\scriptsize, above=0.3mm of a] {a};
+    \node[font=\scriptsize, below=0.3mm of b0] {b};
+    \node[font=\scriptsize, above=0.3mm of ab] {b\enspace{\color{fcverm}$H=1.58$}};
+    \node[font=\scriptsize, right=0.3mm of ac] {c};
+    \node[font=\scriptsize, right=0.3mm of bc] {c};
+    \node[font=\scriptsize, right=0.3mm of abc] {c};
+    \node[font=\scriptsize, right=0.3mm of abd] {d};
+    \node[font=\scriptsize, below=0.3mm of a, xshift=3mm, text=fcverm] {$H=0.81$};
+    \node[dimq, anchor=west, text width=5.6cm] at (-0.6,-2.4) {after $\seq{a\,b}$ three continuations are equally likely ($c$, $d$, end): the highest entropy};
+  \end{scope}
+  \begin{scope}[shift={(10.6,0)}]
+    \node[note, font=\small, anchor=west] at (-0.4,2.2) {(c) icicle};
+    \fill[fcblue] (0,-1.0) rectangle (0.9,1.8); \node[font=\scriptsize\sffamily\color{white}] at (0.45,0.4) {a};
+    \fill[fcverm] (0,-1.7) rectangle (0.9,-1.05); \node[font=\scriptsize\sffamily\color{white}] at (0.45,-1.37) {b};
+    \fill[fcverm] (1.0,-0.3) rectangle (1.9,1.8); \node[font=\scriptsize\sffamily\color{white}] at (1.45,0.75) {b};
+    \fill[fcgreen] (1.0,-1.0) rectangle (1.9,-0.35); \node[font=\scriptsize\sffamily\color{white}] at (1.45,-0.67) {c};
+    \fill[fcgreen] (1.0,-1.7) rectangle (1.9,-1.05); \node[font=\scriptsize\sffamily\color{white}] at (1.45,-1.37) {c};
+    \fill[fcgreen] (2.0,1.15) rectangle (2.9,1.8); \node[font=\scriptsize\sffamily\color{white}] at (2.45,1.47) {c};
+    \fill[fcorange] (2.0,0.45) rectangle (2.9,1.1); \node[font=\scriptsize\sffamily\color{white}] at (2.45,0.77) {d};
+    \draw[fcgray, densely dotted] (2.0,-0.3) rectangle (2.9,0.4); \node[font=\scriptsize, text=fcgray] at (2.45,0.05) {end};
+    \foreach \x/\l in {0.45/1,1.45/2,2.45/3} {\node[font=\scriptsize, text=fcgray] at (\x,-2.0) {step \l};}
+  \end{scope}
+\end{tikzpicture}
+\end{adjustbox}
+\caption[A prefix tree, its continuation entropies and its icicle.]{A prefix tree, its continuation entropies and its icicle. (b) Node weights are the numbers of sequences starting with the prefix; $H(v)$ is the entropy of the next step, the end of the sequence included. (c) The icicle stacks the nodes of each depth with heights proportional to their weights; the gap under a node is the share of sequences that end there. A sunburst is the same diagram in polar coordinates.}
+\label{fig:trees:prefix}
+\end{figure}
+
+\subsection{Drawing a tree}\label{sec:trees:drawing}
+
+A \emph{node-link} drawing places the depths on one axis and orders the nodes of each depth on the other, giving every leaf an equal share and every inner node the mean position of its children; edges are drawn as Bézier curves as wide as the weight of the child. It shows the topology best and labels well, but it wastes space on wide trees. Space-filling drawings give every node an area proportional to its weight. The \emph{icicle} stacks the nodes of each depth as rectangles in a column \cite{kruskal:1983:icicle}, the \emph{sunburst} as wedges of a ring, angle proportional to weight \cite{stasko:2000:sunburst}; the share of the cases that end at a node is the empty part below it (\cref{fig:trees:prefix}). Sunbursts are memorable and compact but make angles hard to compare; icicles compare better and label better.
+
+\emph{LifeFlow} replaces the depth axis by time: every node is placed at the mean time elapsed from the start of the sequences to the event, so horizontal gaps show how long the steps take \cite{wongsuphasawat:2011:lifeflow}. A \emph{word tree} draws the forward tree of an anchor with font sizes proportional to the weights \cite{wattenberg:2008:wordtree}; the \emph{double tree} adds the backward tree on the left \cite{culy:2010:doubletree}.
+
+\subsection{The continuation-entropy tree}\label{sec:trees:entropy}
+
+Where is the next step of a process predictable, and where do the cases scatter? Let $P(e\mid v)=n(u_e)/n(v)$ be the share of the sequences through node $v$ that continue with event $e$ (the child $u_e$), and $P(\$\mid v)=n_\$(v)/n(v)$ the share that end. The \emph{continuation entropy} of the node is
+\begin{equation}
+H(v)=-\sum_{e\in\Is\cup\{\$\}}P(e\mid v)\log_2 P(e\mid v)\quad\text{bits},
+\label{eq:trees:entropy}
+\end{equation}
+zero when the next step is certain and $\log_2 K$ when $K$ continuations are equally likely. Coloring the prefix tree by $H(v)$, from green (predictable) to vermilion (branching), makes the decision points of a process visible at a glance (\cref{fig:trees:prefix}b). For monitoring and process improvement these are the places where a warning, a recommendation or a redesign pays off; for prediction they are the places where no model can be sure. The same quantity is defined for a pattern of a pattern set, with the supports of its extensions in place of the child weights (\code{measures.continuation\_entropy}); comparing the mean entropy of patterns of increasing length tells whether a longer history makes the next step more predictable.
+
+\subsection{The contrast tree}\label{sec:trees:contrast}
+
+When the cases fall into groups --- mobile and desktop visitors, converted and lost customers, shifts of a plant --- the tree can show where the groups differ. Let $a(v)$ and $b(v)$ be the numbers of sequences of the positive group (size $N_1$) and of the rest (size $N_0$) that pass through $v$. The contrast tree colors each node by the smoothed log-ratio of the relative frequencies,
+\begin{equation}
+r(v)=\log_2\frac{(a(v)+\tfrac12)/(N_1+1)}{(b(v)+\tfrac12)/(N_0+1)},
+\label{eq:trees:contrast}
+\end{equation}
+on a diverging scale: blue nodes are typical of the positive group, vermilion nodes of the rest, white nodes of neither. The pseudocounts keep $r$ finite where one group never passes. For frequent sequences, \code{measures.contrast} adds the growth rate of Dong and Li's emerging patterns \cite{dong:1999:emerging} and the $p$-value of Fisher's exact test for every pattern, so that the visual impression can be checked statistically.
+
+\begin{algobox}{Anchored prefix tree with entropy and contrast}{trees:build}
+\begin{algorithm}[H]
+\KwIn{database $\Ds$, optional anchor $\alpha$ and direction, depth limit $d$, minimum weight $n_{\min}$, optional groups}
+\KwOut{a rooted tree with weights $n$, $n_\$$, entropies $H$ and contrasts $r$}
+\ForEach{sequence $s$}{
+  \If{an anchor is given}{\lIf{$\alpha\not\sub s$}{skip $s$} $s\leftarrow$ suffix after (forward) or reversed prefix before (backward) the first occurrence of $\alpha$\;}
+  walk down the tree along $s_1,\dots,s_{\min(d,|s|)}$, creating nodes and incrementing $n$; increment $n_\$$ at the last node if the sequence ends there\;
+}
+remove nodes with $n(v)<n_{\min}$; optionally keep the $k$ heaviest children of every node\;
+compute $H(v)$ by \cref{eq:trees:entropy}; with groups, repeat the counting per group and compute $r(v)$ by \cref{eq:trees:contrast}\;
+\end{algorithm}
+\end{algobox}
+
+\begin{summarybox}{Trees}
+\begin{itemize}[leftmargin=*]
+\item The prefix tree aggregates the beginnings of the cases; the pattern tree draws the frequent sequences, which may start anywhere.
+\item Node-link trees show topology, icicles and sunbursts show proportions, LifeFlow shows durations, word and double trees show the context of an anchor.
+\item The continuation-entropy tree marks where the next step is unpredictable.
+\item The contrast tree marks where two groups of cases differ; the contrast table adds growth rates and Fisher's exact test.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in spmviz}\label{sec:trees:using}
+
+\code{networks.prefix\_tree(db, max\_depth, min\_count, anchor, direction)} returns the tree as a NetworkX \code{DiGraph} with the attributes \code{item}, \code{depth}, \code{count}, \code{n\_end}, \code{path} and, with timestamps, \code{mean\_time}; \code{networks.double\_tree} returns the two halves of a double tree. The drawing functions \code{plot\_prefix\_tree}, \code{plot\_sunburst} and \code{plot\_icicle} accept a database (prefix tree) or a pattern set (pattern tree) and share the options \code{max\_depth}, \code{min\_count}, \code{max\_children}, \code{anchor} and \code{color\_by} (\code{"item"}, \code{"entropy"} or \code{"contrast"} with \code{groups} and \code{positive}); \code{plot\_icicle(time\_aware=True)} gives LifeFlow, \code{plot\_double\_tree(db, anchor)} the double tree. \code{interactive.sunburst\_figure} and \code{icicle\_figure} return zoomable plotly versions.
+
+\section{Examples}\label{sec:trees:examples}
+
+\paragraph{A spectacular sunburst.} \code{load\_chess\_openings} draws two thousand games from a small opening book of 33 main lines; every game is the sequence of its first moves (plies). In the sunburst of \cref{fig:trees:ex1a} the familiar families appear as large slices: the open games after 1.e4 e5, the Sicilian Defence after 1.e4 c5, the closed games after 1.d4 d5 and the Indian systems after 1.d4 Nf6. The icicle of \cref{fig:trees:ex1b} shows the same tree with labels that can be read, and \cref{fig:trees:ex1c} the effect of the depth limit. The contiguous frequent sequences of the games ($g_{\max}=1$, 5\% support) recover the main lines: $\seq{\ev{e4}\ \ev{e5}\ \ev{Nf3}\ \ev{Nc6}}$ is played in 468 games, the Sicilian $\seq{\ev{e4}\ \ev{c5}\ \ev{Nf3}\ \ev{d6}\ \ev{d4}\ \ev{cxd4}}$ in 156.
+
+\pysnippet{examples/03_trees/plot_01_chess_sunburst.py}{chess}
+
+\exfig[0.7\textwidth]{03_trees/plot_01_chess_sunburst_1}{The first five plies of 2,000 games from an opening book: rings are plies, angles are numbers of games.}{trees:ex1a}
+
+\exfig[\textwidth]{03_trees/plot_01_chess_sunburst_2}{The opening tree as an icicle: columns are plies, heights are numbers of games, empty space marks games that leave the tree.}{trees:ex1b}
+
+\exfig[\textwidth]{03_trees/plot_01_chess_sunburst_3}{Sunbursts of the opening tree at depths 2, 4 and 6.}{trees:ex1c}
+
+\paragraph{Where does the shop branch?} The thousand synthetic journeys of a web shop start at the home page and continue to search, category and product pages, reviews, the cart, checkout and payment, or leave. In the continuation-entropy tree of \cref{fig:trees:ex2} the product pages are vermilion: after a product page visitors scatter almost evenly between the cart, leaving and reading reviews (after $\seq{\ev{home}\ \ev{category}\ \ev{product}}$ the three shares are 0.29, 0.25 and 0.21). The mean entropy of the frequent sequences hardly falls with their length (1.08 bits for single pages, 0.94 bits for four pages): in this shop the history says little about the next page.
+
+\pysnippet{examples/03_trees/plot_02_entropy_tree.py}{entropy}
+
+\exfig[0.85\textwidth]{03_trees/plot_02_entropy_tree_1}{The continuation-entropy tree of a thousand web-shop journeys: green nodes have a predictable next page, vermilion nodes are decision points.}{trees:ex2}
+
+\paragraph{Word trees.} What happens before and after a visitor puts something into the cart? The double tree of \cref{fig:trees:ex3a} answers in one picture. The same view works for melodies: \cref{fig:trees:ex3b} shows the context of the motif $\seq{\ev{E}\ \ev{D}\ \ev{C}}$ in the phrases of thirteen public-domain songs, and \cref{fig:trees:ex3c} the context of the longer pivot $\seq{\ev{product}\ \ev{cart}}$.
+
+\pysnippet{examples/03_trees/plot_03_word_tree.py}{wordtree}
+
+\exfig[0.85\textwidth]{03_trees/plot_03_word_tree_1}{The double tree of the cart page: the steps before (left, read backwards) and after (right) the first visit to the cart.}{trees:ex3a}
+
+\exfig[0.75\textwidth]{03_trees/plot_03_word_tree_2}{The double tree of the motif E--D--C in the phrases of thirteen songs.}{trees:ex3b}
+
+\exfig[0.85\textwidth]{03_trees/plot_03_word_tree_3}{A longer pivot: the context of $\seq{\ev{product}\ \ev{cart}}$.}{trees:ex3c}
+
+\paragraph{Contrast.} Desktop visitors of the synthetic shop reach the cart, checkout and payment more often than mobile visitors. The contrast sunburst of \cref{fig:trees:ex4a} shows where the paths diverge, and the contrast table confirms the impression: $\seq{\ev{cart}}$ is supported by 39\% of the desktop sessions, with a log-ratio of 0.65 against the mobile ones and a Fisher $p$-value of $4\cdot10^{-9}$. \Cref{fig:trees:ex4b} contrasts converted and lost visitors.
+
+\pysnippet{examples/03_trees/plot_04_contrast_tree.py}{contrast}
+
+\exfig[0.62\textwidth]{03_trees/plot_04_contrast_tree_1}{The contrast sunburst of desktop (blue) and mobile (vermilion) visitors.}{trees:ex4a}
+
+\exfig[0.6\textwidth]{03_trees/plot_04_contrast_tree_2}{The contrast sunburst of converted (blue) and lost (vermilion) visitors, first three steps.}{trees:ex4b}
+
+\paragraph{Time.} The time-aware icicle of the daily routines (\cref{fig:trees:ex5a}) places every activity at the mean time since waking up. Split by persona (\cref{fig:trees:ex5b}), it shows the three mornings that the generator encodes: remote workers start work about half an hour after waking up, commuters reach work only after two hours, one of them on the road, and early birds go for a run before their coffee.
+
+\pysnippet{examples/03_trees/plot_05_lifeflow_icicle.py}{lifeflow}
+
+\exfig[0.85\textwidth]{03_trees/plot_05_lifeflow_icicle_1}{LifeFlow of the daily routines: every activity at the mean time since waking up (hours).}{trees:ex5a}
+
+\exfig[0.8\textwidth]{03_trees/plot_05_lifeflow_icicle_2}{LifeFlow per persona: commuters, remote workers and early birds.}{trees:ex5b}

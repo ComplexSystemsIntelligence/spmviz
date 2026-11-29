@@ -1,0 +1,129 @@
+\chapter{Sequence views and summaries}\label{ch:sequences}
+\begin{roadmap}
+After the trees, flows and maps of aggregated data, this chapter returns to the sequences themselves. It presents the views of social-science sequence analysis (index plots, chronograms, sequence frequency plots), the dotted chart of process mining, the sequence logo of bioinformatics and the arc diagram of text visualization, each combined with the mined patterns. It then treats two kinds of summaries: episodes, the frequent patterns of one long stream without case boundaries, and pattern sets selected by the minimum description length principle.
+\end{roadmap}
+
+\section{Problem and idea}\label{sec:seq:problem}
+
+Every aggregation hides something, and a pattern found by mining is only trustworthy once it has been seen in the data. The views of this chapter keep every case visible, or nearly so, and use the patterns to organize the picture: to sort the cases, to mark the occurrences of a pattern, or to align the cases at an anchor. They come from several traditions. Social-science sequence analysis, with its R package TraMineR, developed index plots, chronograms and frequency plots for life courses and careers \cite{gabadinho:2011:traminer,brzinsky:2014:graphical,fasang:2014:rfsp}. Process mining contributed the dotted chart \cite{song:2007:dotted}, bioinformatics the sequence logo \cite{schneider:1990:logos}, and text visualization the arc diagram \cite{wattenberg:2002:arcs}. The second half of the chapter deals with two situations in which the usual pattern set is the wrong summary: a log without case boundaries, where episodes replace sequential patterns \cite{mannila:1997:episodes}, and a pattern set too large to read, where a summary by the minimum description length principle replaces it \cite{vreeken:2011:krimp,tatti:2012:sqs}.
+
+\section{Theory}\label{sec:seq:theory}
+
+\subsection{Index plots, chronograms and frequency plots}\label{sec:seq:index}
+
+A \emph{sequence index plot} draws sequence $i$ as row $i$ of colored cells, one cell per element \cite{brzinsky:2014:graphical}. What it shows depends on the order of the rows: sorting by length shows the distribution of lengths, sorting by the first events shows the beginnings, and sorting by a pattern puts the supporting sequences first. \code{spmviz} adds the patterns to the picture: the earliest occurrence of each highlighted pattern is marked in every sequence that contains it, so the plot answers where a frequent sequence occurs and what surrounds it.
+
+The \emph{state distribution plot} or chronogram stacks, at every position $t$, the shares of the events among the sequences that are still running at $t$ \cite{gabadinho:2011:traminer}; a line adds the cross-sectional entropy $-\sum_e p_t(e)\log_2p_t(e)$, which is low where the cases are synchronized and high where they diverge. The \emph{sequence frequency plot} draws the most frequent complete sequences as stacked rows with heights proportional to their frequency \cite{gabadinho:2011:traminer}. It is the right view when whole sequences repeat, as in short web sessions or standardized procedures, and an uninformative one when every case is unique.
+
+\subsection{Dotted charts}\label{sec:seq:dotted}
+
+The dotted chart plots every event as a dot at its time and its case \cite{song:2007:dotted}. With relative times (time since the start of the case) it shows how long the cases take and when the events happen within them; with absolute times it shows bursts, shifts and seasonality. A highlighted pattern is drawn as a line through its earliest occurrence in each case, which shows its typical position and duration. The duration of the occurrences of several patterns is summarized in a box plot per pattern; with \code{gap\_unit="time"} the same durations become span constraints for mining (\cref{sec:found:containment}).
+
+\subsection{Sequence logos}\label{sec:seq:logo}
+
+Aligning the sequences at the first occurrence of an anchor $\alpha$ gives, at every relative position $j$ (negative before $\alpha$, positive after), a distribution $p_j(e)$ of the events found there. The sequence logo stacks the events of each column with heights $p_j(e)\,R_j$, where
+\begin{equation}
+R_j=\log_2K-H_j,\qquad H_j=-\sum_e p_j(e)\log_2p_j(e),
+\label{eq:seq:logo}
+\end{equation}
+is the information content of the column in bits and $K$ the size of the alphabet \cite{schneider:1990:logos}. Conserved positions --- steps that almost always come at that distance from the anchor --- are tall, variable positions are low. The logo is the aligned counterpart of the continuation-entropy tree of \cref{sec:trees:entropy}: the tree measures uncertainty given the whole prefix, the logo given only the distance from the anchor. Without an anchor the columns are the first positions of the sequences.
+
+\subsection{Arc diagrams}\label{sec:seq:arc}
+
+The arc diagram of Wattenberg draws one long sequence on a line and joins the consecutive non-overlapping occurrences of every maximal repeated contiguous subsequence by a semicircle, whose thickness is the length of the repeat \cite{wattenberg:2002:arcs}. Large arcs between distant parts reveal the form of a piece of music, a text or a long log: a refrain returns, a bridge stands apart. It complements the frequent sequences of a database: it finds what repeats \emph{within} one sequence.
+
+\subsection{Episodes}\label{sec:seq:episodes}
+
+Many alarm and event logs have no natural case identifier: they are one long stream of timestamped events. Mannila, Toivonen and Verkamo defined \emph{episodes} for this setting \cite{mannila:1997:episodes}. A \emph{serial} episode is an ordered sequence of events, a \emph{parallel} episode a set of events in any order. Given a window width $w$, WINEPI slides a window $[s,s+w)$ over the stream and defines the frequency of an episode as the share of the windows that contain it; MINEPI counts its \emph{minimal occurrences}, time intervals $[t_s,t_e]$ of width below $w$ that contain the episode and no shorter interval inside them does. A window $[s,s+w)$ contains the occurrence $[t_s,t_e]$ exactly when $t_e-w<s\le t_s$, so the WINEPI frequency of a serial episode is the total length of the union of these intervals over its minimal occurrences, divided by the length $T+w$ of the range of window starts; \code{spmviz} computes it this way, without materializing the windows. Serial episodes are grown one event at a time from the minimal occurrences of their prefixes, parallel episodes level by level, as in GSP. The \emph{episode timeline} draws the minimal occurrences of the top episodes as segments on the time axis, one row per episode.
+
+\subsection{Summaries by minimum description length}\label{sec:seq:mdl}
+
+The minimum description length (MDL) principle selects the set of patterns that compresses the data best: the best model is the one that minimizes the length of the model plus the length of the data encoded with it. Krimp applied the principle to itemsets \cite{vreeken:2011:krimp}, SQS \cite{tatti:2012:sqs} and SQUISH \cite{bhattacharyya:2017:squish} to event sequences, and Sequence Synopsis to the visual summary of event data \cite{chen:2018:synopsis}. \code{spmviz} implements a transparent variant. A \emph{code table} $\mathcal{CT}$ contains the single events and a set of contiguous patterns. Every sequence is covered greedily from left to right by the code table, longest patterns first; the \emph{usage} $u(X)$ of a code $X$ is the number of times it is used in the covers, and its code length is the Shannon code length $-\log_2\bigl(u(X)/\sum_Yu(Y)\bigr)$. The total description length is
+\begin{equation}
+L(\mathcal{CT},\Ds)=L(\mathcal{CT})+L(\Ds\mid\mathcal{CT}),\qquad
+L(\Ds\mid\mathcal{CT})=\sum_X u(X)\Bigl(-\log_2\frac{u(X)}{\sum_Yu(Y)}\Bigr),
+\label{eq:seq:mdl}
+\end{equation}
+where $L(\mathcal{CT})$ encodes every pattern of the table by the codes of its events in the singleton table and by its own code. Candidate patterns, the contiguous frequent sequences, are tried in order of decreasing $\supp(X)\,(|X|-1)$, the number of codes a pattern could save in the covers, and kept when they shorten $L$; a final pass removes patterns whose removal shortens it further. The result is a handful of patterns that together explain the data, with the compression ratio $L(\mathcal{CT},\Ds)/L(\mathcal{CT}_0,\Ds)$ against the singleton-only table $\mathcal{CT}_0$ as a measure of how much structure they capture. The \emph{cover plot} shows the sequences as rows and colors every run of elements by the pattern that covers it.
+
+\begin{algobox}{Greedy MDL summary}{seq:mdl}
+\begin{algorithm}[H]
+\KwIn{database $\Ds$, candidate contiguous patterns $C$, maximum number of patterns $k$}
+\KwOut{code table $\mathcal{CT}$ and the covers of the sequences}
+$\mathcal{CT}\leftarrow$ singletons; $L^\ast\leftarrow L(\mathcal{CT},\Ds)$\;
+\ForEach{$X\in C$ in order of decreasing $\supp(X)\,(|X|-1)$}{
+  cover $\Ds$ with $\mathcal{CT}\cup\{X\}$ (left to right, longest code first) and compute $L$ by \cref{eq:seq:mdl}\;
+  \lIf{$L<L^\ast$}{$\mathcal{CT}\leftarrow\mathcal{CT}\cup\{X\}$, $L^\ast\leftarrow L$}
+  \lIf{$\mathcal{CT}$ has $k$ patterns}{\textbf{break}}
+}
+\ForEach{pattern $X\in\mathcal{CT}$}{\lIf{removing $X$ shortens $L$}{remove $X$}}
+\end{algorithm}
+\end{algobox}
+
+\begin{summarybox}{Sequence views and summaries}
+\begin{itemize}[leftmargin=*]
+\item Index plots show every case; sorted and annotated by patterns they show where a pattern occurs.
+\item Chronograms show the distribution of events by position, frequency plots the most common complete sequences.
+\item Dotted charts add time; sequence logos align the cases at an anchor and measure how conserved each step is.
+\item Arc diagrams find the repeats within one long sequence.
+\item Episodes are the patterns of a stream without cases; MDL summaries replace hundreds of patterns by a few that compress the data.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in spmviz}\label{sec:seq:using}
+
+\code{plot\_sequence\_index(db, sort, highlight)}, \code{plot\_state\_distribution}, \code{plot\_sequence\_frequency}, \code{plot\_dotted\_chart(db, highlight)}, \code{plot\_gap\_distribution}, \code{plot\_sequence\_logo(db, anchor)} and \code{plot\_arc\_diagram(sequence)} draw the sequence views. \code{mine\_episodes(events, times, window, ...)} with \code{min\_frequency} (WINEPI) or \code{min\_count} (MINEPI) and \code{kind} returns an \code{EpisodeSet} (a \code{PatternSet} with frequencies and minimal occurrences), drawn by \code{plot\_episode\_timeline}. \code{mdl\_summary(db, min\_support, max\_length, max\_patterns)} returns an \code{MDLSummary} with the selected patterns, their usages, the covers and the description lengths, drawn by \code{plot\_cover}.
+
+\section{Examples}\label{sec:seq:examples}
+
+\paragraph{Index plots.} \Cref{fig:seq:ex1a} shows eighty synthetic alarm floods sorted by two patterns, the pump cascade $\seq{\ev{P-LOWFLOW}\ \ev{P-TRIP}\ \ev{OP-PUMPSTART}}$ and the cooling pair $\seq{\ev{C-HITEMP}\ \ev{C-VALVE}}$; their earliest occurrences are marked, and the floods that contain them come first. Sorted by length (\cref{fig:seq:ex1b}), the same plot shows how long the floods are.
+
+\pysnippet{examples/06_sequences/plot_01_index_plot.py}{index}
+
+\exfig[0.95\textwidth]{06_sequences/plot_01_index_plot_1}{Index plot of eighty alarm floods sorted by two highlighted patterns, whose earliest occurrences are marked.}{seq:ex1a}
+
+\exfig[0.85\textwidth]{06_sequences/plot_01_index_plot_2}{The same floods sorted by length.}{seq:ex1b}
+
+\paragraph{Chronogram and frequency plot.} The chronogram of the daily routines (\cref{fig:seq:ex2a}) shows the day unfolding position by position: waking up and coffee at the start, work in the middle, dinner, television and sleep at the end; the entropy line is low at the ends of the day and high in its middle. The sequence frequency plot of the web shop (\cref{fig:seq:ex2b}) shows that the ten most frequent complete journeys make up 59\% of all journeys.
+
+\pysnippet{examples/06_sequences/plot_02_chronogram_frequency.py}{chronogram}
+
+\exfig[0.8\textwidth]{06_sequences/plot_02_chronogram_frequency_1}{The state distribution plot (chronogram) of the daily routines, with the cross-sectional entropy (line, right axis).}{seq:ex2a}
+
+\exfig[0.75\textwidth]{06_sequences/plot_02_chronogram_frequency_2}{The ten most frequent complete web-shop journeys, bar heights proportional to their frequency.}{seq:ex2b}
+
+\paragraph{Dotted chart.} \Cref{fig:seq:ex3a} plots the events of 120 synthetic alarm floods against the time since the start of the flood; the line through the pump cascade shows where in the flood it happens and how long it takes. \Cref{fig:seq:ex3b} summarizes the time spans of the occurrences of the most frequent patterns as box plots.
+
+\pysnippet{examples/06_sequences/plot_03_dotted_chart.py}{dotted}
+
+\exfig[0.85\textwidth]{06_sequences/plot_03_dotted_chart_1}{Dotted chart of 120 alarm floods (time since the start of each flood); the line follows the pump cascade.}{seq:ex3a}
+
+\exfig[0.75\textwidth]{06_sequences/plot_03_dotted_chart_2}{Time spans of the occurrences of the most frequent patterns.}{seq:ex3b}
+
+\paragraph{Sequence logos.} Around the first visit to the cart (\cref{fig:seq:ex4a}) the logo is tallest at the cart itself and at the position just before it, mostly a product page; the positions further away are more variable. The logo of the first notes of the melody phrases (\cref{fig:seq:ex4b}) shows the probabilities of the notes, without information weighting.
+
+\pysnippet{examples/06_sequences/plot_04_sequence_logo.py}{logo}
+
+\exfig[0.75\textwidth]{06_sequences/plot_04_sequence_logo_1}{Sequence logo of the web-shop journeys around the first visit to the cart; heights in bits.}{seq:ex4a}
+
+\exfig[0.7\textwidth]{06_sequences/plot_04_sequence_logo_2}{The first notes of the phrases of thirteen songs (probabilities).}{seq:ex4b}
+
+\paragraph{Arc diagrams of melodies.} The arc diagram of Beethoven's \emph{Ode to Joy} (\cref{fig:seq:ex5a}) shows its form at once: the opening phrase returns, joined by the largest arcs, while the bridge stands apart. \emph{Twinkle, Twinkle, Little Star} (\cref{fig:seq:ex5b}) repeats its first phrase at the end and its middle phrase twice.
+
+\pysnippet{examples/06_sequences/plot_05_arc_diagram.py}{arc}
+
+\exfig[0.8\textwidth]{06_sequences/plot_05_arc_diagram_1}{Arc diagram of \emph{Ode to Joy}: repeats of at least three notes.}{seq:ex5a}
+
+\exfig[0.75\textwidth]{06_sequences/plot_05_arc_diagram_2}{Arc diagram of \emph{Twinkle, Twinkle, Little Star}.}{seq:ex5b}
+
+\paragraph{Episodes of an alarm stream.} The busiest day of the alkylation plant, 1,150 events, is treated as one stream with times in minutes. With a ten-minute window, the most frequent serial episode of two events is $\seq{\ev{O1132}\ \ev{O1136}}$, contained in 8\% of the windows, with 12 minimal occurrences; \cref{fig:seq:ex6} draws the minimal occurrences of the eight most frequent serial episodes.
+
+\pysnippet{examples/06_sequences/plot_06_episodes.py}{episodes}
+
+\exfig[0.85\textwidth]{06_sequences/plot_06_episodes_1}{Minimal occurrences of the eight most frequent serial episodes of the busiest day of the alarm log (window ten minutes); the numbers are WINEPI frequencies.}{seq:ex6}
+
+\paragraph{A summary in a few patterns.} From the contiguous frequent sequences of the daily routines, the MDL summary keeps eight patterns that shorten the description to 76\% of the singleton code (\cref{fig:seq:ex7}); among them are the three persona-specific mornings and the evenings $\seq{\ev{work}\ \ev{commute}\ \ev{gym}\ \ev{dinner}\ \ev{tv}\ \ev{sleep}}$. Allowing 2, 5, 10 or 20 patterns gives compression ratios of 0.93, 0.90, 0.77 and 0.73: the first patterns explain most of the structure.
+
+\pysnippet{examples/06_sequences/plot_07_mdl_summary.py}{mdl}
+
+\exfig[0.95\textwidth]{06_sequences/plot_07_mdl_summary_1}{The MDL cover of forty days: every run of activities is colored by the summary pattern that covers it.}{seq:ex7}
