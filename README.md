@@ -5,6 +5,7 @@
 [![tests](https://github.com/ComplexSystemsIntelligence/spmviz/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/spmviz/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/spmviz)
 [![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/spmviz/book.html)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646313.svg)](https://doi.org/10.5281/zenodo.24646313)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/spmviz/blob/main/LICENSE)
 
 **spmviz** mines frequent sequences from event logs — clicks, alarms, operator
@@ -72,7 +73,7 @@ sv.predict_next(ps, [0, 1])                               # what comes next
 
 Please cite the toolbox and the original NBVFS paper (see `CITATION.cff`):
 
-> J. Abonyi, L. Bántay, *spmviz: mining and visualizing frequent sequences in Python*, version 1.0, 2026.
+> J. Abonyi, L. Bántay, *spmviz: mining and visualizing frequent sequences in Python*, version 1.0.1, 2026, doi:[10.5281/zenodo.24646314](https://doi.org/10.5281/zenodo.24646314).
 >
 > L. Bántay, J. Abonyi, Network-based visualisation of frequent sequences, *PLOS ONE* 19(5) (2024) e0301262, doi:10.1371/journal.pone.0301262.
 

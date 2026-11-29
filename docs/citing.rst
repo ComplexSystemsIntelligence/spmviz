@@ -6,7 +6,10 @@ the original publications of the methods you use — every docstring and every
 chapter of the book lists them.
 
    J. Abonyi, L. Bántay, *spmviz: mining and visualizing frequent sequences in
-   Python*, version 1.0, 2026.
+   Python*, version 1.0.1, 2026,
+   `doi:10.5281/zenodo.24646314 <https://doi.org/10.5281/zenodo.24646314>`__.
+
+The concept DOI `10.5281/zenodo.24646313 <https://doi.org/10.5281/zenodo.24646313>`__ always resolves to the latest version.
 
 The network-based visualization of frequent sequences is described in
 

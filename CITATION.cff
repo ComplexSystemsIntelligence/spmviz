@@ -4,6 +4,14 @@ type: software
 title: "spmviz: mining and visualizing frequent sequences in Python"
 version: "1.0.1"
 date-released: 2026-11-29
+doi: 10.5281/zenodo.24646314
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24646314
+    description: "Version 1.0.1 (Zenodo)"
+  - type: doi
+    value: 10.5281/zenodo.24646313
+    description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/spmviz"
 url: "https://complexsystemsintelligence.github.io/spmviz"
