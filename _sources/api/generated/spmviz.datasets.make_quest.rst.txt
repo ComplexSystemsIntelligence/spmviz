@@ -1,0 +1,12 @@
+﻿spmviz.datasets.make\_quest
+===========================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: make_quest
+
+.. include:: spmviz.datasets.make_quest.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

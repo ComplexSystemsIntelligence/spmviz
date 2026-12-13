@@ -1,0 +1,12 @@
+﻿spmviz.io.read\_spmf
+====================
+
+.. currentmodule:: spmviz.io
+
+.. autofunction:: read_spmf
+
+.. include:: spmviz.io.read_spmf.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

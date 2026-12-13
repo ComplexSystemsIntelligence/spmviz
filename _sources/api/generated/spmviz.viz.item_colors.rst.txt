@@ -1,0 +1,12 @@
+﻿spmviz.viz.item\_colors
+=======================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: item_colors
+
+.. include:: spmviz.viz.item_colors.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

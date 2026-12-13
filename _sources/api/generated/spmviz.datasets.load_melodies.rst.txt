@@ -1,0 +1,12 @@
+﻿spmviz.datasets.load\_melodies
+==============================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: load_melodies
+
+.. include:: spmviz.datasets.load_melodies.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

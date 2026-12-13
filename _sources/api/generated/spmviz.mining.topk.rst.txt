@@ -1,0 +1,12 @@
+﻿spmviz.mining.topk
+==================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: topk
+
+.. include:: spmviz.mining.topk.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

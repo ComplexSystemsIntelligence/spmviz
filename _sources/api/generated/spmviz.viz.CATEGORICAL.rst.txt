@@ -1,0 +1,6 @@
+﻿spmviz.viz.CATEGORICAL
+======================
+
+.. currentmodule:: spmviz.viz
+
+.. autodata:: CATEGORICAL

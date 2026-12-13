@@ -1,0 +1,12 @@
+﻿spmviz.measures.contrast
+========================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: contrast
+
+.. include:: spmviz.measures.contrast.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

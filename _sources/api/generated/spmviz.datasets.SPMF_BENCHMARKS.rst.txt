@@ -1,0 +1,6 @@
+﻿spmviz.datasets.SPMF\_BENCHMARKS
+================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autodata:: SPMF_BENCHMARKS

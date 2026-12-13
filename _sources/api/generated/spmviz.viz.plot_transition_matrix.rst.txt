@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_transition\_matrix
+===================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_transition_matrix
+
+.. include:: spmviz.viz.plot_transition_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

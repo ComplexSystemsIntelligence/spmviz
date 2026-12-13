@@ -1,0 +1,12 @@
+﻿spmviz.mining.cmspam
+====================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: cmspam
+
+.. include:: spmviz.mining.cmspam.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

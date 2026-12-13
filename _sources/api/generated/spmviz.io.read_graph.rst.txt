@@ -1,0 +1,12 @@
+﻿spmviz.io.read\_graph
+=====================
+
+.. currentmodule:: spmviz.io
+
+.. autofunction:: read_graph
+
+.. include:: spmviz.io.read_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

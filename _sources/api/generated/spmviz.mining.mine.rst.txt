@@ -1,0 +1,12 @@
+﻿spmviz.mining.mine
+==================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: mine
+
+.. include:: spmviz.mining.mine.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

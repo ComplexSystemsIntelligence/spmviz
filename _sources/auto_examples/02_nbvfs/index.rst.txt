@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_02_nbvfs:
+
+Network-based visualisation of frequent sequences (NBVFS)
+----------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Bántay &amp; Abonyi (2024) draw frequent sequences as a network: every sequence is a node, and an edge joins it to each of its one-event extensions. The edge weight is the confidence of the extension, c(\varphi_j)=\sigma(\varphi_j)/\sigma(\varphi_i): the share of the sequences containing \varphi_i that continue with the added event. Node color is the length, node size the cumulative confidence (the share of the start event&#x27;s sequences that reach the node). With a maximum gap the frequent sequences are prefix-closed, so the network is a forest rooted at the frequent single events.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_01_weighted_network_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_01_weighted_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NBVFS-WN: the weighted extension network</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The weighted network only links a sequence with its direct extensions. The CM map gives every pair of sequences a similarity: adjacent sequences have the confidence of their extension, and sequences further apart in the same tree the largest product of confidences along a path (a max-product transitive closure \mathbf{A}^). Metric multidimensional scaling of \mathbf{D}=\mathbf{1}-\mathbf{A}^ places similar sequences close together; node size is the support, color the starting event, edges join a sequence to its parent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_02_confidence_mds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_02_confidence_mds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NBVFS-CM: confidence-based MDS map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The third map ignores the tree structure: two sequences are similar when they are supported by the same traces (Jaccard similarity of their supporting sequence sets). Groups of sequences that occur together — the events of a sub-process running in parallel with others — form clusters. The synthetic alarm floods below interleave cascades of four sub-processes (pump, cooling, compressor, separator) with nuisance alarms; the TM map separates the four cascades without knowing them.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_03_transaction_mds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_03_transaction_mds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">NBVFS-TM: transaction-based MDS map</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The log of a hydrofluoric-acid alkylation plant (Bántay &amp; Abonyi, 2024): 28,536 alarms (codes 100–499, printed A…) and operator actions (codes above 1000, printed O…) in 3,956 traces. As in the paper, CM-SPAM mines it with 1% minimum support and maximum gap 2. The three maps answer three questions: which alarm follows which (WN), which scenarios belong to the same alarm chain (CM), and which scenarios occur in the same traces (TM).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_04_alarm_log_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_04_alarm_log`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The industrial alarm log of the paper</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The paper closes with two open questions: how to combine similarity measures, and how to segment the network into groups. Here the confidence (tree structure), transaction (co-occurrence) and content (longest common subsequence) similarities are fused by similarity network fusion (Wang et al., 2014), and Louvain communities of the similarity graph are extracted. Each community is a candidate sub-process; its supporting traces form a sub-log.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_nbvfs/images/thumb/sphx_glr_plot_05_fused_similarity_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_nbvfs/plot_05_fused_similarity`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond the paper: fused similarities and pattern communities</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_nbvfs/plot_01_weighted_network
+   /auto_examples/02_nbvfs/plot_02_confidence_mds
+   /auto_examples/02_nbvfs/plot_03_transaction_mds
+   /auto_examples/02_nbvfs/plot_04_alarm_log
+   /auto_examples/02_nbvfs/plot_05_fused_similarity
+

@@ -1,0 +1,12 @@
+﻿spmviz.datasets.benchmark\_table
+================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: benchmark_table
+
+.. include:: spmviz.datasets.benchmark_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

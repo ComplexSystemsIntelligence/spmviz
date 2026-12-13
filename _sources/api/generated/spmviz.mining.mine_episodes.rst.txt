@@ -1,0 +1,12 @@
+﻿spmviz.mining.mine\_episodes
+============================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: mine_episodes
+
+.. include:: spmviz.mining.mine_episodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

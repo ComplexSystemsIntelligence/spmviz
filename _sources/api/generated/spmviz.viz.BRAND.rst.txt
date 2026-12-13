@@ -1,0 +1,6 @@
+﻿spmviz.viz.BRAND
+================
+
+.. currentmodule:: spmviz.viz
+
+.. autodata:: BRAND

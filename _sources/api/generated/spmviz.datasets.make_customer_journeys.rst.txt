@@ -1,0 +1,12 @@
+﻿spmviz.datasets.make\_customer\_journeys
+========================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: make_customer_journeys
+
+.. include:: spmviz.datasets.make_customer_journeys.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

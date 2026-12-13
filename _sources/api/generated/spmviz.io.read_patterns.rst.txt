@@ -1,0 +1,12 @@
+﻿spmviz.io.read\_patterns
+========================
+
+.. currentmodule:: spmviz.io
+
+.. autofunction:: read_patterns
+
+.. include:: spmviz.io.read_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

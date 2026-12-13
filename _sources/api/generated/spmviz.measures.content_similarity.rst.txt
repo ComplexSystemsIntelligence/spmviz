@@ -1,0 +1,12 @@
+﻿spmviz.measures.content\_similarity
+===================================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: content_similarity
+
+.. include:: spmviz.measures.content_similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

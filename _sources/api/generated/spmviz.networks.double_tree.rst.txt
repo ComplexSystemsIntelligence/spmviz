@@ -1,0 +1,12 @@
+﻿spmviz.networks.double\_tree
+============================
+
+.. currentmodule:: spmviz.networks
+
+.. autofunction:: double_tree
+
+.. include:: spmviz.networks.double_tree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

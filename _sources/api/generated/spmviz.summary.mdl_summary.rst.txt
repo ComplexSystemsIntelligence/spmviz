@@ -1,0 +1,12 @@
+﻿spmviz.summary.mdl\_summary
+===========================
+
+.. currentmodule:: spmviz.summary
+
+.. autofunction:: mdl_summary
+
+.. include:: spmviz.summary.mdl_summary.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

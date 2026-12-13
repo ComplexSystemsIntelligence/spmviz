@@ -1,0 +1,12 @@
+﻿spmviz.datasets.load\_prefixspan\_example
+=========================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: load_prefixspan_example
+
+.. include:: spmviz.datasets.load_prefixspan_example.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

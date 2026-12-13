@@ -1,0 +1,6 @@
+﻿spmviz.viz.OKABE\_ITO
+=====================
+
+.. currentmodule:: spmviz.viz
+
+.. autodata:: OKABE_ITO

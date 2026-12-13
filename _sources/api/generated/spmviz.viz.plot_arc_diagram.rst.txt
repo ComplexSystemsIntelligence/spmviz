@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_arc\_diagram
+=============================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_arc_diagram
+
+.. include:: spmviz.viz.plot_arc_diagram.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

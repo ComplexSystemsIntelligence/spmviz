@@ -1,0 +1,12 @@
+﻿spmviz.layout.tree\_layout
+==========================
+
+.. currentmodule:: spmviz.layout
+
+.. autofunction:: tree_layout
+
+.. include:: spmviz.layout.tree_layout.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

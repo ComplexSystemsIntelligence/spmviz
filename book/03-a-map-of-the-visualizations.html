@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 A map of the visualizations of frequent sequences · Mining and Visualizing Frequent Sequences in Python</title>
+<meta name="description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<meta name="author" content="János Abonyi, László Bántay" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/spmviz/book/03-a-map-of-the-visualizations.html" />
+<meta property="og:title" content="3 A map of the visualizations of frequent sequences · Mining and Visualizing Frequent Sequences in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/spmviz/book/03-a-map-of-the-visualizations.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/spmviz/book/cover.png" />
+<meta property="og:description" content="Open-access book on mining and visualizing frequent sequences in Python with the spmviz toolbox: sequential pattern mining with constraints, the network-based visualization of frequent sequences, trees, flows, higher-order networks, matrices, landscapes and sequence views, with runnable examples on click-streams, alarm logs and benchmark databases." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Mining and Visualizing Frequent Sequences in Python</b><small>The spmviz toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../spmviz-book.pdf'>PDF</a><a href='../spmviz-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-sequences-patterns-and-their-mining.html'><span class='num'>2</span>Sequences, patterns and their mining</a></li><li class='current'><a href='03-a-map-of-the-visualizations.html'><span class='num'>3</span>A map of the visualizations of frequent sequences</a></li><li><a href='04-network-based-visualization-of-frequent.html'><span class='num'>4</span>Network-based visualization of frequent sequences</a></li><li><a href='05-trees-of-prefixes-and-patterns.html'><span class='num'>5</span>Trees of prefixes and patterns</a></li><li><a href='06-flows-and-transitions.html'><span class='num'>6</span>Flows and transitions</a></li><li><a href='07-matrices-maps-and-sets.html'><span class='num'>7</span>Matrices, maps and sets</a></li><li><a href='08-sequence-views-and-summaries.html'><span class='num'>8</span>Sequence views and summaries</a></li><li><a href='09-interoperability.html'><span class='num'>9</span>Interoperability</a></li><li><a href='10-benchmarks-and-case-studies.html'><span class='num'>10</span>Benchmarks and case studies</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-nbvfs-scripts-to.html'><span class='num'>B</span>From the NbVFS scripts to spmviz</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="a-map-of-the-visualizations-of-frequent-sequences"><span class="titlemark">Chapter 3</span><br/> <a id="x5-280003"></a>A map of the visualizations of frequent sequences</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Visualizations of event sequences and of frequent sequences have been
+proposed in at least four communities: data mining, visual analytics, process
+mining, and social-science sequence analysis. This chapter surveys them and
+arranges them by the object they draw — individual sequences, transitions,
+prefix structures, pattern sets, or the relation between patterns and sequences —
+and by the question they answer. The arrangement is the plan of the following
+chapters, and its last table lists, for every technique, its origin and its
+implementation in <span class="ec-lmtt-10x-x-109">spmviz</span>.
+</p>
+</div>
+<h3 class="sectionHead" id="problem-and-idea2"><span class="titlemark">3.1   </span> <a id="x5-290003.1"></a>Problem and idea</h3>
+<!-- l. 8 --><p class="noindent">The visual analysis of event sequences has been surveyed several times. Guo and
+co-authors organize more than a hundred systems by the analysis task
+(summarization, prediction, anomaly detection, comparison) and by the visual
+representation [<a id="x5-29001"></a><a id="page.59"></a><a href="#X0-guo_2022_survey">14</a>]; Yeshchenko and Mendling survey event-sequence
+analysis and visualization across process mining and visual analytics [<a id="x5-29002"></a><a href="#X0-yeshchenko_2024_survey">15</a>];
+Jentner and Keim review the visualization of patterns, sequential ones
+included [<a id="x5-29003"></a><a href="#X0-jentner_2019_patterns">16</a>]. The surveys agree on a basic distinction. Some views draw
+the <span class="ec-lmri-10x-x-109">sequences </span>— one row per case, or an aggregation of all cases into
+a tree or a flow — and let the eye find the patterns. Others draw the
+<span class="ec-lmri-10x-x-109">patterns </span>that an algorithm has found, as a list, a network, a lattice or a
+map. A third group connects the two by laying patterns back onto the
+sequences that support them. For an analyst who has mined frequent
+sequences, a more useful organization starts from the relation the view makes
+visible, because the relation determines the questions that the view can
+answer.
+   
+</p>
+<h3 class="sectionHead" id="five-objects-five-families"><span class="titlemark">3.2   </span> <a id="x5-300003.2"></a>Five objects, five families</h3>
+<!-- l. 12 --><p class="noindent">Figure <a href="#five-families-of-visualizations-of-event-sequences-and-frequent-sequences">3.1</a> arranges the techniques by the object they draw, from the individual
+sequence to the pattern set.
+</p>
+<figure class="figure">
+<!-- l. 15 --><p class="noindent" id="five-families-of-visualizations-of-event-sequences-and-frequent-sequences"><img alt="Figure 3.1" src="main_web3x.svg"/>
+<a id="x5-30001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1. </span></span><span class="content"><span class="ec-lmr-10">Five families of visualizations, arranged by the object they draw. From
+the left, the views aggregate the cases more and more; from the right, they abstract
+the data by mining. Pattern-centred views (red and purple) are the subject of most
+of the new methods of the book.</span>
+</span></figcaption><!-- tex4ht:label?: x5-30001r1  -->
+</figure>
+<!-- l. 33 --><p class="noindent"><span class="paragraphHead" id="sequences"> <a id="x5-31000"></a><span class="ec-lmbx-10x-x-109">Sequences.</span></span>
+   The <span class="ec-lmri-10x-x-109">sequence index plot </span>of social-science sequence analysis draws every case
+as a row of colored cells [<a id="x5-31001"></a><a id="page.63"></a><a href="#X0-gabadinho_2011_traminer">18</a>, <a id="x5-31002"></a><a href="#X0-brzinsky_2014_graphical">19</a>]. It hides nothing, which is its strength for a few
+hundred cases and its weakness for more; sorting the rows (by a pattern, by
+length, by a clustering) decides what can be seen. The <span class="ec-lmri-10x-x-109">state distribution
+plot </span>or chronogram stacks the states seen at each position, the <span class="ec-lmri-10x-x-109">sequence
+frequency plot </span>the most frequent complete sequences [<a href="#X0-gabadinho_2011_traminer">18</a>], and the relative
+frequency sequence plot of Fasang and Liao draws representative sequences of
+equal-sized groups [<a id="x5-31003"></a><a href="#X0-fasang_2014_rfsp">39</a>]. Process mining contributed the <span class="ec-lmri-10x-x-109">dotted chart</span>,
+which places every event at its time and case [<a id="x5-31004"></a><a href="#X0-song_2007_dotted">40</a>], bioinformatics the
+<span class="ec-lmri-10x-x-109">sequence logo</span>, which stacks the symbols of aligned positions with heights
+proportional to their information content [<a id="x5-31005"></a><a href="#X0-schneider_1990_logos">41</a>], and text visualization
+the <span class="ec-lmri-10x-x-109">arc diagram</span>, which joins repeated subsequences of one long string
+[<a id="x5-31006"></a><a href="#X0-wattenberg_2002_arcs">42</a>].
+   
+</p>
+<!-- l. 35 --><p class="noindent"><span class="paragraphHead" id="transitions"> <a id="x5-32000"></a><span class="ec-lmbx-10x-x-109">Transitions.</span></span>
+   The simplest aggregation keeps consecutive pairs only. The <span class="ec-lmri-10x-x-109">directly-follows
+graph </span>of process mining [<a id="x5-32001"></a><a href="#X0-vanderaalst_2016_pm">17</a>] and the first-order Markov chain are the same
+object; drawn as a matrix it becomes the transition matrix, drawn step by step it
+becomes MatrixWave, a chain of transition matrices between consecutive
+positions [<a id="x5-32002"></a><a href="#X0-zhao_2015_matrixwave">43</a>], and drawn on a circle it becomes a chord diagram [<a id="x5-32003"></a><a href="#X0-krzywinski_2009_circos">44</a>]. Sankey or
+alluvial diagrams follow the cases from step to step [<a id="x5-32004"></a><a href="#X0-riehmann_2005_sankey">45</a>]; Frequence used them to
+show frequent event sequences of patients [<a id="x5-32005"></a><a href="#X0-perer_2014_frequence">46</a>], and DecisionFlow extended them
+to thousands of event types [<a id="x5-32006"></a><a href="#X0-gotz_2014_decisionflow">47</a>]. Sequence braiding draws the flows of sequences
+together with their attributes [<a id="x5-32007"></a><a href="#X0-dibartolomeo_2021_braiding">48</a>]. All first-order views forget where a case came
+from. Higher-order networks keep this memory where it matters: Rosvall and
+co-authors showed that second-order Markov dynamics change the communities
+found in flow networks [<a id="x5-32008"></a><a href="#X0-rosvall_2014_memory">49</a>], and Xu, Wickramarathne and Chawla introduced
+variable-order networks in which a node may carry its recent history
+[<a id="x5-32009"></a><a href="#X0-xu_2016_hon">50</a>].
+   
+</p>
+<!-- l. 37 --><p class="noindent"><span class="paragraphHead" id="prefix-structures"> <a id="x5-33000"></a><span class="ec-lmbx-10x-x-109">Prefix structures.</span></span>
+   Merging the common prefixes of the sequences gives a tree, the oldest
+aggregation of event sequences. The <span class="ec-lmri-10x-x-109">sunburst </span>draws it as rings [<a id="x5-33001"></a><a id="page.64"></a><a href="#X0-stasko_2000_sunburst">51</a>], the <span class="ec-lmri-10x-x-109">icicle </span>as
+stacked bars [<a id="x5-33002"></a><a href="#X0-kruskal_1983_icicle">52</a>]; Session Viewer applied such views to web sessions [<a id="x5-33003"></a><a href="#X0-lam_2007_sessionviewer">53</a>],
+LifeFlow placed every node at the mean time since the start [<a id="x5-33004"></a><a href="#X0-wongsuphasawat_2011_lifeflow">54</a>], EventFlow
+simplified the tree by merging rare branches [<a id="x5-33005"></a><a href="#X0-monroe_2013_eventflow">55</a>], and CoreFlow extracted the
+branching patterns from it [<a id="x5-33006"></a><a href="#X0-liu_2017_coreflow">56</a>]. The <span class="ec-lmri-10x-x-109">word tree </span>of Wattenberg and Viégas grows
+the tree from a chosen word [<a id="x5-33007"></a><a href="#X0-wattenberg_2008_wordtree">57</a>]; the <span class="ec-lmri-10x-x-109">double tree </span>grows it in both directions [<a id="x5-33008"></a><a href="#X0-culy_2010_doubletree">58</a>],
+and Krause and co-authors enriched double trees of event sequences with
+category-based comparison [<a id="x5-33009"></a><a href="#X0-krause_2023_doubletrees">59</a>]. ActiviTree explores activity sequences by graph
+similarity [<a id="x5-33010"></a><a href="#X0-vrotsou_2009_activitree">60</a>].
+   
+</p>
+<!-- l. 39 --><p class="noindent"><span class="paragraphHead" id="pattern-sets"> <a id="x5-34000"></a><span class="ec-lmbx-10x-x-109">Pattern sets.</span></span>
+   Systems that mine first and draw afterwards usually show the patterns as a
+list of glyphs, linked to other views: Frequence [<a id="x5-34001"></a><a href="#X0-perer_2014_frequence">46</a>], the clinical event-pattern
+methodology of Gotz, Wang and Perer [<a id="x5-34002"></a><a href="#X0-gotz_2014_clinical">61</a>], the clickstream explorer of Liu
+and co-authors [<a id="x5-34003"></a><a href="#X0-liu_2017_clickstreams">62</a>], and the pattern-growth explorer of Vrotsou and
+Nordman, which lets the analyst steer the mining itself [<a id="x5-34004"></a><a href="#X0-vrotsou_2019_patterngrowth">63</a>]. Stolper, Perer
+and Gotz plotted the patterns as points in the plane of two measures
+while the mining was still running [<a id="x5-34005"></a><a href="#X0-stolper_2014_progressive">64</a>]. Association-rule visualization
+contributed the grouped matrix of Hahsler and Karpienko [<a id="x5-34006"></a><a href="#X0-hahsler_2017_grouped">65</a>, <a id="x5-34007"></a><a href="#X0-hahsler_2017_arulesviz">66</a>], and set
+visualization the UpSet plot [<a id="x5-34008"></a><a href="#X0-lex_2014_upset">67</a>]. Summaries by the minimum description
+length principle select a few patterns that compress the data [<a id="x5-34009"></a><a href="#X0-vreeken_2011_krimp">68</a>, <a id="x5-34010"></a><a href="#X0-tatti_2012_sqs">69</a>, <a id="x5-34011"></a><a href="#X0-bhattacharyya_2017_squish">70</a>],
+and Sequence Synopsis draws such a summary as a set of representative
+paths [<a id="x5-34012"></a><a href="#X0-chen_2018_synopsis">71</a>]. The network-based views of Bántay and Abonyi draw the
+pattern set itself as a weighted network of extensions and as two maps
+[<a id="x5-34013"></a><a href="#X0-bantay_2024_nbvfs">1</a>].
+   
+</p>
+<!-- l. 41 --><p class="noindent"><span class="paragraphHead" id="patterns-and-sequences"> <a id="x5-35000"></a><span class="ec-lmbx-10x-x-109">Patterns and sequences.</span></span>
+   The relation between a pattern set and the cases is a binary matrix, the
+pattern–sequence incidence matrix. Seriated, it shows blocks of patterns
+supported by the same cases [<a id="x5-35001"></a><a href="#X0-behrisch_2016_reordering">72</a>]; summarized as a similarity it becomes the
+transaction map of NBVFS; and laid onto an index plot or a dotted chart it
+shows where a pattern occurs. For dense relations, matrix views are more
+                                                                     
+
+                                                                     
+readable than node-link diagrams [<a id="x5-35002"></a><a href="#X0-ghoniem_2004_matrix">73</a>].
+   
+</p>
+<h3 class="sectionHead" id="which-view-answers-which-question"><span class="titlemark">3.3   </span> <a id="x5-360003.3"></a>Which view answers which question</h3>
+<!-- l. 45 --><p class="noindent">The questions of an analysis are more stable than the views. Table <a href="#questions-about-event-sequences-and-the-views-that-answer-them">3.1</a> arranges
+the views of the book by the questions they answer best; most questions have
+more than one good answer, and the examples of the following chapters show the
+same data in several views.
+</p>
+<div class="table">
+<!-- l. 47 --><p class="indent"> </p><figure class="float" id="x5-36001r1"><span id="questions-about-event-sequences-and-the-views-that-answer-them"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 3.1. </span></span><span class="content"><span class="ec-lmr-10">Questions about event sequences and the views that answer them.</span> </span></figcaption><!-- tex4ht:label?: x5-36001r1  -->
+<table class="tabular" id="TBL-6"><colgroup id="TBL-6-1g"><col id="TBL-6-1"/><col id="TBL-6-2"/></colgroup><tr id="TBL-6-1-"><td class="td01" id="TBL-6-1-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Question</span> </p></td><td class="td10" id="TBL-6-1-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Views (chapter)</span> </p></td>
+</tr><tr id="TBL-6-2-"><td class="td01" id="TBL-6-2-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">How
+do
+the
+cases
+begin,
+and
+how
+do
+they
+branch?</span> </p></td><td class="td10" id="TBL-6-2-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">sunburst, icicle, prefix tree, Sankey (</span><a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a><span class="ec-lmr-10">, </span><a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-3-"><td class="td01" id="TBL-6-3-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Where
+is
+the
+next
+step
+unpredictable?</span> </p></td><td class="td10" id="TBL-6-3-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">continuation-entropy tree, prediction view (</span><a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a><span class="ec-lmr-10">,</span>
+<a href="10-benchmarks-and-case-studies.html#benchmarks-and-case-studies"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:apps  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-4-"><td class="td01" id="TBL-6-4-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">What
+happens
+before
+and
+after
+an
+event?</span> </p></td><td class="td10" id="TBL-6-4-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">word tree, double tree, sequence logo, anchored
+  Sankey (</span><a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a><span class="ec-lmr-10">, </span><a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a><span class="ec-lmr-10">, </span><a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-5-"><td class="td01" id="TBL-6-5-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">How
+long
+do
+the
+steps
+take?</span> </p></td><td class="td10" id="TBL-6-5-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">LifeFlow icicle, dotted chart, span box plots (</span><a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a><span class="ec-lmr-10">,</span>
+<a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-6-"><td class="td01" id="TBL-6-6-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Which
+event
+follows
+which?</span> </p></td><td class="td10" id="TBL-6-6-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">directly-follows    graph,    transition    matrix,
+  MatrixWave, chord (</span><a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-7-"><td class="td01" id="TBL-6-7-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Does
+the
+next
+step
+depend
+on
+the
+history?</span> </p></td><td class="td10" id="TBL-6-7-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">higher-order network (</span><a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-8-"><td class="td01" id="TBL-6-8-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Which
+frequent
+sequences
+grow
+out
+of
+which?</span> </p></td><td class="td10" id="TBL-6-8-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">extension    network    NBVFS-WN,    growth
+  Sankey, lattice (</span><a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:nbvfs  --></a><span class="ec-lmr-10">, </span><a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a><span class="ec-lmr-10">, </span><a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-9-"><td class="td01" id="TBL-6-9-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Which
+patterns
+belong
+to
+the
+same
+scenario
+or
+sub-process?</span> </p></td><td class="td10" id="TBL-6-9-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">NBVFS-CM   and   -TM   maps,   fused   map,
+  communities, incidence and similarity matrices,
+  landscape (</span><a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:nbvfs  --></a><span class="ec-lmr-10">, </span><a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-10-"><td class="td01" id="TBL-6-10-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Which
+patterns
+are
+interesting
+rather
+than
+merely
+frequent?</span> </p></td><td class="td10" id="TBL-6-10-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">measure scatter, grouped rule matrix (</span><a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-11-"><td class="td01" id="TBL-6-11-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">How
+do
+two
+groups
+of
+cases
+differ?</span> </p></td><td class="td10" id="TBL-6-11-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">contrast  sunburst,  contrast  table,  per-group
+  chords (</span><a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a><span class="ec-lmr-10">, </span><a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-12-"><td class="td01" id="TBL-6-12-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Where
+in
+the
+cases
+does
+a
+pattern
+occur?</span> </p></td><td class="td10" id="TBL-6-12-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">index plot and dotted chart with highlighted
+  patterns, MDL cover (</span><a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-6-13-"><td class="td01" id="TBL-6-13-1" style="text-align:left;"><!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">What
+is
+the
+shortest
+faithful
+summary?</span> </p></td><td class="td10" id="TBL-6-13-2" style="text-align:left;"> <!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">closed and maximal sets, MDL summary, glyph
+  table (</span><a href="02-sequences-patterns-and-their-mining.html#sequences-patterns-and-their-mining"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:found  --></a><span class="ec-lmr-10">, </span><a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a><span class="ec-lmr-10">)</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<h3 class="sectionHead" id="the-catalogue"><span class="titlemark">3.4   </span> <a id="x5-370003.4"></a>The catalogue</h3>
+<!-- l. 68 --><p class="noindent">Table <a href="#visualizations-of-frequent-sequences-and-their-implementation-in-spmviz">3.2</a> lists the techniques implemented in <span class="ec-lmtt-10x-x-109">spmviz </span>with their origin. Views
+marked <span class="ec-lmri-10x-x-109">new </span>were developed for this book; their construction is explained in the
+chapter given in the last column.
+</p><!-- l. 71 --><p class="indent" id="visualizations-of-frequent-sequences-and-their-implementation-in-spmviz">
+<a id="x5-37001r2"></a>
+</p> <!-- l. 72 --><div class="longtable"> <table class="longtable" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/><col id="TBL-7-3"/><col id="TBL-7-4"/></colgroup>
+<caption class="longtable"><span class="id"><span class="ec-lmr-10">Table 3.2: </span></span><span class="content"><span class="ec-lmr-10">Visualizations of frequent sequences and their implementation in
+</span><span class="ec-lmtt-10">spmviz</span><span class="ec-lmr-10">.</span></span></caption>
+<tr id="TBL-7-2-"><td class="td01" colspan="3" id="TBL-7-2-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-7-3-"><td class="td01" id="TBL-7-3-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Technique</span> </p></td><td class="td11" id="TBL-7-3-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Origin</span> </p></td><td class="td11" id="TBL-7-3-3" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-10">spmviz
+ </span><span class="ec-lmr-10">function</span> </p></td><td class="td10" id="TBL-7-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Ch.</span></td>
+</tr><tr id="TBL-7-4-"><td class="td01" colspan="3" id="TBL-7-4-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-7-6-"><td class="td01" id="TBL-7-6-1" style="text-align:left;"> </td><td class="td11" id="TBL-7-6-2" style="text-align:left;"> </td><td class="td11" id="TBL-7-6-3" style="text-align:left;"> </td><td class="td10" id="TBL-7-6-4" style="text-align:right; white-space:nowrap;">
+</td></tr>
+<tr id="TBL-7-15-"><td class="td01" id="TBL-7-15-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">glyph
+table
+of
+patterns</span> </p></td><td class="td11" id="TBL-7-15-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37002"></a><a id="page.69"></a><a href="#X0-perer_2014_frequence"><span class="ec-lmr-10">46</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37003"></a><a href="#X0-liu_2017_clickstreams"><span class="ec-lmr-10">62</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-15-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-10">plot_patterns</span> </p></td><td class="td10" id="TBL-7-15-4" style="text-align:right; white-space:nowrap;"> <a href="02-sequences-patterns-and-their-mining.html#sequences-patterns-and-their-mining"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:found  --></a></td>
+</tr><tr id="TBL-7-16-"><td class="td01" id="TBL-7-16-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">pattern
+explosion
+curve</span> </p></td><td class="td11" id="TBL-7-16-2" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37004"></a><a href="#X0-pasquier_1999_closed"><span class="ec-lmr-10">31</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-16-3" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtt-10">plot_explosion</span> </p></td><td class="td10" id="TBL-7-16-4" style="text-align:right; white-space:nowrap;"> <a href="02-sequences-patterns-and-their-mining.html#sequences-patterns-and-their-mining"><span class="ec-lmr-10">2</span><!-- tex4ht:ref: ch:found  --></a></td>
+</tr><tr id="TBL-7-17-"><td class="td01" id="TBL-7-17-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-10">weighted
+extension
+network
+(WN)</span> </p></td><td class="td11" id="TBL-7-17-2" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37005"></a><a href="#X0-bantay_2024_nbvfs"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-17-3" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmtt-10">NBVFS("wn")</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_nbvfs_wn</span> </p></td><td class="td10" id="TBL-7-17-4" style="text-align:right; white-space:nowrap;"> <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:nbvfs  --></a></td>
+</tr><tr id="TBL-7-18-"><td class="td01" id="TBL-7-18-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">confidence-based
+MDS
+map
+(CM)</span> </p></td><td class="td11" id="TBL-7-18-2" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-bantay_2024_nbvfs"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-18-3" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-10">NBVFS("cm")</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_nbvfs_cm</span> </p></td><td class="td10" id="TBL-7-18-4" style="text-align:right; white-space:nowrap;"> <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:nbvfs  --></a></td>
+</tr><tr id="TBL-7-19-"><td class="td01" id="TBL-7-19-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-10">transaction-based
+MDS
+map
+(TM)</span> </p></td><td class="td11" id="TBL-7-19-2" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-bantay_2024_nbvfs"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-19-3" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtt-10">NBVFS("tm")</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_nbvfs_tm</span> </p></td><td class="td10" id="TBL-7-19-4" style="text-align:right; white-space:nowrap;"> <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:nbvfs  --></a></td>
+</tr><tr id="TBL-7-20-"><td class="td01" id="TBL-7-20-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">fused
+similarity
+map</span> </p></td><td class="td11" id="TBL-7-20-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">new,
+  after
+  [</span><a id="x5-37006"></a><a href="#X0-wang_2014_snf"><span class="ec-lmr-10">74</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-20-3" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmtt-10">NBVFS("fused")</span> </p></td><td class="td10" id="TBL-7-20-4" style="text-align:right; white-space:nowrap;"> <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:nbvfs  --></a></td>
+</tr><tr id="TBL-7-21-"><td class="td01" id="TBL-7-21-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-10">pattern
+communities
+and
+sub-logs</span> </p></td><td class="td11" id="TBL-7-21-2" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-10">new,
+  after
+  [</span><a id="x5-37007"></a><a href="#X0-blondel_2008_louvain"><span class="ec-lmr-10">75</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-21-3" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmtt-10">pattern_communities</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">sublogs</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_communities</span> </p></td><td class="td10" id="TBL-7-21-4" style="text-align:right; white-space:nowrap;"> <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:nbvfs  --></a></td>
+</tr><tr id="TBL-7-22-"><td class="td01" id="TBL-7-22-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">prefix
+(pattern)
+tree</span> </p></td><td class="td11" id="TBL-7-22-2" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37008"></a><a href="#X0-lam_2007_sessionviewer"><span class="ec-lmr-10">53</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37009"></a><a href="#X0-liu_2017_coreflow"><span class="ec-lmr-10">56</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-22-3" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmtt-10">plot_prefix_tree</span> </p></td><td class="td10" id="TBL-7-22-4" style="text-align:right; white-space:nowrap;"> <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a></td>
+</tr><tr id="TBL-7-23-"><td class="td01" id="TBL-7-23-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">sunburst</span> </p></td><td class="td11" id="TBL-7-23-2" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37010"></a><a href="#X0-stasko_2000_sunburst"><span class="ec-lmr-10">51</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-23-3" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmtt-10">plot_sunburst</span> </p></td><td class="td10" id="TBL-7-23-4" style="text-align:right; white-space:nowrap;"> <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a></td>
+</tr><tr id="TBL-7-24-"><td class="td01" id="TBL-7-24-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">icicle,
+LifeFlow</span> </p></td><td class="td11" id="TBL-7-24-2" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37011"></a><a href="#X0-kruskal_1983_icicle"><span class="ec-lmr-10">52</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37012"></a><a href="#X0-wongsuphasawat_2011_lifeflow"><span class="ec-lmr-10">54</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-24-3" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-10">plot_icicle</span> </p></td><td class="td10" id="TBL-7-24-4" style="text-align:right; white-space:nowrap;"> <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a></td>
+</tr><tr id="TBL-7-25-"><td class="td01" id="TBL-7-25-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">word
+tree,
+double
+tree</span> </p></td><td class="td11" id="TBL-7-25-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37013"></a><a href="#X0-wattenberg_2008_wordtree"><span class="ec-lmr-10">57</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37014"></a><a href="#X0-culy_2010_doubletree"><span class="ec-lmr-10">58</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37015"></a><a href="#X0-krause_2023_doubletrees"><span class="ec-lmr-10">59</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-25-3" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-10">plot_double_tree</span> </p></td><td class="td10" id="TBL-7-25-4" style="text-align:right; white-space:nowrap;"> <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a></td>
+</tr><tr id="TBL-7-26-"><td class="td01" id="TBL-7-26-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">continuation-entropy
+tree</span> </p></td><td class="td11" id="TBL-7-26-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">new</span> </p></td><td class="td11" id="TBL-7-26-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-10">plot_prefix_tree(color_by="entropy")</span> </p> </td><td class="td10" id="TBL-7-26-4" style="text-align:right; white-space:nowrap;"> <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a></td>
+</tr><tr id="TBL-7-27-"><td class="td01" id="TBL-7-27-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">contrast
+sunburst
+and
+table</span> </p></td><td class="td11" id="TBL-7-27-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">new,
+  after
+  [</span><a id="x5-37016"></a><a href="#X0-dong_1999_emerging"><span class="ec-lmr-10">76</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-27-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-10">plot_sunburst(color_by="contrast")</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">measures.contrast</span> </p></td><td class="td10" id="TBL-7-27-4" style="text-align:right; white-space:nowrap;"> <a href="05-trees-of-prefixes-and-patterns.html#trees-of-prefixes-and-patterns"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:trees  --></a></td>
+</tr><tr id="TBL-7-28-"><td class="td01" id="TBL-7-28-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Sankey
+(alluvial)
+diagram</span> </p></td><td class="td11" id="TBL-7-28-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37017"></a><a href="#X0-riehmann_2005_sankey"><span class="ec-lmr-10">45</span></a><span class="ec-lmr-10">,</span>
+<a href="#X0-perer_2014_frequence"><span class="ec-lmr-10">46</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-28-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-10">plot_sankey</span> </p></td><td class="td10" id="TBL-7-28-4" style="text-align:right; white-space:nowrap;"> <a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a></td>
+</tr><tr id="TBL-7-29-"><td class="td01" id="TBL-7-29-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-10">directly-follows
+graph</span> </p></td><td class="td11" id="TBL-7-29-2" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37018"></a><a href="#X0-vanderaalst_2016_pm"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-29-3" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-10">plot_transition_graph</span> </p></td><td class="td10" id="TBL-7-29-4" style="text-align:right; white-space:nowrap;"> <a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a></td>
+</tr><tr id="TBL-7-30-"><td class="td01" id="TBL-7-30-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">transition
+matrix,
+MatrixWave</span> </p></td><td class="td11" id="TBL-7-30-2" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37019"></a><a href="#X0-zhao_2015_matrixwave"><span class="ec-lmr-10">43</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-30-3" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-10">plot_transition_matrix</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_matrixwave</span> </p></td><td class="td10" id="TBL-7-30-4" style="text-align:right; white-space:nowrap;"> <a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a></td>
+</tr><tr id="TBL-7-31-"><td class="td01" id="TBL-7-31-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-10">chord
+diagram</span> </p></td><td class="td11" id="TBL-7-31-2" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37020"></a><a href="#X0-krzywinski_2009_circos"><span class="ec-lmr-10">44</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-31-3" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmtt-10">plot_chord</span> </p></td><td class="td10" id="TBL-7-31-4" style="text-align:right; white-space:nowrap;"> <a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a></td>
+</tr><tr id="TBL-7-32-"><td class="td01" id="TBL-7-32-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">growth
+Sankey
+of
+the
+extension
+tree</span> </p></td><td class="td11" id="TBL-7-32-2" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-10">new</span> </p></td><td class="td11" id="TBL-7-32-3" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmtt-10">plot_growth_sankey</span> </p></td><td class="td10" id="TBL-7-32-4" style="text-align:right; white-space:nowrap;"> <a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a></td>
+</tr><tr id="TBL-7-33-"><td class="td01" id="TBL-7-33-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">pattern-induced
+higher-order
+network</span> </p></td><td class="td11" id="TBL-7-33-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">new,
+  after
+  [</span><a id="x5-37021"></a><a href="#X0-xu_2016_hon"><span class="ec-lmr-10">50</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-33-3" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtt-10">higher_order_network</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">plot_hon</span> </p></td><td class="td10" id="TBL-7-33-4" style="text-align:right; white-space:nowrap;"> <a href="06-flows-and-transitions.html#flows-and-transitions"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:flows  --></a></td>
+</tr><tr id="TBL-7-34-"><td class="td01" id="TBL-7-34-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">pattern–sequence
+incidence
+matrix</span> </p></td><td class="td11" id="TBL-7-34-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37022"></a><a href="#X0-behrisch_2016_reordering"><span class="ec-lmr-10">72</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-34-3" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmtt-10">plot_incidence</span> </p></td><td class="td10" id="TBL-7-34-4" style="text-align:right; white-space:nowrap;"> <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a></td>
+</tr><tr id="TBL-7-35-"><td class="td01" id="TBL-7-35-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">seriated
+similarity
+matrix</span> </p></td><td class="td11" id="TBL-7-35-2" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-behrisch_2016_reordering"><span class="ec-lmr-10">72</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37023"></a><a href="#X0-ghoniem_2004_matrix"><span class="ec-lmr-10">73</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-35-3" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmtt-10">plot_similarity_matrix</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">seriate</span> </p></td><td class="td10" id="TBL-7-35-4" style="text-align:right; white-space:nowrap;"> <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a></td>
+</tr><tr id="TBL-7-36-"><td class="td01" id="TBL-7-36-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">grouped
+matrix
+of
+sequential
+rules</span> </p></td><td class="td11" id="TBL-7-36-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37024"></a><a href="#X0-hahsler_2017_grouped"><span class="ec-lmr-10">65</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-36-3" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmtt-10">plot_rules_matrix</span> </p></td><td class="td10" id="TBL-7-36-4" style="text-align:right; white-space:nowrap;"> <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a></td>
+</tr><tr id="TBL-7-37-"><td class="td01" id="TBL-7-37-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">measure
+scatter
+plot</span> </p></td><td class="td11" id="TBL-7-37-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37025"></a><a href="#X0-stolper_2014_progressive"><span class="ec-lmr-10">64</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-37-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-10">plot_pattern_scatter</span> </p></td><td class="td10" id="TBL-7-37-4" style="text-align:right; white-space:nowrap;"> <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a></td>
+</tr><tr id="TBL-7-38-"><td class="td01" id="TBL-7-38-1" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-10">pattern
+landscape</span> </p></td><td class="td11" id="TBL-7-38-2" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-10">new</span> </p></td><td class="td11" id="TBL-7-38-3" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmtt-10">plot_landscape</span> </p></td><td class="td10" id="TBL-7-38-4" style="text-align:right; white-space:nowrap;"> <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a></td>
+</tr><tr id="TBL-7-39-"><td class="td01" id="TBL-7-39-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">lattice
+(Hasse
+diagram)</span> </p></td><td class="td11" id="TBL-7-39-2" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-pasquier_1999_closed"><span class="ec-lmr-10">31</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-39-3" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmtt-10">plot_lattice</span> </p></td><td class="td10" id="TBL-7-39-4" style="text-align:right; white-space:nowrap;"> <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a></td>
+</tr><tr id="TBL-7-40-"><td class="td01" id="TBL-7-40-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">UpSet
+plot</span> </p></td><td class="td11" id="TBL-7-40-2" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37026"></a><a href="#X0-lex_2014_upset"><span class="ec-lmr-10">67</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-40-3" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-10">plot_upset</span> </p></td><td class="td10" id="TBL-7-40-4" style="text-align:right; white-space:nowrap;"> <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:maps  --></a></td>
+</tr><tr id="TBL-7-41-"><td class="td01" id="TBL-7-41-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">sequence
+index
+plot</span> </p></td><td class="td11" id="TBL-7-41-2" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37027"></a><a href="#X0-gabadinho_2011_traminer"><span class="ec-lmr-10">18</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37028"></a><a href="#X0-brzinsky_2014_graphical"><span class="ec-lmr-10">19</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-41-3" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">plot_sequence_index</span> </p></td><td class="td10" id="TBL-7-41-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-42-"><td class="td01" id="TBL-7-42-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">state
+distribution
+plot
+(chronogram)</span> </p></td><td class="td11" id="TBL-7-42-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-gabadinho_2011_traminer"><span class="ec-lmr-10">18</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-42-3" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmtt-10">plot_state_distribution</span> </p></td><td class="td10" id="TBL-7-42-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-43-"><td class="td01" id="TBL-7-43-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-10">sequence
+frequency
+plot</span> </p></td><td class="td11" id="TBL-7-43-2" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-gabadinho_2011_traminer"><span class="ec-lmr-10">18</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-43-3" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmtt-10">plot_sequence_frequency</span> </p></td><td class="td10" id="TBL-7-43-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-44-"><td class="td01" id="TBL-7-44-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">dotted
+chart</span> </p></td><td class="td11" id="TBL-7-44-2" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37029"></a><a href="#X0-song_2007_dotted"><span class="ec-lmr-10">40</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-44-3" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtt-10">plot_dotted_chart</span> </p></td><td class="td10" id="TBL-7-44-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-45-"><td class="td01" id="TBL-7-45-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">gap
+and
+span
+distributions</span> </p></td><td class="td11" id="TBL-7-45-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">new</span> </p></td><td class="td11" id="TBL-7-45-3" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-10">plot_gap_distribution</span> </p></td><td class="td10" id="TBL-7-45-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-46-"><td class="td01" id="TBL-7-46-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">sequence
+logo</span> </p></td><td class="td11" id="TBL-7-46-2" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37030"></a><a href="#X0-schneider_1990_logos"><span class="ec-lmr-10">41</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-46-3" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtt-10">plot_sequence_logo</span> </p></td><td class="td10" id="TBL-7-46-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-47-"><td class="td01" id="TBL-7-47-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-10">arc
+diagram</span> </p></td><td class="td11" id="TBL-7-47-2" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37031"></a><a href="#X0-wattenberg_2002_arcs"><span class="ec-lmr-10">42</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-47-3" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmtt-10">plot_arc_diagram</span> </p></td><td class="td10" id="TBL-7-47-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-48-"><td class="td01" id="TBL-7-48-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-10">episode
+timeline</span> </p></td><td class="td11" id="TBL-7-48-2" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37032"></a><a href="#X0-mannila_1997_episodes"><span class="ec-lmr-10">38</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-48-3" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmtt-10">plot_episode_timeline</span> </p></td><td class="td10" id="TBL-7-48-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-49-"><td class="td01" id="TBL-7-49-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-10">MDL
+cover
+plot</span> </p></td><td class="td11" id="TBL-7-49-2" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37033"></a><a href="#X0-tatti_2012_sqs"><span class="ec-lmr-10">69</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37034"></a><a href="#X0-chen_2018_synopsis"><span class="ec-lmr-10">71</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-49-3" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtt-10">plot_cover</span> </p></td><td class="td10" id="TBL-7-49-4" style="text-align:right; white-space:nowrap;"> <a href="08-sequence-views-and-summaries.html#sequence-views-and-summaries"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:sequences  --></a></td>
+</tr><tr id="TBL-7-50-"><td class="td01" id="TBL-7-50-1" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-10">next-event
+prediction
+view</span> </p></td><td class="td11" id="TBL-7-50-2" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x5-37035"></a><a href="#X0-bantay_2023_alarm"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">,</span>
+<a id="x5-37036"></a><a href="#X0-fournier_2012_rules"><span class="ec-lmr-10">37</span></a><span class="ec-lmr-10">]</span> </p></td><td class="td11" id="TBL-7-50-3" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmtt-10">plot_prediction</span> </p></td><td class="td10" id="TBL-7-50-4" style="text-align:right; white-space:nowrap;"> <a href="10-benchmarks-and-case-studies.html#benchmarks-and-case-studies"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:apps  --></a></td>
+</tr><tr id="TBL-7-51-"><td class="td01" id="TBL-7-51-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-10">overview
+dashboard</span> </p></td><td class="td11" id="TBL-7-51-2" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-10">new</span> </p></td><td class="td11" id="TBL-7-51-3" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmtt-10">plot_overview</span> </p></td><td class="td10" id="TBL-7-51-4" style="text-align:right; white-space:nowrap;"> <a href="10-benchmarks-and-case-studies.html#benchmarks-and-case-studies"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:apps  --></a></td>
+</tr>
+</table></div>
+<h3 class="sectionHead" id="further-reading1"><span class="titlemark">3.5   </span> <a id="x5-380003.5"></a>Further reading</h3>
+<!-- l. 118 --><p class="noindent">Guo and co-authors [<a id="x5-38001"></a><a id="page.72"></a><a href="#X0-guo_2022_survey">14</a>] give the most systematic review of the visual analysis of
+event sequences, with a taxonomy of tasks; Yeshchenko and Mendling [<a id="x5-38002"></a><a href="#X0-yeshchenko_2024_survey">15</a>]
+                                                                     
+
+                                                                     
+connect it to process mining. Behrisch and co-authors [<a id="x5-38003"></a><a href="#X0-behrisch_2016_reordering">72</a>] review the
+seriation of matrices, which underlies several views of chapter <a href="07-matrices-maps-and-sets.html#matrices-maps-and-sets">7</a>, and
+Borg and Groenen [<a id="x5-38004"></a><a href="#X0-borg_2005_mds">20</a>] the multidimensional scaling behind the maps of
+chapter <a href="04-network-based-visualization-of-frequent.html#networkbased-visualization-of-frequent-sequences">4</a>.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-sequences-patterns-and-their-mining.html'><small>Previous</small>Sequences, patterns and their mining</a><a class='next' href='04-network-based-visualization-of-frequent.html'><small>Next</small>Network-based visualization of frequent sequences</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-290003.1'>3.1 Problem and idea</a></li><li><a href='#x5-300003.2'>3.2 Five objects, five families</a></li><li><a href='#x5-360003.3'>3.3 Which view answers which question</a></li><li><a href='#x5-370003.4'>3.4 The catalogue</a></li><li><a href='#x5-380003.5'>3.5 Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, László Bántay, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../spmviz-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/spmviz' target="_blank" rel="noopener">spmviz</a> (MIT) · <code>pip install spmviz</code></footer>
+</body>
+</html>

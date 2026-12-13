@@ -1,0 +1,12 @@
+﻿spmviz.networks.item\_graph
+===========================
+
+.. currentmodule:: spmviz.networks
+
+.. autofunction:: item_graph
+
+.. include:: spmviz.networks.item_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

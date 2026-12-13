@@ -1,0 +1,12 @@
+﻿spmviz.mining.prefixspan
+========================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: prefixspan
+
+.. include:: spmviz.mining.prefixspan.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

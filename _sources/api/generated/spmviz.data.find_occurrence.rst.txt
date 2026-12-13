@@ -1,0 +1,12 @@
+﻿spmviz.data.find\_occurrence
+============================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: find_occurrence
+
+.. include:: spmviz.data.find_occurrence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

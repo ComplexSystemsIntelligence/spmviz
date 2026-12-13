@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_03_trees:
+
+Trees: prefix trees, sunbursts, icicles, word trees
+---------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two thousand games drawn from a small opening book of 33 main lines. Every game is the sequence of its first moves (plies). The sunburst stacks the moves ring by ring: the angle of a wedge is the share of games that start with that move sequence, so the familiar families — 1.e4 e5 open games, the Sicilian 1.e4 c5, the closed 1.d4 d5 and the Indian 1.d4 Nf6 systems — appear as large slices with their branches. Frequent sequences then summarize the book.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_01_chess_sunburst_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_01_chess_sunburst`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A spectacular sunburst: chess openings</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A new view: the prefix tree of web-shop journeys colored by the entropy of what comes next at every node, H=-\sum_e P(e\mid\text{prefix})\log_2 P(e\mid\text{prefix}) (the end of the journey included). Green nodes have a predictable next step, vermilion nodes are decision points where visitors scatter. For process monitoring the vermilion nodes are where an early warning or a nudge pays off.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_02_entropy_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_02_entropy_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where does the process branch? The continuation-entropy tree</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A double tree puts one event in the middle and grows two trees from it: the steps that follow its first occurrence (right) and those that precede it (left, read backwards). Font size and line width encode the number of sequences. It is the view of choice for questions like what happens before and after a visitor adds something to the cart? — and works just as well for melodies.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_03_word_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_03_word_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Word trees around a pivot</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Mobile and desktop visitors walk through the same shop differently. The contrast sunburst colors every prefix by the log-ratio of its relative frequency in the two groups (blue: more frequent on desktop, vermilion: on mobile). The contrast table of the frequent sequences adds Fisher&#x27;s exact test (Dong &amp; Li, 1999, emerging patterns).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_04_contrast_tree_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_04_contrast_tree`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing two groups: contrast sunburst</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LifeFlow (Wongsuphasawat et al., 2011) aggregates sequences into a tree and places each node at the mean time elapsed since the start, so the horizontal gaps show how long the steps take. Here the days of the three personas: early birds reach their first coffee quickly, remote workers start work right after it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_trees/images/thumb/sphx_glr_plot_05_lifeflow_icicle_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_trees/plot_05_lifeflow_icicle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time-aware icicles (LifeFlow)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_trees/plot_01_chess_sunburst
+   /auto_examples/03_trees/plot_02_entropy_tree
+   /auto_examples/03_trees/plot_03_word_tree
+   /auto_examples/03_trees/plot_04_contrast_tree
+   /auto_examples/03_trees/plot_05_lifeflow_icicle
+

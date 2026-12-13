@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_hon
+====================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_hon
+
+.. include:: spmviz.viz.plot_hon.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿spmviz.measures.pattern\_counts
+===============================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: pattern_counts
+
+.. include:: spmviz.measures.pattern_counts.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

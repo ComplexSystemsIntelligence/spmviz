@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_patterns
+=========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_patterns
+
+.. include:: spmviz.viz.plot_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

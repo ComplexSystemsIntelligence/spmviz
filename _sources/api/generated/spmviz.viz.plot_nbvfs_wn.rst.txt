@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_nbvfs\_wn
+==========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_nbvfs_wn
+
+.. include:: spmviz.viz.plot_nbvfs_wn.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

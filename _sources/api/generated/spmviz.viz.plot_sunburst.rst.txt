@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_sunburst
+=========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_sunburst
+
+.. include:: spmviz.viz.plot_sunburst.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
