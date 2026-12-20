@@ -58,6 +58,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/spmviz"
 Issues = "https://github.com/ComplexSystemsIntelligence/spmviz/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/spmviz/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/spmviz/spmviz-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/spmviz/book/"
+Citation = "https://complexsystemsintelligence.github.io/spmviz/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24646313"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/spmviz/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/spmviz"]

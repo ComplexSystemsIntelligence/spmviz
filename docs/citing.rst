@@ -7,7 +7,7 @@ chapter of the book lists them.
 
    J. Abonyi, L. Bántay, *spmviz: mining and visualizing frequent sequences in
    Python*, version 1.0.1, 2026,
-   `doi:10.5281/zenodo.24646314 <https://doi.org/10.5281/zenodo.24646314>`__.
+   `doi:10.5281/zenodo.24646313 <https://doi.org/10.5281/zenodo.24646313>`__.
 
 The concept DOI `10.5281/zenodo.24646313 <https://doi.org/10.5281/zenodo.24646313>`__ always resolves to the latest version.
 

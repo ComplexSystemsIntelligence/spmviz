@@ -4,10 +4,10 @@ type: software
 title: "spmviz: mining and visualizing frequent sequences in Python"
 version: "1.0.1"
 date-released: 2026-11-29
-doi: 10.5281/zenodo.24646314
+doi: 10.5281/zenodo.24646313
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24646314
+    value: 10.5281/zenodo.24646313
     description: "Version 1.0.1 (Zenodo)"
   - type: doi
     value: 10.5281/zenodo.24646313

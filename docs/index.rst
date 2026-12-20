@@ -105,6 +105,7 @@ Quick start
    api/index
    book
    interoperability
+   choosing
    migration
    citing
    changelog

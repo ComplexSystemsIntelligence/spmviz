@@ -17,6 +17,8 @@ maps (NBVFS-CM, NBVFS-TM). Around it the package collects nearly forty views fro
 data mining, visual analytics, process mining and social-science sequence analysis,
 adds several new ones, and connects everything to the Python ecosystem.
 
+How does spmviz compare with other packages for visualizing frequent sequential patterns? See [choosing a package](https://complexsystemsintelligence.github.io/spmviz/choosing.html).
+
 | Module | Contents |
 |---|---|
 | `spmviz.data`, `spmviz.patterns` | `SequenceDatabase` (itemsets, timestamps, attributes, labels) and `PatternSet` (supports, supporting sequences, parents, confidences, closed/maximal/generator subsets, rules, incidence matrix) |
@@ -73,7 +75,7 @@ sv.predict_next(ps, [0, 1])                               # what comes next
 
 Please cite the toolbox and the original NBVFS paper (see `CITATION.cff`):
 
-> J. Abonyi, L. Bántay, *spmviz: mining and visualizing frequent sequences in Python*, version 1.0.1, 2026, doi:[10.5281/zenodo.24646314](https://doi.org/10.5281/zenodo.24646314).
+> J. Abonyi, L. Bántay, *spmviz: mining and visualizing frequent sequences in Python*, version 1.0.1, 2026, doi:[10.5281/zenodo.24646313](https://doi.org/10.5281/zenodo.24646313).
 >
 > L. Bántay, J. Abonyi, Network-based visualisation of frequent sequences, *PLOS ONE* 19(5) (2024) e0301262, doi:10.1371/journal.pone.0301262.
 
