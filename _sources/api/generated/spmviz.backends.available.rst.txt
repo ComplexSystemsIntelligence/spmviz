@@ -1,0 +1,12 @@
+﻿spmviz.backends.available
+=========================
+
+.. currentmodule:: spmviz.backends
+
+.. autofunction:: available
+
+.. include:: spmviz.backends.available.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

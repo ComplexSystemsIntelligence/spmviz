@@ -1,0 +1,12 @@
+﻿spmviz.io.read\_xes
+===================
+
+.. currentmodule:: spmviz.io
+
+.. autofunction:: read_xes
+
+.. include:: spmviz.io.read_xes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

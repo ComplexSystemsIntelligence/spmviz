@@ -1,0 +1,12 @@
+﻿spmviz.networks.transitive\_confidence
+======================================
+
+.. currentmodule:: spmviz.networks
+
+.. autofunction:: transitive_confidence
+
+.. include:: spmviz.networks.transitive_confidence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

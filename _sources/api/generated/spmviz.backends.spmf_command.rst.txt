@@ -1,0 +1,12 @@
+﻿spmviz.backends.spmf\_command
+=============================
+
+.. currentmodule:: spmviz.backends
+
+.. autofunction:: spmf_command
+
+.. include:: spmviz.backends.spmf_command.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

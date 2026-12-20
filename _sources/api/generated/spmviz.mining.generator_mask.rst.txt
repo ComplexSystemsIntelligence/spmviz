@@ -1,0 +1,12 @@
+﻿spmviz.mining.generator\_mask
+=============================
+
+.. currentmodule:: spmviz.mining
+
+.. autofunction:: generator_mask
+
+.. include:: spmviz.mining.generator_mask.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

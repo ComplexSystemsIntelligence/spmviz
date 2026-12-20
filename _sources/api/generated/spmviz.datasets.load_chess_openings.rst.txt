@@ -1,0 +1,12 @@
+﻿spmviz.datasets.load\_chess\_openings
+=====================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: load_chess_openings
+
+.. include:: spmviz.datasets.load_chess_openings.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

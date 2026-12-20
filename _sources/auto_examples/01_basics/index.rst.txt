@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+First steps: data, mining, constraints, files
+---------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The database of Pei et al. (2001) has four customers; each bought itemsets (several items at once) in a sequence. A sequential pattern is a sequence of itemsets contained, in order, in at least min_support customers. We mine the patterns contained in at least half of the customers and show them as a glyph table: events as colored tiles, simultaneous items stacked, the support and the confidence of the last extension as bars.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_steps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_steps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">First steps: four sequences of the PrefixSpan paper</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three hundred days of three kinds of people — early birds, commuters and remote workers — each a sequence of activities from waking up to going to sleep. The raw sequences are summarized by a sunburst (rings = steps, angle = number of days), the frequent sequences by a prefix tree, and the most typical patterns by a glyph table. Patterns may skip activities (``max_gap=2`` allows one activity in between).">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_daily_routines_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_daily_routines`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">An everyday example: daily routines</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The package implements PrefixSpan (pattern growth), SPAM and CM-SPAM (vertical bitmaps, the algorithm used by Bántay &amp; Abonyi, 2024), SPADE (vertical id-lists) and GSP (level-wise). They differ in speed, never in the result: the same patterns with the same supports and supporting sequences. External miners (the prefixspan package, seq2pat, gsppy, SPMF) return the same PatternSet and can be compared in the same way.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_algorithms_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_algorithms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Five algorithms, one answer</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A pattern ⟨wake up, coffee⟩ is contained in a day even if hours pass between the two. Constraints restrict which occurrences count: max_gap bounds the distance of consecutive matched elements (``max_gap=1`` = directly consecutive), max_span the length of the whole occurrence, and with gap_unit=&quot;time&quot; both are measured on the timestamps (here hours).">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_04_constraints_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_04_constraints`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gaps, spans and time windows</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Event logs usually arrive as long tables (case, activity, timestamp). They become a SequenceDatabase; results go to pandas tables, SPMF files, JSON, and every graph to networkx and on to GraphML, GEXF (Gephi, with positions and colors), Cytoscape JSON or igraph — node attributes included.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_05_import_export_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_05_import_export`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Import and export: pandas, SPMF, networkx, Gephi, Cytoscape</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_first_steps
+   /auto_examples/01_basics/plot_02_daily_routines
+   /auto_examples/01_basics/plot_03_algorithms
+   /auto_examples/01_basics/plot_04_constraints
+   /auto_examples/01_basics/plot_05_import_export
+

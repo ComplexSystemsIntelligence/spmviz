@@ -1,0 +1,12 @@
+﻿spmviz.measures.time\_statistics
+================================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: time_statistics
+
+.. include:: spmviz.measures.time_statistics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

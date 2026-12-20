@@ -1,0 +1,12 @@
+﻿spmviz.measures.pattern\_measures
+=================================
+
+.. currentmodule:: spmviz.measures
+
+.. autofunction:: pattern_measures
+
+.. include:: spmviz.measures.pattern_measures.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

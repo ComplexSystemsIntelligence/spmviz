@@ -1,0 +1,12 @@
+﻿spmviz.networks.confidence\_matrix
+==================================
+
+.. currentmodule:: spmviz.networks
+
+.. autofunction:: confidence_matrix
+
+.. include:: spmviz.networks.confidence_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

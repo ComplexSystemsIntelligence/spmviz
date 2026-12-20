@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_sankey
+=======================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_sankey
+
+.. include:: spmviz.viz.plot_sankey.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

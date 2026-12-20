@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_upset
+======================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_upset
+
+.. include:: spmviz.viz.plot_upset.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

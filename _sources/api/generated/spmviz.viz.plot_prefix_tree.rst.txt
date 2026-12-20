@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_prefix\_tree
+=============================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_prefix_tree
+
+.. include:: spmviz.viz.plot_prefix_tree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

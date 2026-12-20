@@ -1,0 +1,12 @@
+﻿spmviz.viz.seriate
+==================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: seriate
+
+.. include:: spmviz.viz.seriate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

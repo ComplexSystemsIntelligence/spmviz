@@ -1,0 +1,12 @@
+﻿spmviz.data.parent\_pattern
+===========================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: parent_pattern
+
+.. include:: spmviz.data.parent_pattern.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

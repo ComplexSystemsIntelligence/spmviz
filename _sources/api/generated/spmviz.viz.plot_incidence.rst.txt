@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_incidence
+==========================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_incidence
+
+.. include:: spmviz.viz.plot_incidence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

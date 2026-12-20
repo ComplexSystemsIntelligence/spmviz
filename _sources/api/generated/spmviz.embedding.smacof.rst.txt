@@ -1,0 +1,12 @@
+﻿spmviz.embedding.smacof
+=======================
+
+.. currentmodule:: spmviz.embedding
+
+.. autofunction:: smacof
+
+.. include:: spmviz.embedding.smacof.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

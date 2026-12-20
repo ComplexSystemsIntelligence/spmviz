@@ -1,0 +1,12 @@
+﻿spmviz.predict.predict\_next
+============================
+
+.. currentmodule:: spmviz.predict
+
+.. autofunction:: predict_next
+
+.. include:: spmviz.predict.predict_next.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

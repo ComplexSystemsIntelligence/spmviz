@@ -1,0 +1,12 @@
+﻿spmviz.data.contains
+====================
+
+.. currentmodule:: spmviz.data
+
+.. autofunction:: contains
+
+.. include:: spmviz.data.contains.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

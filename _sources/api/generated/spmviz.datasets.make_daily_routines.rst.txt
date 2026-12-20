@@ -1,0 +1,12 @@
+﻿spmviz.datasets.make\_daily\_routines
+=====================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: make_daily_routines
+
+.. include:: spmviz.datasets.make_daily_routines.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

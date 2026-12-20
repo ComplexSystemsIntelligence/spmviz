@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_episode\_timeline
+==================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_episode_timeline
+
+.. include:: spmviz.viz.plot_episode_timeline.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

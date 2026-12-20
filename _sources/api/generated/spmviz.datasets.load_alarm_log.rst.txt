@@ -1,0 +1,12 @@
+﻿spmviz.datasets.load\_alarm\_log
+================================
+
+.. currentmodule:: spmviz.datasets
+
+.. autofunction:: load_alarm_log
+
+.. include:: spmviz.datasets.load_alarm_log.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

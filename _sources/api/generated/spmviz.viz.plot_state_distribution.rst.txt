@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_state\_distribution
+====================================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_state_distribution
+
+.. include:: spmviz.viz.plot_state_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

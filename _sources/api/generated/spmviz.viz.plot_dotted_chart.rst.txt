@@ -1,0 +1,12 @@
+﻿spmviz.viz.plot\_dotted\_chart
+==============================
+
+.. currentmodule:: spmviz.viz
+
+.. autofunction:: plot_dotted_chart
+
+.. include:: spmviz.viz.plot_dotted_chart.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

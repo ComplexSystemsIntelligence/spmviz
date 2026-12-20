@@ -1,0 +1,12 @@
+﻿spmviz.networks.prefix\_tree
+============================
+
+.. currentmodule:: spmviz.networks
+
+.. autofunction:: prefix_tree
+
+.. include:: spmviz.networks.prefix_tree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
